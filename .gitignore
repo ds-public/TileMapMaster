@@ -2,3 +2,6 @@
 __pycache__/
 .pytest_cache/
 .claude/settings.local.json
+
+# ツール全体の個人用の設定と、作業用のファイル
+/.system/

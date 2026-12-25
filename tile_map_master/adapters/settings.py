@@ -2,10 +2,12 @@
 
 import json
 import os
+import shutil
 from pathlib import Path
 
 from ..core.colors import canonical
 from ..core.problem import Problem
+from ..system_folder import redirected, system_folder
 from .files import replace
 
 RECENT = 10
@@ -16,7 +18,24 @@ BACKUPS, BACKUP = (0, 5, 10, 30, 60), 10
 
 
 def path():
-    return Path(os.environ["APPDATA"]) / "TileMapMaster" / "Settings.json"
+    """以前の保存先に残っていれば、先に移す。"""
+    new = system_folder() / "Settings.json"
+    if not redirected() and "APPDATA" in os.environ:
+        move(Path(os.environ["APPDATA"]) / "TileMapMaster" / "Settings.json", new)
+    return new
+
+
+def move(old, new):
+    """新しい側にあるものを優先する。移せなければ残し、次の起動でやり直す。"""
+    try:
+        if old.is_file():
+            if not new.exists():
+                new.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(old, new)
+            old.unlink()
+            old.parent.rmdir()
+    except OSError:
+        pass
 
 
 def load():

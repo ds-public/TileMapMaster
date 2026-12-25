@@ -11,7 +11,7 @@ pytest.importorskip("pytestqt")
 from PIL import Image
 from PySide6.QtCore import QPoint, QPointF, Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QFileDialog
+from PySide6.QtWidgets import QApplication
 
 from tile_map_master.adapters import locking
 from tile_map_master.adapters.png_io import encode
@@ -20,6 +20,7 @@ from tile_map_master.cli import execute
 from tile_map_master.core import painting
 from tile_map_master.core.colors import rgba
 from tile_map_master.gui.drawing import read_clipboard, write_clipboard
+from tile_map_master.gui.qt_dialogs import FileDialog
 
 from test_gui import CTRL, LEFT, NONE, RIGHT, blank, gui, shot  # noqa: F401
 from test_saving import operations, tree
@@ -448,7 +449,7 @@ def test_import(image, tmp_path, monkeypatch):
     file, root = tmp_path / "in.png", tmp_path / "cli"
     file.write_bytes(encode(source))
     shutil.copytree(image.gui.sandbox.root, root)
-    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(file), ""))
+    monkeypatch.setattr(FileDialog, "getOpenFileName", lambda *args: (str(file), ""))
     seen = []
 
     def drive(dialog, editing=False):
@@ -516,7 +517,7 @@ def test_palette_dialog(image, tmp_path, monkeypatch):
         dialog.title.editingFinished.emit()
         image.pick(dialog.limit, 4)
         assert palette()["displayName"] == "森" and palette()["maxColors"] == 4
-        monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *args: (str(saved), ""))
+        monkeypatch.setattr(FileDialog, "getSaveFileName", lambda *args: (str(saved), ""))
         press("write")
         assert json.loads(saved.read_bytes()) == palette()
         for name, text in (("rename", "wood"), ("duplicate", "two"), ("create", "none"), ("extract", "used")):
@@ -526,7 +527,7 @@ def test_palette_dialog(image, tmp_path, monkeypatch):
         assert image.studio.palette == "wood" and palette()["colors"][0]["color"] == "#FF00FF00"
         press("delete")
         assert "used" not in image.data.palettes
-        monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(saved), ""))
+        monkeypatch.setattr(FileDialog, "getOpenFileName", lambda *args: (str(saved), ""))
         image.name("loaded")
         press("load")
         assert dialog.name == "loaded" and palette()["colors"] == image.data.palettes["wood"]["colors"]

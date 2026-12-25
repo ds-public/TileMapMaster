@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PySide6.QtCore import QEventLoop, Qt, QTimer
 from PySide6.QtWidgets import (
-    QAbstractSpinBox, QApplication, QComboBox, QFileDialog, QLineEdit, QListWidget, QListWidgetItem, QMessageBox,
+    QAbstractSpinBox, QApplication, QComboBox, QLineEdit, QListWidget, QListWidgetItem, QMessageBox,
     QPushButton)
 
 from ..adapters import handover, settings
@@ -18,6 +18,7 @@ from ..core.problem import Problem, Problems
 from .dialogs import Busy
 from .frame import COLORS, Frame
 from .management import Management
+from .qt_dialogs import FileDialog
 from .state import Job, Tab
 from .widgets import Form, Number, row
 
@@ -395,7 +396,7 @@ class Window(Management, Frame):
     # ---- プロジェクトとマップ
 
     def open(self):
-        root = QFileDialog.getExistingDirectory(self, "プロジェクトのフォルダを選ぶ")
+        root = FileDialog.getExistingDirectory(self, "プロジェクトのフォルダを選ぶ")
         if root:
             self.open_project(root)
 
@@ -420,7 +421,7 @@ class Window(Management, Frame):
     def create_project(self):
         place, name, size = QLineEdit(str(Path.home() / "Documents")), QLineEdit(), QComboBox()
         browse = QPushButton("選ぶ…")
-        browse.clicked.connect(lambda: place.setText(QFileDialog.getExistingDirectory(self, "場所を選ぶ", place.text())
+        browse.clicked.connect(lambda: place.setText(FileDialog.getExistingDirectory(self, "場所を選ぶ", place.text())
                                                      or place.text()))
         size.addItems([f"{n} px" for n in (8, 16, 24, 32)])
         size.setCurrentIndex(1)

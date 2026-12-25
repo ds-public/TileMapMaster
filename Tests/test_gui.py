@@ -92,7 +92,6 @@ class Driver:
 
 @pytest.fixture
 def blank(qtbot, tmp_path, monkeypatch):
-    monkeypatch.setenv("APPDATA", str(tmp_path / "AppData"))
     window = Window()
     qtbot.addWidget(window)
     window.watch.stop()

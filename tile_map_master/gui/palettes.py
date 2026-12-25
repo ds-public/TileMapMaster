@@ -10,11 +10,12 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QFileDialog, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton, QVBoxLayout,
+    QComboBox, QDialog, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton, QVBoxLayout,
     QWidget)
 
 from ..application import importing
 from ..core.problem import Problem
+from .qt_dialogs import FileDialog
 from .swatches import ColorEditor, Swatches
 from .widgets import quiet
 
@@ -205,7 +206,7 @@ class PaletteDialog(QDialog):
         self.perform([dict(op="DeletePalette", id=self.name)], "パレットの削除")
 
     def load(self):
-        path = QFileDialog.getOpenFileName(self, "パレットの読み込み", "", FILTER)[0]
+        path = FileDialog.getOpenFileName(self, "パレットの読み込み", "", FILTER)[0]
         if not path:
             return
         raw = read_file(path)
@@ -214,7 +215,7 @@ class PaletteDialog(QDialog):
             self.perform(importing.import_palette(raw, name), "パレットの読み込み", name)
 
     def write(self):
-        path = QFileDialog.getSaveFileName(self, "パレットの書き出し", f"{self.name}.json", FILTER)[0]
+        path = FileDialog.getSaveFileName(self, "パレットの書き出し", f"{self.name}.json", FILTER)[0]
         if path:
             importing.write_palette(self.window_.space.project, self.name, self.palettes[self.name], path)
 

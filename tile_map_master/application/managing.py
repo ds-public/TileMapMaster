@@ -1,7 +1,6 @@
 """マップ単位の複製・ID の変更・削除、保存履歴、自動復旧。"""
 
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from ..adapters import autosaves, history, json_io, runtime, transactions
 from ..adapters.files import content, digest, is_link, safe, write_synced
@@ -12,6 +11,7 @@ from ..core.forms import encode
 from ..core.ids import check_id
 from ..core.layers import read_rows
 from ..core.problem import Problem, Problems
+from ..system_folder import temporary
 from .editing import difference, head
 from .saving import changed_result, check_strict, commit, loaded, next_state, reading, store, writing
 
@@ -200,8 +200,8 @@ def list_autosaves(project: Project, warnings):
 
 
 def snapshot(project, name, files):
-    """退避した内容を一時フォルダに展開し、通常の読み込みで検証する。"""
-    with TemporaryDirectory(prefix="TileMapMaster-") as folder:
+    """退避した内容を作業用のフォルダに展開し、通常の読み込みで検証する。"""
+    with temporary() as folder:
         for file, raw in files.items():
             path = safe(folder, file)
             path.parent.mkdir(parents=True, exist_ok=True)

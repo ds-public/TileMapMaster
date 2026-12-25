@@ -10,6 +10,14 @@ from tile_map_master.adapters import handover
 from tile_map_master.adapters.png_io import encode
 
 
+@pytest.fixture(scope="session", autouse=True)
+def isolated_session(tmp_path_factory):
+    """試験の後始末で遅れて閉じる画面も、利用者の設定に書かないようにする。"""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("TILEMAPMASTER_SYSTEM", str(tmp_path_factory.mktemp("session") / ".system"))
+        yield
+
+
 @pytest.fixture(autouse=True)
 def quick(monkeypatch):
     """同じプロセスの画面は CLI の要求に気付けないので、待たずに失敗させる。"""
@@ -75,7 +83,7 @@ class Sandbox:
 @pytest.fixture(autouse=True)
 def personal(tmp_path, monkeypatch):
     """利用者の個人設定を、読み書きしない。"""
-    monkeypatch.setenv("APPDATA", str(tmp_path / "AppData"))
+    monkeypatch.setenv("TILEMAPMASTER_SYSTEM", str(tmp_path / "System"))
 
 
 @pytest.fixture

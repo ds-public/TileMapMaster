@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea,
+    QApplication, QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea,
     QSplitter, QVBoxLayout, QWidget)
 
 from ..adapters import png_io
@@ -19,6 +19,7 @@ from .attributes import Catalog
 from .converting import ImportDialog, ReduceDialog
 from .drawing import PIXEL_TOOLS, PixelCanvas, read_clipboard, write_clipboard
 from .palettes import PaletteDialog, read_file
+from .qt_dialogs import FileDialog
 from .swatches import ColorEditor, Swatches
 from .timeline import Timeline
 from .widgets import Flow, panel, quiet, row
@@ -543,7 +544,7 @@ class Studio(QSplitter):
             self.window_.refresh()
 
     def import_png(self):
-        path = QFileDialog.getOpenFileName(self, "PNG の取り込み", "", "PNG (*.png)")[0]
+        path = FileDialog.getOpenFileName(self, "PNG の取り込み", "", "PNG (*.png)")[0]
         if path:
             self.import_file(path)
 
