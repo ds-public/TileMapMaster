@@ -1,0 +1,14 @@
+{
+	"type": "ChipAnimation",
+	"formatVersion": 1,
+	"displayName": "光る",
+	"frameRate": 60,
+	"durationFrames": 90,
+	"tracks": {
+		"color": [
+			{ "frame": 0, "value": "#FFFFFFFF" },
+			{ "frame": 60, "value": "#FFFFE080" },
+			{ "frame": 75, "value": "#FFD0A040" }
+		]
+	}
+}

@@ -1,0 +1,178 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster TileMapLayer v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "TileMapLayer"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"displayName": {
+			"type": "string",
+			"default": ""
+		},
+		"width": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 1024
+		},
+		"height": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 1024
+		},
+		"pivot": {
+			"type": "object",
+			"properties": {
+				"x": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"x-decimals": 6
+				},
+				"y": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"x-decimals": 6
+				}
+			},
+			"required": [
+				"x",
+				"y"
+			],
+			"additionalProperties": false,
+			"default": {
+				"x": 0.5,
+				"y": 0.5
+			},
+			"x-keep": true
+		},
+		"scroll": {
+			"type": "object",
+			"properties": {
+				"mode": {
+					"enum": [
+						"Static",
+						"Auto",
+						"Follow"
+					],
+					"default": "Follow",
+					"x-keep": true
+				},
+				"offset": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "integer",
+							"minimum": -65536,
+							"maximum": 65536
+						},
+						"y": {
+							"type": "integer",
+							"minimum": -65536,
+							"maximum": 65536
+						}
+					},
+					"required": [
+						"x",
+						"y"
+					],
+					"additionalProperties": false,
+					"default": {
+						"x": 0,
+						"y": 0
+					},
+					"x-keep": true
+				},
+				"velocity": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "number",
+							"minimum": -65536,
+							"maximum": 65536,
+							"x-decimals": 4
+						},
+						"y": {
+							"type": "number",
+							"minimum": -65536,
+							"maximum": 65536,
+							"x-decimals": 4
+						}
+					},
+					"required": [
+						"x",
+						"y"
+					],
+					"additionalProperties": false,
+					"default": {
+						"x": 0,
+						"y": 0
+					},
+					"x-keep": true
+				},
+				"factor": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 16,
+							"x-decimals": 4
+						},
+						"y": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 16,
+							"x-decimals": 4
+						}
+					},
+					"required": [
+						"x",
+						"y"
+					],
+					"additionalProperties": false,
+					"default": {
+						"x": 1,
+						"y": 1
+					},
+					"x-keep": true
+				},
+				"repeat": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "boolean"
+						},
+						"y": {
+							"type": "boolean"
+						}
+					},
+					"required": [],
+					"additionalProperties": false,
+					"default": {}
+				}
+			},
+			"required": [],
+			"additionalProperties": false,
+			"default": {},
+			"x-keep": true
+		},
+		"rows": {
+			"type": "array",
+			"description": "区間の内容は専用の処理で検査する"
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"width",
+		"height",
+		"rows"
+	],
+	"additionalProperties": false
+}

@@ -1,0 +1,6 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"image": { "element": "coin_0" },
+	"deployAnimation": "shine"
+}

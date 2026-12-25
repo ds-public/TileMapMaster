@@ -1,0 +1,105 @@
+{
+	"type": "Operations",
+	"formatVersion": 1,
+	"operations": [
+		{ "op": "CreateChipImage", "id": "grass", "displayName": "草地" },
+		{
+			"op": "SetPixelMap",
+			"element": "grass/grass_0",
+			"legend": { ".": null, "g": "#3A7D44", "G": "#6CC36A", "s": "#7A4A2A", "S": "#95603A" },
+			"rows": ["..G...G.", ".GgG.GgG", "gggggggg", "gsggsggs", "sssSssss", "ssssssSs", "sSssssss", "sssssSss"]
+		},
+		{ "op": "CreateChipImage", "id": "soil", "displayName": "土" },
+		{
+			"op": "SetPixelMap",
+			"element": "soil/soil_0",
+			"legend": { "s": "#7A4A2A", "S": "#95603A" },
+			"rows": ["ssssssss", "sSssssss", "sssssSss", "ssssssss", "ssSsssss", "ssssssss", "ssssssSs", "ssssssss"]
+		},
+		{ "op": "CreateChipImage", "id": "hill", "displayName": "遠い山" },
+		{
+			"op": "SetPixelMap",
+			"element": "hill/hill_0",
+			"legend": { "h": "#1E4460" },
+			"rows": ["hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhhhhhhh"]
+		},
+		{ "op": "CreateChipImage", "id": "coin", "displayName": "コイン" },
+		{
+			"op": "SetPixelMap",
+			"element": "coin/coin_0",
+			"legend": { ".": null, "y": "#F2C230", "Y": "#FFF0A0" },
+			"rows": ["..yyyy..", ".yYYyyy.", "yYYyyyyy", "yYyyyyyy", "yYyyyyyy", "yyyyyyyy", ".yyyyyy.", "..yyyy.."]
+		},
+		{ "op": "CreateElement", "element": "coin/coin_1" },
+		{
+			"op": "SetPixelMap",
+			"element": "coin/coin_1",
+			"legend": { ".": null, "y": "#F2C230", "Y": "#FFF0A0" },
+			"rows": ["...yy...", "..yYyy..", "..yYyy..", "..yYyy..", "..yYyy..", "..yyyy..", "..yyyy..", "...yy..."]
+		},
+		{
+			"op": "CreateAnimation",
+			"chipImage": "coin",
+			"id": "spin",
+			"tracks": { "image": [{"frame": 30, "value": {"element": "coin_1"}}] }
+		},
+		{ "op": "SetChipImage", "id": "coin", "deployAnimation": "spin" },
+		{
+			"op": "CreateAttribute",
+			"id": "grass",
+			"displayName": "草地",
+			"chipImage": "grass",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 2, "width": 8, "height": 6 },
+			"strings": ["ground"]
+		},
+		{
+			"op": "CreateAttribute",
+			"id": "soil",
+			"displayName": "土",
+			"chipImage": "soil",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{ "op": "CreateAttribute", "id": "hill", "displayName": "遠い山", "chipImage": "hill" },
+		{
+			"op": "CreateAttribute",
+			"id": "coin",
+			"displayName": "コイン",
+			"chipImage": "coin",
+			"strings": ["item=coin"]
+		},
+		{ "op": "SetLayer", "layer": 0, "displayName": "地形" },
+		{ "op": "FillRect", "layer": 0, "rect": [0, 20, 48, 1], "attribute": "grass" },
+		{ "op": "FillRect", "layer": 0, "rect": [0, 21, 48, 6], "attribute": "soil" },
+		{
+			"op": "SetGrid",
+			"layer": 0,
+			"at": [14, 14],
+			"legend": { ".": null, "o": "coin", "=": "grass", "#": "soil" },
+			"rows": [".oo.", "....", "====", "####"]
+		},
+		{ "op": "AddLayer", "index": 0, "width": 24, "height": 12, "displayName": "山" },
+		{
+			"op": "SetLayer",
+			"layer": 0,
+			"mode": "Follow",
+			"offset": { "x": 0, "y": -4 },
+			"factor": { "x": 0.5, "y": 1 },
+			"repeat": { "x": true }
+		},
+		{
+			"op": "SetGrid",
+			"layer": 0,
+			"at": [0, 6],
+			"legend": { ".": null, "h": "hill" },
+			"rows": [
+				"........hhh.............",
+				".......hhhhh............",
+				"......hhhhhhh......hh...",
+				".....hhhhhhhhh....hhhh..",
+				"....hhhhhhhhhhh..hhhhhh.",
+				"hhhhhhhhhhhhhhhhhhhhhhhh"
+			]
+		}
+	]
+}

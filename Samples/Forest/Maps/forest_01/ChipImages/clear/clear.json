@@ -1,0 +1,6 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"displayName": "全透明",
+	"image": { "element": "clear_0" }
+}

@@ -1,0 +1,106 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster RuntimeAttributes v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "RuntimeAttributes"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"attributes": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"chipImage": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					},
+					"collision": {
+						"type": "object",
+						"properties": {
+							"shape": {
+								"enum": [
+									"None",
+									"Rectangle",
+									"Polygon"
+								]
+							},
+							"x": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 32
+							},
+							"y": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 32
+							},
+							"width": {
+								"type": "integer",
+								"minimum": 1,
+								"maximum": 32
+							},
+							"height": {
+								"type": "integer",
+								"minimum": 1,
+								"maximum": 32
+							},
+							"points": {
+								"type": "array",
+								"minItems": 3,
+								"maxItems": 8,
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 32
+									},
+									"minItems": 2,
+									"maxItems": 2
+								}
+							}
+						},
+						"required": [
+							"shape"
+						],
+						"additionalProperties": false
+					},
+					"strings": {
+						"type": "array",
+						"maxItems": 256,
+						"items": {
+							"type": "string",
+							"maxLength": 4096
+						}
+					}
+				},
+				"required": [
+					"id",
+					"displayName",
+					"chipImage",
+					"collision",
+					"strings"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"attributes"
+	],
+	"additionalProperties": false
+}

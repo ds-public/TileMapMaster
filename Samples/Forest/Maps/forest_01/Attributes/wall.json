@@ -1,0 +1,8 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"displayName": "見えない壁",
+	"chipImage": "clear",
+	"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+	"strings": ["wall"]
+}

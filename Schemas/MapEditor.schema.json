@@ -1,0 +1,43 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster MapEditor v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "MapEditor"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"screen": {
+			"type": "object",
+			"properties": {
+				"width": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 4096
+				},
+				"height": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 4096
+				}
+			},
+			"required": [
+				"width",
+				"height"
+			],
+			"additionalProperties": false,
+			"default": {
+				"width": 384,
+				"height": 216
+			}
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion"
+	],
+	"additionalProperties": false
+}

@@ -1,0 +1,6 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"image": { "element": "water_0" },
+	"deployAnimation": "wave"
+}

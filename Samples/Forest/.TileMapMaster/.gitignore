@@ -1,0 +1,7 @@
+Session.lock
+Session.json
+State.json
+Transactions/
+History/
+Autosave/
+.*.tmp

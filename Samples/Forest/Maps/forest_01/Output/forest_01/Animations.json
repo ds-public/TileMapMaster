@@ -1,0 +1,32 @@
+{
+	"type": "RuntimeAnimations",
+	"formatVersion": 1,
+	"animations": [
+		{
+			"chipImage": "coin",
+			"id": "shine",
+			"displayName": "光る",
+			"frameRate": 60,
+			"durationFrames": 90,
+			"tracks": {
+				"color": [
+					{ "frame": 0, "value": "#FFFFFFFF" },
+					{ "frame": 60, "value": "#FFFFE080" },
+					{ "frame": 75, "value": "#FFD0A040" }
+				]
+			}
+		},
+		{
+			"chipImage": "water",
+			"id": "wave",
+			"displayName": "ゆれる水面",
+			"frameRate": 10,
+			"durationFrames": 12,
+			"tracks": {
+				"flipX": [
+					{ "frame": 6, "value": true }
+				]
+			}
+		}
+	]
+}

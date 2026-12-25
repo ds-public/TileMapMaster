@@ -1,0 +1,81 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster TileMap v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "TileMap"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"displayName": {
+			"type": "string",
+			"default": ""
+		},
+		"chipSize": {
+			"type": "integer",
+			"enum": [
+				8,
+				16,
+				24,
+				32
+			]
+		},
+		"maxColors": {
+			"type": "integer",
+			"enum": [
+				4,
+				16,
+				64,
+				256
+			]
+		},
+		"baseLayer": {
+			"type": "object",
+			"properties": {
+				"number": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 7
+				},
+				"width": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 1024
+				},
+				"height": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 1024
+				}
+			},
+			"required": [
+				"number",
+				"width",
+				"height"
+			],
+			"additionalProperties": false
+		},
+		"layers": {
+			"type": "array",
+			"items": {
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 7
+			},
+			"minItems": 1,
+			"maxItems": 8
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"chipSize",
+		"maxColors",
+		"baseLayer",
+		"layers"
+	],
+	"additionalProperties": false
+}

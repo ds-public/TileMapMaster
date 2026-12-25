@@ -1,0 +1,10 @@
+{
+	"type": "RuntimeTileMap",
+	"formatVersion": 1,
+	"id": "forest_01",
+	"displayName": "森の入口",
+	"chipSize": 8,
+	"maxColors": 16,
+	"baseLayer": { "number": 2, "width": 96, "height": 27 },
+	"layers": [0, 1, 2, 3]
+}

@@ -1,0 +1,6 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"image": { "chipImage": "peak", "element": "peak_0" },
+	"pose": { "flipX": true }
+}

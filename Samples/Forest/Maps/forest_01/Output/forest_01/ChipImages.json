@@ -1,0 +1,133 @@
+{
+	"type": "RuntimeChipImages",
+	"formatVersion": 1,
+	"atlas": { "image": "ChipImages.png", "width": 40, "height": 32, "sizeMode": "MultipleOf8" },
+	"regions": [
+		{ "id": "clear/clear_0", "x": 1, "y": 1, "width": 8, "height": 8 },
+		{ "id": "cloud/cloud_0", "x": 11, "y": 1, "width": 8, "height": 8 },
+		{ "id": "coin/coin_0", "x": 21, "y": 1, "width": 8, "height": 8 },
+		{ "id": "deep/deep_0", "x": 31, "y": 1, "width": 8, "height": 8 },
+		{ "id": "grass/grass_0", "x": 1, "y": 11, "width": 8, "height": 8 },
+		{ "id": "hill/hill_0", "x": 11, "y": 11, "width": 8, "height": 8 },
+		{ "id": "leaf/leaf_0", "x": 21, "y": 11, "width": 8, "height": 8 },
+		{ "id": "peak/peak_0", "x": 31, "y": 11, "width": 8, "height": 8 },
+		{ "id": "slope/slope_0", "x": 1, "y": 21, "width": 8, "height": 8 },
+		{ "id": "soil/soil_0", "x": 11, "y": 21, "width": 8, "height": 8 },
+		{ "id": "stone/stone_0", "x": 21, "y": 21, "width": 8, "height": 8 },
+		{ "id": "water/water_0", "x": 31, "y": 21, "width": 8, "height": 8 }
+	],
+	"chipImages": [
+		{
+			"id": "clear",
+			"displayName": "全透明",
+			"region": "clear/clear_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#00000000",
+			"animation": null
+		},
+		{
+			"id": "cloud",
+			"displayName": "",
+			"region": "cloud/cloud_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFDCE8F4",
+			"animation": null
+		},
+		{
+			"id": "coin",
+			"displayName": "",
+			"region": "coin/coin_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFF2C230",
+			"animation": "shine"
+		},
+		{
+			"id": "deep",
+			"displayName": "",
+			"region": "deep/deep_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF2F6FB0",
+			"animation": null
+		},
+		{
+			"id": "grass",
+			"displayName": "",
+			"region": "grass/grass_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF7A4A2A",
+			"animation": null
+		},
+		{
+			"id": "hill",
+			"displayName": "",
+			"region": "hill/hill_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF16324A",
+			"animation": null
+		},
+		{
+			"id": "leaf",
+			"displayName": "",
+			"region": "leaf/leaf_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4FA060",
+			"animation": null
+		},
+		{
+			"id": "peak",
+			"displayName": "",
+			"region": "peak/peak_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF16324A",
+			"animation": null
+		},
+		{
+			"id": "peak_l",
+			"displayName": "",
+			"region": "peak/peak_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF16324A",
+			"animation": null
+		},
+		{
+			"id": "slope",
+			"displayName": "",
+			"region": "slope/slope_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF7A4A2A",
+			"animation": null
+		},
+		{
+			"id": "slope_l",
+			"displayName": "右上がりの坂",
+			"region": "slope/slope_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF7A4A2A",
+			"animation": null
+		},
+		{
+			"id": "soil",
+			"displayName": "",
+			"region": "soil/soil_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF7A4A2A",
+			"animation": null
+		},
+		{
+			"id": "stone",
+			"displayName": "",
+			"region": "stone/stone_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF5A5F6B",
+			"animation": null
+		},
+		{
+			"id": "water",
+			"displayName": "",
+			"region": "water/water_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF2F6FB0",
+			"animation": "wave"
+		}
+	]
+}

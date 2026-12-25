@@ -1,0 +1,12 @@
+{
+	"type": "ChipAnimation",
+	"formatVersion": 1,
+	"displayName": "ゆれる水面",
+	"frameRate": 10,
+	"durationFrames": 12,
+	"tracks": {
+		"flipX": [
+			{ "frame": 6, "value": true }
+		]
+	}
+}

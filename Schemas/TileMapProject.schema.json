@@ -1,0 +1,33 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster TileMapProject v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "TileMapProject"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"displayName": {
+			"type": "string",
+			"default": ""
+		},
+		"chipSize": {
+			"type": "integer",
+			"enum": [
+				8,
+				16,
+				24,
+				32
+			]
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"chipSize"
+	],
+	"additionalProperties": false
+}

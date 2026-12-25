@@ -1,0 +1,172 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster RuntimeChipImages v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "RuntimeChipImages"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"atlas": {
+			"type": [
+				"object",
+				"null"
+			],
+			"properties": {
+				"image": {
+					"const": "ChipImages.png"
+				},
+				"width": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 2048
+				},
+				"height": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 2048
+				},
+				"sizeMode": {
+					"enum": [
+						"MultipleOf8",
+						"PowerOfTwo"
+					]
+				}
+			},
+			"required": [
+				"image",
+				"width",
+				"height",
+				"sizeMode"
+			],
+			"additionalProperties": false
+		},
+		"regions": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9_-]{1,64}/[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					},
+					"x": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 2047
+					},
+					"y": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 2047
+					},
+					"width": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 2048
+					},
+					"height": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 2048
+					}
+				},
+				"required": [
+					"id",
+					"x",
+					"y",
+					"width",
+					"height"
+				],
+				"additionalProperties": false
+			}
+		},
+		"chipImages": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"region": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9_-]{1,64}/[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					},
+					"pose": {
+						"type": "object",
+						"properties": {
+							"rotation": {
+								"type": "integer",
+								"enum": [
+									0,
+									90,
+									180,
+									270
+								]
+							},
+							"flipX": {
+								"type": "boolean"
+							},
+							"flipY": {
+								"type": "boolean"
+							},
+							"color": {
+								"type": "string",
+								"format": "argb",
+								"pattern": "^#(?:[0-9A-Fa-f]{2})?[0-9A-Fa-f]{6}(?![\\s\\S])"
+							},
+							"visible": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"rotation",
+							"flipX",
+							"flipY",
+							"color",
+							"visible"
+						],
+						"additionalProperties": false
+					},
+					"representativeColor": {
+						"type": "string",
+						"format": "argb",
+						"pattern": "^#(?:[0-9A-Fa-f]{2})?[0-9A-Fa-f]{6}(?![\\s\\S])"
+					},
+					"animation": {
+						"type": [
+							"string",
+							"null"
+						],
+						"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					}
+				},
+				"required": [
+					"id",
+					"displayName",
+					"region",
+					"pose",
+					"representativeColor",
+					"animation"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"atlas",
+		"regions",
+		"chipImages"
+	],
+	"additionalProperties": false
+}

@@ -1,0 +1,76 @@
+"""個人設定。制作データや描画結果に影響するものは含めない。"""
+
+import json
+import os
+from pathlib import Path
+
+from ..core.colors import canonical
+from ..core.problem import Problem
+from .files import replace
+
+RECENT = 10
+# 数値の設定の、既定値・下限・上限。
+NUMBERS = dict(undoLimit=(100, 1, 1000), historyGenerations=(50, 1, 1000), historyMegabytes=(512, 1, 65536))
+# 自動退避の間隔（分）の選択肢と、既定。0 は退避しない。
+BACKUPS, BACKUP = (0, 5, 10, 30, 60), 10
+
+
+def path():
+    return Path(os.environ["APPDATA"]) / "TileMapMaster" / "Settings.json"
+
+
+def load():
+    """読めない、または壊れている場合は、既定の設定として扱う。"""
+    try:
+        data = json.loads(path().read_bytes())
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def save(**items):
+    """保存できなくても編集は続けられるので、失敗は無視する。"""
+    try:
+        path().parent.mkdir(parents=True, exist_ok=True)
+        data = dict(type="Settings", formatVersion=1) | load() | items
+        replace(path(), json.dumps(data, ensure_ascii=False, indent="\t").encode() + b"\n")
+    except (OSError, KeyError):
+        pass
+
+
+def number(key, default=None):
+    """範囲外の値は、既定の設定として扱う。"""
+    standard, low, high = NUMBERS[key]
+    value = load().get(key)
+    return value if type(value) is int and low <= value <= high else standard if default is None else default
+
+
+def backup():
+    """自動退避の間隔（分）。0 なら退避しない。選択肢にない値は、既定の設定として扱う。"""
+    data = load()
+    minutes = data.get("autosaveMinutes")
+    if data.get("autosave") is False:
+        return 0
+    return minutes if type(minutes) is int and minutes in BACKUPS else BACKUP
+
+
+def set_backup(minutes):
+    save(autosave=bool(minutes), autosaveMinutes=minutes)
+
+
+def grid_color():
+    """マップとプレビューのグリッドの色。指定がなければ None。"""
+    try:
+        return canonical(load().get("gridColor"))
+    except (Problem, TypeError, AttributeError):
+        return None
+
+
+def recent():
+    found = load().get("recentProjects", [])
+    return [item for item in found if isinstance(item, str)] if isinstance(found, list) else []
+
+
+def remember(root):
+    root = str(root)
+    save(recentProjects=[root, *(item for item in recent() if item.casefold() != root.casefold())][:RECENT])

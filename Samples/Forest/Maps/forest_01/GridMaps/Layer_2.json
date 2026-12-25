@@ -1,0 +1,43 @@
+{
+	"type": "TileMapLayer",
+	"formatVersion": 1,
+	"displayName": "地形",
+	"width": 96,
+	"height": 27,
+	"pivot": { "x": 0.5, "y": 0.5 },
+	"scroll": {
+		"mode": "Follow",
+		"offset": { "x": 0, "y": 0 },
+		"velocity": { "x": 0, "y": 0 },
+		"factor": { "x": 1, "y": 1 }
+	},
+	"rows": [
+		{ "y": 0, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 1, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 2, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 3, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 4, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 5, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 6, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 7, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 8, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 9, "runs": [[0, 1, "wall"], [63, 3, "coin"], [95, 1, "wall"]] },
+		{ "y": 10, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 11, "runs": [[0, 1, "wall"], [62, 5, "stone"], [95, 1, "wall"]] },
+		{ "y": 12, "runs": [[0, 1, "wall"], [53, 1, "coin"], [55, 1, "coin"], [57, 1, "coin"], [95, 1, "wall"]] },
+		{ "y": 13, "runs": [[0, 1, "wall"], [34, 3, "coin"], [95, 1, "wall"]] },
+		{ "y": 14, "runs": [[0, 1, "wall"], [52, 6, "stone"], [95, 1, "wall"]] },
+		{ "y": 15, "runs": [[0, 1, "wall"], [33, 5, "stone"], [95, 1, "wall"]] },
+		{ "y": 16, "runs": [[0, 1, "wall"], [95, 1, "wall"]] },
+		{ "y": 17, "runs": [[0, 1, "wall"], [22, 1, "slope_l"], [23, 4, "grass"], [27, 1, "slope_r"], [95, 1, "wall"]] },
+		{ "y": 18, "runs": [[0, 1, "wall"], [21, 1, "slope_l"], [22, 6, "soil"], [28, 1, "slope_r"], [95, 1, "wall"]] },
+		{ "y": 19, "runs": [[0, 1, "wall"], [20, 1, "slope_l"], [21, 8, "soil"], [29, 1, "slope_r"], [95, 1, "wall"]] },
+		{ "y": 20, "runs": [[0, 20, "grass"], [20, 10, "soil"], [30, 10, "grass"], [40, 10, "water"], [50, 46, "grass"]] },
+		{ "y": 21, "runs": [[0, 40, "soil"], [40, 10, "deep"], [50, 46, "soil"]] },
+		{ "y": 22, "runs": [[0, 40, "soil"], [40, 10, "deep"], [50, 46, "soil"]] },
+		{ "y": 23, "runs": [[0, 40, "soil"], [40, 10, "deep"], [50, 46, "soil"]] },
+		{ "y": 24, "runs": [[0, 96, "soil"]] },
+		{ "y": 25, "runs": [[0, 96, "soil"]] },
+		{ "y": 26, "runs": [[0, 96, "soil"]] }
+	]
+}

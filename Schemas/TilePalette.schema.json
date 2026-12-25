@@ -1,0 +1,57 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster TilePalette v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "TilePalette"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"displayName": {
+			"type": "string",
+			"default": ""
+		},
+		"maxColors": {
+			"type": "integer",
+			"enum": [
+				4,
+				16,
+				64,
+				256
+			]
+		},
+		"colors": {
+			"type": "array",
+			"maxItems": 256,
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"color": {
+						"type": "string",
+						"format": "argb",
+						"pattern": "^#(?:[0-9A-Fa-f]{2})?[0-9A-Fa-f]{6}(?![\\s\\S])"
+					}
+				},
+				"required": [
+					"name",
+					"color"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"maxColors",
+		"colors"
+	],
+	"additionalProperties": false
+}

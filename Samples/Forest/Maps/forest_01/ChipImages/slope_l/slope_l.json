@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"displayName": "右上がりの坂",
+	"image": { "chipImage": "slope", "element": "slope_0" },
+	"pose": { "flipX": true }
+}

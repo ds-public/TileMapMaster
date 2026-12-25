@@ -1,0 +1,206 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster RuntimeAnimations v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "RuntimeAnimations"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"animations": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"chipImage": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"frameRate": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 120
+					},
+					"durationFrames": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 216000
+					},
+					"tracks": {
+						"type": "object",
+						"properties": {
+							"image": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"frame": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 215999
+										},
+										"value": {
+											"type": "string",
+											"pattern": "^[A-Za-z0-9_-]{1,64}/[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+										}
+									},
+									"required": [
+										"frame",
+										"value"
+									],
+									"additionalProperties": false
+								},
+								"minItems": 1
+							},
+							"rotation": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"frame": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 215999
+										},
+										"value": {
+											"type": "integer",
+											"enum": [
+												0,
+												90,
+												180,
+												270
+											]
+										}
+									},
+									"required": [
+										"frame",
+										"value"
+									],
+									"additionalProperties": false
+								},
+								"minItems": 1
+							},
+							"flipX": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"frame": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 215999
+										},
+										"value": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"frame",
+										"value"
+									],
+									"additionalProperties": false
+								},
+								"minItems": 1
+							},
+							"flipY": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"frame": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 215999
+										},
+										"value": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"frame",
+										"value"
+									],
+									"additionalProperties": false
+								},
+								"minItems": 1
+							},
+							"color": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"frame": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 215999
+										},
+										"value": {
+											"type": "string",
+											"format": "argb",
+											"pattern": "^#(?:[0-9A-Fa-f]{2})?[0-9A-Fa-f]{6}(?![\\s\\S])"
+										}
+									},
+									"required": [
+										"frame",
+										"value"
+									],
+									"additionalProperties": false
+								},
+								"minItems": 1
+							},
+							"visible": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"frame": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 215999
+										},
+										"value": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"frame",
+										"value"
+									],
+									"additionalProperties": false
+								},
+								"minItems": 1
+							}
+						},
+						"required": [],
+						"additionalProperties": false
+					}
+				},
+				"required": [
+					"chipImage",
+					"id",
+					"displayName",
+					"frameRate",
+					"durationFrames",
+					"tracks"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"animations"
+	],
+	"additionalProperties": false
+}

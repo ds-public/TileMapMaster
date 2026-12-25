@@ -1,0 +1,86 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster ChipImage v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "ChipImage"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"displayName": {
+			"type": "string",
+			"default": ""
+		},
+		"image": {
+			"type": "object",
+			"properties": {
+				"chipImage": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+				},
+				"element": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+				}
+			},
+			"required": [
+				"element"
+			],
+			"additionalProperties": false
+		},
+		"pose": {
+			"type": "object",
+			"properties": {
+				"rotation": {
+					"type": "integer",
+					"enum": [
+						0,
+						90,
+						180,
+						270
+					],
+					"default": 0
+				},
+				"flipX": {
+					"type": "boolean",
+					"default": false
+				},
+				"flipY": {
+					"type": "boolean",
+					"default": false
+				},
+				"color": {
+					"type": "string",
+					"format": "argb",
+					"pattern": "^#(?:[0-9A-Fa-f]{2})?[0-9A-Fa-f]{6}(?![\\s\\S])",
+					"default": "#FFFFFFFF"
+				},
+				"visible": {
+					"type": "boolean",
+					"default": true
+				}
+			},
+			"required": [],
+			"additionalProperties": false,
+			"default": {}
+		},
+		"representativeColor": {
+			"type": "string",
+			"format": "argb",
+			"pattern": "^#(?:[0-9A-Fa-f]{2})?[0-9A-Fa-f]{6}(?![\\s\\S])"
+		},
+		"deployAnimation": {
+			"type": "string",
+			"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"image"
+	],
+	"additionalProperties": false
+}

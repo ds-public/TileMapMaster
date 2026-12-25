@@ -1,0 +1,8 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"displayName": "草地",
+	"chipImage": "grass",
+	"collision": { "shape": "Rectangle", "x": 0, "y": 2, "width": 8, "height": 6 },
+	"strings": ["ground", "footstep=grass"]
+}

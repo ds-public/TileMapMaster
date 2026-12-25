@@ -1,0 +1,8 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"displayName": "コイン",
+	"chipImage": "coin",
+	"collision": { "shape": "Rectangle", "x": 1, "y": 1, "width": 6, "height": 6 },
+	"strings": ["item=coin", "value=1"]
+}

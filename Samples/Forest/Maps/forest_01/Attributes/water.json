@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"displayName": "水面",
+	"chipImage": "water",
+	"strings": ["water", "damage=0"]
+}

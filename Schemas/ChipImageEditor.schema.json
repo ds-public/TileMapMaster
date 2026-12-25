@@ -1,0 +1,31 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster ChipImageEditor v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "ChipImageEditor"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"palette": {
+			"type": "string",
+			"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
+		},
+		"paletteMode": {
+			"enum": [
+				"Free",
+				"Warn",
+				"Nearest"
+			],
+			"default": "Free"
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion"
+	],
+	"additionalProperties": false
+}

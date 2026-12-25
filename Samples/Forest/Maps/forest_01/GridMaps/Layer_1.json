@@ -1,0 +1,28 @@
+{
+	"type": "TileMapLayer",
+	"formatVersion": 1,
+	"displayName": "遠い山",
+	"width": 60,
+	"height": 14,
+	"pivot": { "x": 0.5, "y": 0 },
+	"scroll": {
+		"mode": "Follow",
+		"offset": { "x": 0, "y": -108 },
+		"velocity": { "x": 0, "y": 0 },
+		"factor": { "x": 0.5, "y": 0.5 },
+		"repeat": { "x": true }
+	},
+	"rows": [
+		{ "y": 3, "runs": [[29, 1, "peak_l"], [30, 1, "peak"]] },
+		{ "y": 4, "runs": [[28, 1, "peak_l"], [29, 2, "hill"], [31, 1, "peak"]] },
+		{ "y": 5, "runs": [[9, 1, "peak_l"], [10, 1, "peak"], [27, 1, "peak_l"], [28, 4, "hill"], [32, 1, "peak"], [50, 1, "peak_l"], [51, 1, "peak"]] },
+		{ "y": 6, "runs": [[8, 1, "peak_l"], [9, 2, "hill"], [11, 1, "peak"], [26, 1, "peak_l"], [27, 6, "hill"], [33, 1, "peak"], [49, 1, "peak_l"], [50, 2, "hill"], [52, 1, "peak"]] },
+		{ "y": 7, "runs": [[7, 1, "peak_l"], [8, 4, "hill"], [12, 1, "peak"], [25, 1, "peak_l"], [26, 8, "hill"], [34, 1, "peak"], [48, 1, "peak_l"], [49, 4, "hill"], [53, 1, "peak"]] },
+		{ "y": 8, "runs": [[6, 1, "peak_l"], [7, 6, "hill"], [13, 1, "peak"], [24, 1, "peak_l"], [25, 10, "hill"], [35, 1, "peak"], [47, 1, "peak_l"], [48, 6, "hill"], [54, 1, "peak"]] },
+		{ "y": 9, "runs": [[5, 1, "peak_l"], [6, 8, "hill"], [14, 1, "peak"], [23, 1, "peak_l"], [24, 12, "hill"], [36, 1, "peak"], [46, 1, "peak_l"], [47, 8, "hill"], [55, 1, "peak"]] },
+		{ "y": 10, "runs": [[4, 1, "peak_l"], [5, 10, "hill"], [15, 1, "peak"], [22, 1, "peak_l"], [23, 14, "hill"], [37, 1, "peak"], [45, 1, "peak_l"], [46, 10, "hill"], [56, 1, "peak"]] },
+		{ "y": 11, "runs": [[3, 1, "peak_l"], [4, 12, "hill"], [16, 1, "peak"], [21, 1, "peak_l"], [22, 16, "hill"], [38, 1, "peak"], [44, 1, "peak_l"], [45, 12, "hill"], [57, 1, "peak"]] },
+		{ "y": 12, "runs": [[2, 1, "peak_l"], [3, 14, "hill"], [17, 1, "peak"], [20, 1, "peak_l"], [21, 18, "hill"], [39, 1, "peak"], [43, 1, "peak_l"], [44, 14, "hill"], [58, 1, "peak"]] },
+		{ "y": 13, "runs": [[1, 1, "peak_l"], [2, 16, "hill"], [18, 1, "peak"], [19, 1, "peak_l"], [20, 20, "hill"], [40, 1, "peak"], [42, 1, "peak_l"], [43, 16, "hill"], [59, 1, "peak"]] }
+	]
+}

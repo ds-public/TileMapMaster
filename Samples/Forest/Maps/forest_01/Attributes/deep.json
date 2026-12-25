@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"displayName": "水中",
+	"chipImage": "deep",
+	"strings": ["water"]
+}
