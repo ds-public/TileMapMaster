@@ -223,6 +223,7 @@ def test_kill_at_every_file_change(sandbox, tmp_path, send, run, command):
         consistent(root)
         return process.returncode, errors, tree(root / "Maps")
 
+    sandbox.age()
     before = tree(sandbox.root / "Maps")
     status, errors, after = attempt(0)
     assert status == 0 and after != before

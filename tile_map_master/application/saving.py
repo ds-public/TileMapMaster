@@ -1,6 +1,6 @@
 """排他制御を含む、読み取りと保存の手順。"""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ import numpy as np
 from ..adapters import handover, history, json_io, transactions
 from ..adapters.files import content, digest, replace, safe, write_synced
 from ..adapters.locking import access, editing
-from ..adapters.project import SETTINGS, Project, entries, revision
+from ..adapters.project import Project, entries, now, project_file, revision, stamped
 from ..core.forms import encode
 from ..core.ids import check_id
 from ..core.model import Layer
@@ -56,9 +56,18 @@ def _serial(root):
         return 0
 
 
-def next_state(root):
-    """1 つ進めた通し番号。同じ保存単位に含め、戻したときに食い違わないようにする。"""
-    return {STATE: encode(head("ProjectState", serial=_serial(root) + 1))}
+def next_state(root, values=()):
+    """1 つ進めた通し番号と、保存した日時。同じ保存単位に含め、戻したときに食い違わないようにする。"""
+    return {STATE: encode(head("ProjectState", serial=_serial(root) + 1))} | stamped(root, values)
+
+
+def describe_project(root, values, held=False, owner="GUI"):
+    """プロジェクトの表示名と説明（displayName、memo）を変える。held は、編集権をすでに持っているか。"""
+    root = Path(root)
+    with nullcontext() if held else writing(root, owner):
+        with access(root, write=True):
+            transactions.save(root, next_state(root, values))
+    return Project(root).definition
 
 
 def commit(root, name, files, changes, extra, checkpoint=_ignore, unchecked=frozenset(), **options):
@@ -139,22 +148,24 @@ def loaded(project, name, dry_run=False, expected=None, checkpoint=_ignore, vali
         yield data
 
 
-def create_project(path, chip_size, display_name="", dry_run=False):
+def create_project(path, chip_size, display_name="", dry_run=False, memo=""):
     root = Path(path).resolve()
     if root.exists() and (not root.is_dir() or any(root.iterdir())):
         raise Problem("INVALID_ARGUMENT", f"{path} は空のフォルダではありません。", value=str(path))
-    definition = json_io.checked("TileMapProject", head("TileMapProject", displayName=display_name, chipSize=chip_size))
+    definition = json_io.checked("TileMapProject", head(
+        "TileMapProject", displayName=display_name, memo=memo, savedAt=now(), chipSize=chip_size))
+    file = project_file(root, True)
     if not dry_run:
         folder = root / ".TileMapMaster"
         try:
             folder.mkdir(parents=True)
             write_synced(folder / ".gitignore", "".join(f"{name}\n" for name in IGNORED).encode())
-            # Project.json があるフォルダをプロジェクトとみなすので、最後に書く。
-            replace(root / SETTINGS, encode(definition))
+            # 管理ファイルがあるフォルダをプロジェクトとみなすので、最後に書く。
+            replace(root / file, encode(definition))
         except OSError as exc:
             raise Problem("WRITE_FAILED", f"{path} にプロジェクトを作成できません。{exc.strerror}") from exc
     return dict(committed=not dry_run, changed=True, project=str(root),
-                createdFiles=[".TileMapMaster/.gitignore", SETTINGS])
+                createdFiles=[".TileMapMaster/.gitignore", file])
 
 
 def create_map(project: Project, name, width, height, max_colors, display_name="", dry_run=False, checkpoint=_ignore):

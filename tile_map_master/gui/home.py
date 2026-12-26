@@ -1,11 +1,10 @@
-"""プロジェクトの選択と、マップの一覧。"""
+"""マップの一覧。"""
 
-from pathlib import Path
+from html import escape
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton, QWidget
 
-from ..adapters import settings
 from .widgets import panel
 
 ROLE = Qt.ItemDataRole.UserRole
@@ -15,26 +14,20 @@ class Home(QWidget):
     """押されたボタンは、名前で主画面に伝える。"""
 
     requested = Signal(str)
-    project_chosen = Signal(str)
     map_chosen = Signal(str)
 
     def __init__(self):
         super().__init__()
+        # 画面全体の最小幅にもなる。これより狭いと、画像モードのタイムラインが隠れる。
+        self.setMinimumWidth(1090)
         layout = QHBoxLayout(self)
         layout.addStretch(1)
-        box, column = panel("プロジェクト")
-        box.setFixedWidth(440)
-        layout.addWidget(box)
-        column.addLayout(self.buttons(("open", "開く"), ("create_project", "新規作成")))
-        column.addWidget(QLabel("最近使ったプロジェクト（ダブルクリックで開く）"))
-        self.recent = QListWidget()
-        self.recent.itemActivated.connect(lambda item: self.project_chosen.emit(item.data(ROLE)))
-        column.addWidget(self.recent)
         box, column = panel("マップ（ダブルクリックで開く）")
         box.setFixedWidth(620)
         layout.addWidget(box)
-        self.title = QLabel(wordWrap=True)
+        self.title = QLabel(wordWrap=True, textFormat=Qt.TextFormat.PlainText)
         column.addWidget(self.title)
+        column.addLayout(self.buttons(("open", "プロジェクトを開く、作る")))
         self.maps = QListWidget()
         self.maps.itemActivated.connect(lambda item: self.map_chosen.emit(item.data(ROLE)))
         self.maps.currentItemChanged.connect(self.update_buttons)
@@ -61,17 +54,13 @@ class Home(QWidget):
 
     def refresh(self, space):
         self.space = space
-        self.recent.clear()
-        for name in settings.recent():
-            item = QListWidgetItem(f"{Path(name).name}\n{name}")
-            item.setData(ROLE, name)
-            self.recent.addItem(item)
         before = self.selected()
         self.maps.clear()
         if space:
             project = space.project
             title = project.definition.get("displayName", "") or project.root.name
             self.title.setText(f"{title}　チップ寸法 {project.definition['chipSize']} px\n{project.root}")
+            self.title.setToolTip(escape(project.definition.get("memo", "")).replace("\n", "<br>"))
             for name in project.maps():
                 definition, problems = project.summary(name)
                 text = f"{name}  {(definition or {}).get('displayName', '')}"

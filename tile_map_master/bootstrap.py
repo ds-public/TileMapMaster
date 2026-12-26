@@ -46,9 +46,11 @@ def gui_main():
         # コンソールのない pythonw で起動する前に、起動できるかどうかだけを確かめる。
         return 0
     from PySide6.QtWidgets import QApplication
+    from .gui import start
     from .gui.window import Window
     app = QApplication(sys.argv)
     window = Window()
     sys.excepthook = window.unexpected
-    window.show()
+    if not start.begin(window, *sys.argv[1:2]):
+        return 0
     return app.exec()

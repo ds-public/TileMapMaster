@@ -95,6 +95,7 @@ CONFIRM = switch("--confirm", "確認が必要な影響を承認する")
 EXPECT = option("--expect-revision", "照合値が一致する場合だけ変更する", metavar="HASH")
 DRY_RUN = switch("--dry-run", "検証と結果の計算だけを行い、書き込まない")
 DISPLAY_NAME = option("--display-name", "表示名", default="", metavar="TEXT")
+MEMO = option("--memo", "プロジェクトの説明。1000 文字まで", metavar="TEXT")
 ELEMENT = option("--element", "要素画像。CHIP/ELEMENT の形式", metavar="CHIP/ELEMENT")
 
 
@@ -170,7 +171,15 @@ def validate(found, args, warnings):
 
 
 def create_project(args, warnings):
-    return saving.create_project(args.target, args.chip_size, args.display_name, args.dry_run)
+    return saving.create_project(args.target, args.chip_size, args.display_name, args.dry_run, args.memo or "")
+
+
+def set_project(args, warnings):
+    names = dict(displayName=args.display_name, memo=args.memo)
+    values = {key: value for key, value in names.items() if value is not None}
+    if not values:
+        raise Problem("INVALID_ARGUMENT", "--display-name か --memo を指定してください。")
+    return dict(committed=True, changed=True, project=saving.describe_project(project(args).root, values, owner="CLI"))
 
 
 def create(args, warnings):
@@ -342,7 +351,10 @@ COMMANDS = {
                               ("create-project MyGame --chip-size 16",),
                               (("target", dict(metavar="PATH")),
                                option("--chip-size", "チップ寸法", type=int, choices=(8, 16, 24, 32), required=True),
-                               DISPLAY_NAME, DRY_RUN)),
+                               DISPLAY_NAME, MEMO, DRY_RUN)),
+    "set-project": Command("プロジェクトの表示名と説明を変える", set_project, "",
+                           ("set-project --display-name 森のゲーム --memo 体験版",),
+                           (PROJECT, option("--display-name", "表示名", metavar="TEXT"), MEMO)),
     "create": Command("マップを作る", create, "M",
                       ("create forest_01 --width 128 --height 32 --colors 16 --json",),
                       (MAP, PROJECT, option("--width", "基準レイヤーの幅（セル数）", type=int, required=True),

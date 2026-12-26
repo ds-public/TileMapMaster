@@ -1,19 +1,81 @@
 """プロジェクトの探索と、制作データ一式の読み込み。"""
 
+from datetime import datetime, timezone
 import gc
 import os
 from pathlib import Path
 
 from ..core import progress, validation
+from ..core.forms import encode
 from ..core.ids import check_id
 from ..core.layers import read_rows
 from ..core.model import Chip, Layer, MapData
 from ..core.problem import Problem, Problems
 from . import json_io, png_io
-from .files import digest, is_link
+from .files import content, digest, is_link
 
-SETTINGS = ".TileMapMaster/Project.json"
+# プロジェクトの管理ファイル。{プロジェクトフォルダ名}.tmm.json をプロジェクトの直下に置く。
+SUFFIX = ".tmm.json"
+# 以前の版の管理ファイル。次に保存するときに、新しい名前へ替える。
+LEGACY = ".TileMapMaster/Project.json"
 VARIABLE = "TILEMAPMASTER_PROJECT"
+
+
+def project_files(root):
+    """管理ファイルの候補。新しい名前のものがなければ、以前の名前のもの。"""
+    root = Path(root)
+    found = sorted(path.name for path in root.glob("*" + SUFFIX) if path.is_file())
+    return found or [LEGACY] * (root / LEGACY).is_file()
+
+
+def project_file(root, saving=False):
+    """管理ファイルの、root からの相対パス。saving なら、保存に使う名前。
+
+    フォルダの名前を変えても使えるよう、1 つだけなら、フォルダと名前が違っていてもよい。
+    """
+    root = Path(root)
+    name = root.name + SUFFIX
+    found = [file for file in project_files(root) if not (saving and file == LEGACY)]
+    same = [file for file in found if file.casefold() == name.casefold()]
+    if same or len(found) == 1:
+        return (same or found)[0]
+    if found:
+        raise Problem("INVALID_ARGUMENT", f"プロジェクトの管理ファイルが複数あります。{name} だけを残してください。",
+                      value=found)
+    return name
+
+
+def read_definition(root):
+    """管理ファイルの内容。"""
+    file = project_file(root)
+    problems = []
+    data = json_io.load(read_bytes(Path(root) / file, file), "TileMapProject", problems.append)
+    if problems:
+        problems[0].place["file"] = file
+        raise problems[0]
+    return json_io.canonical("TileMapProject", data)
+
+
+def saved_at(root):
+    """プロジェクトを最後に保存した日時。記録がなければ、管理ファイルの更新日時。"""
+    text = read_definition(root).get("savedAt")
+    found = datetime.fromisoformat(text) if text else datetime.fromtimestamp(
+        (Path(root) / project_file(root)).stat().st_mtime, timezone.utc)
+    return found.astimezone()
+
+
+def now():
+    """管理ファイルに書く、今の日時。"""
+    return f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}"
+
+
+def stamped(root, values=()):
+    """管理ファイルに、今の日時と values を書くための変更。以前の名前のものは消す。"""
+    old, new = project_file(root), project_file(root, True)
+    if content(Path(root) / old) is None:
+        return {}
+    data = read_definition(root) | dict(values) | dict(savedAt=now())
+    return {new: encode(json_io.checked("TileMapProject", data))} | ({old: None} if old != new else {})
 
 
 def find_project(explicit=None):
@@ -21,12 +83,12 @@ def find_project(explicit=None):
     named = explicit or os.environ.get(VARIABLE)
     if named:
         root = Path(named).resolve()
-        if not (root / SETTINGS).is_file():
+        if not project_files(root):
             raise Problem("INVALID_ARGUMENT", f"{named} はプロジェクトではありません。", value=str(named))
         return root
     here = Path.cwd()
     for folder in (here, *here.parents):
-        if (folder / SETTINGS).is_file():
+        if project_files(folder):
             return folder
     raise Problem("INVALID_ARGUMENT", "プロジェクトが見つかりません。--project で指定してください。")
 
@@ -66,12 +128,7 @@ def revision(files):
 class Project:
     def __init__(self, root):
         self.root = Path(root)
-        found = []
-        data = json_io.load(read_bytes(self.root / SETTINGS, SETTINGS), "TileMapProject", found.append)
-        if found:
-            found[0].place["file"] = SETTINGS
-            raise found[0]
-        self.definition = json_io.canonical("TileMapProject", data)
+        self.definition = read_definition(self.root)
 
     def maps(self, warn=lambda problem: None):
         """マップ ID を文字コード順に返す。マップとみなせないものは warn に渡す。"""

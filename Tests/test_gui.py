@@ -14,6 +14,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from tile_map_master.adapters import locking, settings
+from tile_map_master.application.saving import create_project
 from tile_map_master.application.session import whole
 from tile_map_master.cli import execute
 from tile_map_master.core.model import Layer
@@ -621,12 +622,13 @@ def test_quit_with_several_maps(gui):
     assert gui.cli("info", "Other")["data"]["displayName"] == "2"
 
 
-def test_projects_and_maps(blank, sandbox, qtbot, tmp_path):
+def test_projects_and_maps(blank, sandbox, qtbot, tmp_path, monkeypatch):
     gui = Driver(blank, sandbox, qtbot)
-    gui.fields = [lambda fields: (fields["場所"].findChildren(type(blank.attributes.search))[0].setText(str(tmp_path)),
-                                  fields["名前"].setText("新作"))]
-    blank.home.requested.emit("create_project")
-    assert blank.space.project.definition["chipSize"] == 16 and settings.recent() == [str(tmp_path / "新作")]
+    create_project(tmp_path / "new", 16, "新作")
+    monkeypatch.setattr("tile_map_master.gui.start.choose", lambda parent, **options: tmp_path / "new")
+    blank.home.requested.emit("open")
+    assert blank.space.project.definition["chipSize"] == 16 and settings.recent() == [str(tmp_path / "new")]
+    assert blank.windowTitle().startswith("新作　TileMapMaster")
     gui.fields = [lambda fields: fields["ID"].setText("a/b")]
     blank.home.requested.emit("create_map")
     assert "ID は" in gui.asked[-1][1]
@@ -652,7 +654,7 @@ def test_projects_and_maps(blank, sandbox, qtbot, tmp_path):
     blank.home.requested.emit("delete_map")
     assert blank.space.project.maps() == ["copy"] and not blank.opened
     blank.open_project(sandbox.root)
-    assert settings.recent() == [str(sandbox.root), str(tmp_path / "新作")]
+    assert settings.recent() == [str(sandbox.root), str(tmp_path / "new")]
 
 
 def test_broken_project_and_map(gui, tmp_path):

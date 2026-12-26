@@ -55,6 +55,7 @@ def list_maps(project: Project, warnings):
             item["reason"] = problems[0].message
         items.append(item)
     return dict(project=str(project.root), displayName=project.definition.get("displayName", ""),
+                memo=project.definition.get("memo", ""), savedAt=project.definition.get("savedAt", ""),
                 chipSize=project.definition["chipSize"], count=len(items), maps=items)
 
 

@@ -79,7 +79,7 @@ def check_map(data, project, report):
     """Map.json とプロジェクト・レイヤーの一致。"""
     definition = data.definition
     if definition["chipSize"] != project["chipSize"]:
-        report(Problem("INVALID_VALUE", "chipSize が Project.json と一致しません。"))
+        report(Problem("INVALID_VALUE", "chipSize が、プロジェクトのチップ寸法と一致しません。"))
     numbers = definition["layers"]
     if numbers != list(range(len(numbers))):
         report(Problem("INVALID_VALUE", "layers は 0 からの連番で指定してください。", value=numbers))

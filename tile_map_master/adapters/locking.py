@@ -46,6 +46,8 @@ def _acquire(stream, offset, flags):
 def _open(root):
     path = safe(root, f"{FOLDER}/Session.lock")
     try:
+        # 管理ファイルとマップだけを写したプロジェクトも開けるようにする。
+        path.parent.mkdir(exist_ok=True)
         return path.open("a+b")
     except OSError as exc:
         raise Problem("READ_FAILED", f"ロックファイルを開けません。{exc.strerror}", file=path.name) from exc

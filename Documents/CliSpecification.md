@@ -57,7 +57,8 @@ python tilemapmaster.py <コマンド> [対象] [オプション]
 
 | コマンド | 内容 |
 | --- | --- |
-| `create-project PATH --chip-size S [--display-name 名称]` | プロジェクトを作る。既存の空でないフォルダにはエラー |
+| `create-project PATH --chip-size S [--display-name 名称] [--memo 説明]` | プロジェクトを作る。既存の空でないフォルダにはエラー |
+| `set-project [--display-name 名称] [--memo 説明]` | プロジェクトの表示名と説明を変える |
 | `create M --width W --height H --colors N [--display-name 名称]` | マップを作る |
 | `duplicate M --to ID` | マップを複製する |
 | `rename M --to ID` | マップ ID を変更する |
@@ -301,7 +302,7 @@ SpriteMaster と同じ番号体系とします。
 
 | GUI の機能 | CLI |
 | --- | --- |
-| プロジェクト、マップの作成と管理 | `create-project`、`create`、`duplicate`、`rename`、`delete`、`SetMap` |
+| プロジェクト、マップの作成と管理 | `create-project`、`set-project`、`create`、`duplicate`、`rename`、`delete`、`SetMap` |
 | レイヤーの管理と設定 | 第 4.1 節の操作 |
 | セルの編集、コピーと貼り付け | 第 4.2 節の操作 |
 | 属性の編集 | 第 4.3 節の操作 |

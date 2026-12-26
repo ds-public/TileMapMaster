@@ -90,6 +90,16 @@ def recent():
     return [item for item in found if isinstance(item, str)] if isinstance(found, list) else []
 
 
+def forget(root):
+    """最近開いたプロジェクトの一覧から除く。"""
+    save(recentProjects=[item for item in recent() if item.casefold() != str(root).casefold()])
+
+
+def auto_open():
+    """最後に開いたプロジェクトを、起動したときに自動で開くか。"""
+    return load().get("autoOpen") is True
+
+
 def remember(root):
     root = str(root)
     save(recentProjects=[root, *(item for item in recent() if item.casefold() != root.casefold())][:RECENT])

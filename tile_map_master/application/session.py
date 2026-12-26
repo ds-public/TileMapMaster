@@ -15,7 +15,7 @@ import numpy as np
 from ..adapters import autosaves, transactions
 from ..adapters.files import content, digest
 from ..adapters.locking import access
-from ..adapters.project import SETTINGS, Project, read_bytes, revision
+from ..adapters.project import Project, project_file, read_bytes, read_definition, revision
 from ..core.model import Layer, MapData
 from ..core.problem import Problem, Problems
 from . import managing, operations
@@ -439,7 +439,12 @@ class Workspace:
     # ---- 外部変更
 
     def state(self):
-        return content(self.project.root / STATE), content(self.project.root / SETTINGS)
+        root = self.project.root
+        try:
+            return content(root / STATE), content(root / project_file(root))
+        except Problem:
+            # 管理ファイルが複数ある間は、使えるものを決められない。
+            return content(root / STATE), None
 
     def moved(self):
         """前回の確認の後に、他のプロセスが保存した可能性があるかどうか。"""
@@ -449,6 +454,10 @@ class Workspace:
         """外部で変更された、未保存の変更がないマップ。消えたマップも含む。"""
         stamp = self.state()
         result = []
+        try:
+            self.project.definition = read_definition(self.project.root)
+        except Problem:
+            pass  # 名前と説明は、読めるようになるまで前の内容を使う。
         for session in list(self.sessions.values()):
             if session.dirty or session.ready:
                 continue

@@ -30,7 +30,7 @@ class Sandbox:
     def __init__(self, root):
         self.root = Path(root)
         self.map = self.root / "Maps" / "Demo"
-        self.put("../../.TileMapMaster/Project.json", self.head("TileMapProject", chipSize=8))
+        self.age()
         self.put("Map.json", self.head("TileMap", displayName="見本", chipSize=8, maxColors=4,
                                        baseLayer=dict(number=0, width=6, height=4), layers=[0, 1]))
         self.put("GridMaps/Layer_0.json", self.layer(6, 4, [
@@ -52,6 +52,10 @@ class Sandbox:
         self.put("ChipImages/grass/.TileMapMaster/Editor.json", self.head("ChipImageEditor", palette="forest"))
         self.put("ChipImages/Palettes/forest.json", self.head("TilePalette", maxColors=4, colors=[
             dict(name="透明", color="#00000000"), dict(name="葉", color="#00FF00")]))
+
+    def age(self):
+        """保存した日時を古くし、次の保存で必ず書き換わるようにする。"""
+        self.put(f"../../{self.root.name}.tmm.json", self.head("TileMapProject", savedAt="2026-01-02T03:04:05Z", chipSize=8))
 
     @staticmethod
     def head(kind, **items):

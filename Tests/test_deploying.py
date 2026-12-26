@@ -275,6 +275,7 @@ def test_kill_at_every_file_change(sandbox, tmp_path):
     sandbox.put("GridMaps/Layer_1.json", sandbox.layer(3, 2, [{"y": 0, "runs": [[0, 3, "soil"]]}]))
     sandbox.put("GridMaps/Layer_0.json", sandbox.layer(6, 4, []))
     before = tree(sandbox.root)
+    sandbox.age()
 
     def attempt(number):
         root = tmp_path / f"run{number}"

@@ -55,7 +55,6 @@ class Frame(QMainWindow):
         layout.addWidget(self.pages, 1)
         self.home = Home()
         self.home.requested.connect(lambda name: self.guard(getattr(self, name)))
-        self.home.project_chosen.connect(lambda root: self.guard(lambda: self.open_project(root)))
         self.home.map_chosen.connect(lambda name: self.guard(lambda: self.open_map(name)))
         self.pages.addWidget(self.home)
         columns = QSplitter(Qt.Orientation.Horizontal, childrenCollapsible=False)
@@ -185,7 +184,6 @@ class Frame(QMainWindow):
         """名前、表示、キー、処理。使える条件は update_actions で決める。"""
         menus = (
             ("ファイル", (
-                ("create_project", "プロジェクトを新規作成…", "", self.create_project),
                 ("open", "プロジェクトを開く…", "Ctrl+O", self.open),
                 ("create_map", "マップを新規作成…", "Ctrl+N", self.create_map),
                 None,

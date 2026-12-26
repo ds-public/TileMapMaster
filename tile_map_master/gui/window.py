@@ -6,19 +6,19 @@ from pathlib import Path
 import numpy as np
 from PySide6.QtCore import QEventLoop, Qt, QTimer
 from PySide6.QtWidgets import (
-    QAbstractSpinBox, QApplication, QComboBox, QLineEdit, QListWidget, QListWidgetItem, QMessageBox,
-    QPushButton)
+    QAbstractSpinBox, QApplication, QComboBox, QLineEdit, QListWidget, QListWidgetItem, QMessageBox)
 
 from ..adapters import handover, settings
 from ..application import managing
-from ..application.saving import create_map, create_project
+from ..application.saving import create_map, describe_project
 from ..application.session import Workspace
 from ..core.animation import POSE, posed
 from ..core.problem import Problem, Problems
+from .. import VERSION
+from . import start
 from .dialogs import Busy
 from .frame import COLORS, Frame
 from .management import Management
-from .qt_dialogs import FileDialog
 from .state import Job, Tab
 from .widgets import Form, Number, row
 
@@ -396,9 +396,24 @@ class Window(Management, Frame):
     # ---- プロジェクトとマップ
 
     def open(self):
-        root = FileDialog.getExistingDirectory(self, "プロジェクトのフォルダを選ぶ")
+        """一覧から選ぶか、新しく作る。"""
+        root = self.hold(lambda: start.choose(self, opened=self.space and self.space.project.root,
+                                              describe=self.describe_project))
+        # 表示名を変えていることがある。
+        self.home.refresh(self.space)
+        self.update_title()
         if root:
             self.open_project(root)
+
+    def describe_project(self, values):
+        """開いているプロジェクトの表示名と説明を変える。"""
+        space = self.space
+        space.project.definition = describe_project(space.project.root, values, space.holding)
+
+    def update_title(self):
+        definition = self.space.project.definition if self.space else {}
+        name = definition.get("displayName") or (self.space.project.root.name if self.space else "")
+        self.setWindowTitle(f"{name}　TileMapMaster {VERSION}" if name else f"TileMapMaster {VERSION}")
 
     def open_project(self, root):
         root = Path(root).resolve()
@@ -414,26 +429,10 @@ class Window(Management, Frame):
         settings.remember(root)
         self.tabs.setCurrentIndex(0)
         self.home.refresh(space)
+        self.update_title()
         self.update_actions()
         self.update_status()
         self.offer_recovery()
-
-    def create_project(self):
-        place, name, size = QLineEdit(str(Path.home() / "Documents")), QLineEdit(), QComboBox()
-        browse = QPushButton("選ぶ…")
-        browse.clicked.connect(lambda: place.setText(FileDialog.getExistingDirectory(self, "場所を選ぶ", place.text())
-                                                     or place.text()))
-        size.addItems([f"{n} px" for n in (8, 16, 24, 32)])
-        size.setCurrentIndex(1)
-        if not self.form("プロジェクトの新規作成", [("場所", row(place, browse)), ("名前", name), ("チップ寸法", size)],
-                         "チップ寸法は後から変更できません。", "作成"):
-            return
-        title = name.text().strip()
-        if not title or set(title) & set('\\/:*?"<>|'):
-            raise Problem("INVALID_ARGUMENT", "フォルダ名に使える名前を入力してください。")
-        root = Path(place.text()) / title
-        create_project(root, int(size.currentText().split()[0]), title)
-        self.open_project(root)
 
     def open_map(self, name=None):
         name = name or self.home.selected()

@@ -8,8 +8,10 @@ from PySide6.QtCore import QPointF, Qt
 from PySide6.QtTest import QTest
 
 from tile_map_master.adapters.png_io import read
+from tile_map_master.adapters.project import Project
 from tile_map_master.cli import execute
 from tile_map_master.core.colors import canonical
+from tile_map_master.gui import start
 from tile_map_master.gui.widgets import Number
 
 from test_gui import CTRL, LEFT, NONE, Driver as MapDriver, blank  # noqa: F401
@@ -168,12 +170,12 @@ class Maker:
 def make_by_gui(folder, window, qtbot):
     maker = Maker(window, qtbot)
 
-    def place(fields):
-        fields["場所"].layout().itemAt(0).widget().setText(str(folder))
-        fields["名前"].setText("First")
-        fields["チップ寸法"].setCurrentText("8 px")
-    maker.map.fields = [place]
-    window.home.requested.emit("create_project")
+    dialog = start.NewProject(window, folder)
+    dialog.name.setText("First")
+    dialog.folder.setText("First")
+    dialog.size.setCurrentText("8 px")
+    dialog.finish()
+    window.open_project(dialog.path)
     maker.fill(lambda: window.home.requested.emit("create_map"), ID="first_map", 表示名="はじめてのマップ", 幅と高さ=(48, 27),
                色数上限="16 色")
     qtbot.wait(30)
@@ -192,7 +194,8 @@ def test_same_map_from_scratch(blank, qtbot, tmp_path):  # noqa: F811
     one, other = tree(cli / "Maps"), tree(gui / "Maps")
     assert one.keys() == other.keys()
     assert [file for file in one if one[file] != other[file]] == []
-    assert (cli / ".TileMapMaster/Project.json").read_bytes() == (gui / ".TileMapMaster/Project.json").read_bytes()
+    one, other = (Project(root).definition for root in (cli, gui))
+    assert one | dict(savedAt="") == other | dict(savedAt="")
 
 
 def test_tutorial_picture(tmp_path):

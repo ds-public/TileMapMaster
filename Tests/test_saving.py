@@ -26,9 +26,10 @@ def operations(items):
 
 
 def tree(root):
-    """制作データと通し番号。ロックの表示用情報と、日時を含む保存履歴は除く。"""
+    """制作データと通し番号。ロックの表示用情報と、日時を含む管理ファイルと保存履歴は除く。"""
     return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*")
-            if p.is_file() and not p.name.startswith("Session.") and "History" not in p.parts}
+            if p.is_file() and not p.name.startswith("Session.") and not p.name.endswith(".tmm.json")
+            and "History" not in p.parts}
 
 
 def apply(sandbox, items=CHANGE, checkpoint=lambda phase: None, **options):
