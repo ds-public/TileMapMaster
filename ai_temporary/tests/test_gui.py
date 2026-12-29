@@ -15,10 +15,12 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from tile_map_master.adapters import locking, settings
+from tile_map_master.application import managing
 from tile_map_master.application.saving import create_project
 from tile_map_master.application.session import whole
 from tile_map_master.cli import execute
 from tile_map_master.core.model import Layer
+from tile_map_master.core.problem import Problem
 from tile_map_master.core.rendering import Renderer, placement, scene_from_map
 from tile_map_master.gui.canvas import stamp
 from tile_map_master.gui.widgets import identity
@@ -741,6 +743,7 @@ def test_preview_map(gui):
     assert not settings.preview_map()
     hidden = shot(preview).copy()
     changed = np.argwhere((shown != hidden).any(axis=2))
+    assert area.width() <= preview.extent()[0] / 8 + 1 and area.height() <= preview.extent()[1] / 8 + 1
     assert len(changed) and changed[:, 1].min() >= area.left() - 4 and changed[:, 0].max() <= area.bottom() + 4
     player.map.setChecked(True)
     shot(preview)
@@ -936,3 +939,52 @@ def test_work_blocks_editing(gui):
     with pytest.raises(ZeroDivisionError):
         gui.window.work("試験", lambda: 1 // 0)
     assert gui.window.centralWidget().isEnabled()
+
+
+# ---- 最後に開いていたマップ
+
+
+def test_last_map_is_opened(gui):
+    window, project = gui.window, gui.window.space.project
+    root = project.root
+    for name in ("Second", "Third"):
+        window.home.maps.setCurrentRow(0)
+        window.manage(lambda: managing.duplicate(project, "Demo", name, []))
+        window.open_map(name)
+    window.open_map("Second")
+    assert settings.last_map(root) == "Second"
+
+    def start():
+        window.drop_all()
+        assert window.tab is None
+        window.open_project(root)
+        return window.tab and window.tab.session.name
+    # 閉じる途中や、一覧の表示では変わらない。
+    assert start() == "Second" and len(window.opened) == 1
+    window.tabs.setCurrentIndex(0)
+    assert settings.last_map(root) == "Second"
+    # 閉じたまま名前を変えても追う。
+    window.drop_all()
+    window.replace_map("Second", "Renamed")
+    assert start() == "Renamed"
+    # なくなっていて、選べるものが複数あれば、一覧を出す。
+    window.drop_all()
+    window.replace_map("Renamed", None)
+    assert start() is None and window.pages.currentWidget() is window.home
+    window.replace_map("Third", None)
+    assert start() == "Demo"
+    settings.save(lastMaps=[1])
+    assert settings.last_map(root) is None
+
+
+def test_broken_last_map_shows_the_list(gui, monkeypatch):
+    window, root = gui.window, gui.window.space.project.root
+    window.drop_all()
+    seen = []
+    monkeypatch.setattr(window, "report", lambda problem: seen.append(problem))
+
+    def fail(name):
+        raise Problem("INVALID_VALUE", "壊れています")
+    monkeypatch.setattr(window.space, "open", fail)
+    window.open_project(root)
+    assert seen and window.tab is None and window.pages.currentWidget() is window.home

@@ -420,13 +420,12 @@ class Window(Management, Frame):
     def open_project(self, root):
         root = Path(root).resolve()
         if self.space and root == self.space.project.root:
-            self.tabs.setCurrentIndex(0)
+            self.reopen()
             return
         space = self.work("プロジェクトを開いています…", lambda: Workspace(root, limit=settings.number("undoLimit")), True)
         if not self.leave(self.opened):
             return
-        for tab in list(self.opened):
-            self.drop(tab)
+        self.drop_all()
         self.space = space
         self.work_lock.join(root)
         settings.remember(root)
@@ -437,6 +436,19 @@ class Window(Management, Frame):
         self.update_status()
         if not self.work_lock.suspended:
             self.offer_recovery()
+        self.reopen()
+
+    def reopen(self):
+        """マップを表示していなければ、最後に開いていたものを開く。記録がなくても、1 つしかなければそれを開く。"""
+        if self.tab:
+            return
+        root, names = self.space.project.root, self.space.project.maps()
+        name = settings.last_map(root)
+        if name not in names:
+            name = names[0] if len(names) == 1 else None
+        if name:
+            # 開けなくても、理由を示して一覧から選べるようにする。
+            self.guard(lambda: self.open_map(name))
 
     def open_map(self, name=None):
         name = name or self.home.selected()
@@ -502,6 +514,8 @@ class Window(Management, Frame):
             self.drop(tab)
             if to:
                 self.open_map(to)
+        elif to and settings.last_map(self.space.project.root) == name:
+            settings.remember_map(self.space.project.root, to)
 
     # ---- 保存と終了
 
@@ -592,11 +606,16 @@ class Window(Management, Frame):
         self.tabs.blockSignals(False)
         self.show_tab(self.tabs.currentIndex())
 
+    def drop_all(self):
+        """先に一覧へ戻る。閉じる途中で表示したマップを、最後に開いていたものとして記録しないため。"""
+        self.tabs.setCurrentIndex(0)
+        for tab in list(self.opened):
+            self.drop(tab)
+
     def closeEvent(self, event):
         event.ignore()
         if self.guard(lambda: self.leave(self.opened)):
-            for tab in list(self.opened):
-                self.drop(tab)
+            self.drop_all()
             self.watch.stop()
             self.door.stop()
             self.saver.stop()
@@ -754,7 +773,9 @@ class Window(Management, Frame):
             self.commit_editing()
             self.attach(tab)
         self.show_page()
-        if tab is None and self.space:
+        if tab:
+            settings.remember_map(self.space.project.root, tab.session.name)
+        elif self.space:
             self.home.refresh(self.space)
         self.refresh()
         QTimer.singleShot(0, self.load_output)

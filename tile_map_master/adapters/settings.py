@@ -128,6 +128,22 @@ def auto_open():
     return load().get("autoOpen") is True
 
 
+def last_map(root):
+    """プロジェクトで最後に開いていたマップの ID。記録がなければ None。"""
+    found = load().get("lastMaps")
+    name = found.get(str(root).casefold()) if isinstance(found, dict) else None
+    return name if isinstance(name, str) else None
+
+
+def remember_map(root, name):
+    """最近開いたプロジェクトの分だけを残す。"""
+    if last_map(root) == name:
+        return
+    found, kept = load().get("lastMaps"), {item.casefold() for item in recent()}
+    found = {key: value for key, value in found.items() if key in kept} if isinstance(found, dict) else {}
+    save(lastMaps=found | {str(root).casefold(): name})
+
+
 def remember(root):
     root = str(root)
     save(recentProjects=[root, *(item for item in recent() if item.casefold() != root.casefold())][:RECENT])

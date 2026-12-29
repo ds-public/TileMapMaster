@@ -28,7 +28,7 @@ SIZES = ((256, 224), (320, 180), (384, 216), (480, 270), (640, 360))
 # 0 は、縦横比を保って表示領域いっぱいに広げる。
 ZOOMS = {0: "全体", 1: "1倍", 2: "2倍", 3: "3倍", 4: "4倍"}
 # 全体マップの、表示領域に対する幅と高さの上限、端からの間隔、最小の辺（物理画素）。
-MAP_SHARE = (0.3, 0.3)
+MAP_SHARE = 1 / 8
 MAP_MARGIN = 12
 MAP_LEAST = 4
 MAP_FRAME = "#FFCE65"
@@ -170,7 +170,7 @@ class Preview(Surface):
         """全体マップを置く範囲。表示領域の右上に、縦横比を保って収める。物理画素で返す。"""
         rows, columns = self.renderer.scene.layers[self.renderer.scene.base].grid.shape
         width, height = self.extent()
-        scale = min(width * MAP_SHARE[0] / columns, height * MAP_SHARE[1] / rows)
+        scale = min(width * MAP_SHARE / columns, height * MAP_SHARE / rows)
         sides = [max(MAP_LEAST, round(count * scale)) for count in (columns, rows)]
         return QRect(width - MAP_MARGIN - sides[0], MAP_MARGIN, *sides)
 
