@@ -1,7 +1,20 @@
 .venv*/
 __pycache__/
 .pytest_cache/
-.claude/settings.local.json
 
 # ツール全体の個人用の設定と、作業用のファイル
 /.system/
+
+# 利用者ごとの設定と秘密情報
+/.claude/settings.local.json
+.env
+.env.*
+
+# AI が検証作業のために作るファイル。繰り返し使う開発用のものだけを管理する
+/ai_temporary/*
+!/ai_temporary/tests/
+!/ai_temporary/tools/
+!/ai_temporary/requirements-dev.txt
+
+# Codex の、利用者ごとの設定
+/.codex/

@@ -1,6 +1,6 @@
 """GUI と CLI で共有する診断。"""
 
-# エラーコードと終了コードの対応。CliSpecification.md 第 6 章と一致させる。
+# エラーコードと終了コードの対応。03-CliSpecification.md 第 6 章と一致させる。
 EXIT_CODES = {
     "INTERNAL_ERROR": 1,
     "MISSING_DEPENDENCY": 1,

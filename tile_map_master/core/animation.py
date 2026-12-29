@@ -1,4 +1,4 @@
-"""チップの時刻評価と、姿勢の画素への適用。ChipAnimation.md 第 2～5 章。"""
+"""チップの時刻評価と、姿勢の画素への適用。07-ChipAnimation.md 第 2～5 章。"""
 
 from bisect import bisect_right
 

@@ -10,7 +10,7 @@ import numpy as np
 from .colors import rgba
 from .images import colors
 
-# RGBA 順の色差の重み。ChipImageEditing.md 第 5 章。
+# RGBA 順の色差の重み。06-ChipImageEditing.md 第 5 章。
 WEIGHTS = np.array([2, 4, 1, 4])
 
 

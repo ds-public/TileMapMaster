@@ -1,4 +1,4 @@
-"""同じ寸法の画像だけを扱う、格子状のアトラス。Deployment.md 第 4 章。"""
+"""同じ寸法の画像だけを扱う、格子状のアトラス。09-Deployment.md 第 4 章。"""
 
 from dataclasses import dataclass
 

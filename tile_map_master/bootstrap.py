@@ -11,20 +11,20 @@ MINIMUM = (3, 15)
 SHARED = ("numpy", "PIL", "jsonschema")
 
 
-def obstacle(modules, requirements):
+def obstacle(modules):
     """起動できない理由を返す。問題がなければ None。"""
     if sys.version_info[:2] < MINIMUM:
         return "Python {}.{} 以上が必要です。現在は {}.{} です。{}".format(
             *(MINIMUM + tuple(sys.version_info[:2]) + (sys.executable,)))
     missing = [name for name in modules if find_spec(name) is None]
     if missing:
-        return "依存パッケージが足りません（{}）。次を実行してください。 python -m pip install -r {}".format(
-            ", ".join(missing), requirements)
+        return "依存パッケージが足りません（{}）。ツールのフォルダの setup.bat を実行してください。".format(
+            ", ".join(missing))
     return None
 
 
 def main():
-    reason = obstacle(SHARED, "requirements.txt")
+    reason = obstacle(SHARED)
     if reason:
         sys.stderr.write(reason + "\n")
         if "--json" in sys.argv:
@@ -38,7 +38,7 @@ def main():
 
 
 def gui_main():
-    reason = obstacle(SHARED + ("PySide6",), "requirements-gui.txt")
+    reason = obstacle(SHARED + ("PySide6",))
     if reason:
         sys.stderr.write(reason + "\n")
         return 1

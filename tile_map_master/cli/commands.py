@@ -298,14 +298,14 @@ def deploy(args, warnings):
 def describe(name):
     command = COMMANDS[name]
     options = {key: config["help"] for key, config in command.arguments if key.startswith("--")} | COMMON
-    return dict(usage=" ".join(filter(None, ["tilemapmaster.cmd", name, command.usage, "[オプション]"])),
+    return dict(usage=" ".join(filter(None, ["tmm.bat", name, command.usage, "[オプション]"])),
                 summary=command.summary, options=options,
-                examples=["tilemapmaster.cmd " + text for text in command.examples])
+                examples=["tmm.bat " + text for text in command.examples])
 
 
 def help_text(args, warnings):
     if args.topic is None:
-        return dict(usage="tilemapmaster.cmd <コマンド> [対象] [オプション]",
+        return dict(usage="tmm.bat <コマンド> [対象] [オプション]",
                     commands={name: COMMANDS[name].summary for name in sorted(COMMANDS)}, options=dict(COMMON))
     if args.topic not in COMMANDS:
         raise Problem("INVALID_ARGUMENT", f"{args.topic} というコマンドはありません。", value=args.topic)

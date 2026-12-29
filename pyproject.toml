@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+testpaths = ["ai_temporary/tests"]
+pythonpath = ["."]
+qt_api = "pyside6"
+# 試験の作業ファイルを直下に作らない
+cache_dir = "ai_temporary/.pytest_cache"

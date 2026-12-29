@@ -1,3 +1,7 @@
+# 改行は LF に統一する
 * text=auto eol=lf
+
+# ラベルを含むバッチは、LF のままだと正しく動かない場合がある
+*.bat text eol=crlf
+
 *.png binary
-*.pdf binary

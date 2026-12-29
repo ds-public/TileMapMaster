@@ -29,7 +29,7 @@ def parse(argv):
     if "--help" in words or "-h" in words:
         words = [name, *(w for w in words if w in COMMON)]
         name = "help"
-    parser = Parser(prog=f"tilemapmaster.cmd {name}", add_help=False, allow_abbrev=False)
+    parser = Parser(prog=f"tmm.bat {name}", add_help=False, allow_abbrev=False)
     for key in COMMON:
         parser.add_argument(key, action="store_true")
     for key, config in COMMANDS[name].arguments:
