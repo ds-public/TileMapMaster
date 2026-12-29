@@ -16,7 +16,7 @@
 | [10 保存と復旧](10-ProjectPersistence.md) | ロック、保存、外部変更、復旧、保存履歴 |
 | [11 動作環境と内部構成](11-Environment.md) | 動作環境、内部構成、SpriteMaster の流用、性能目標 |
 | [12 実装計画](12-ImplementationPlan.md) | 実装の順序、段階ごとの完了条件、リスク |
-| [13 利用ガイド](13-UserGuide.md) | GUI の使い方 |
+| [13 利用ガイド](13-UserGuide.md) | マニュアルへの案内 |
 | [14 AI 向けの制作手順](14-AiGuide.md) | AI が CLI で制作するための手順 |
 | [15 仕様書草案](15-SpecificationDraft.md) | 詳細仕様書の元資料。内容が食い違う場合は詳細仕様書を優先する |
 
