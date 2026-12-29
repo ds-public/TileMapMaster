@@ -1,6 +1,8 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "水面",
+	"memo": "「ゆれる水面」のアニメーションで動く",
 	"image": { "element": "water_0" },
 	"deployAnimation": "wave"
 }

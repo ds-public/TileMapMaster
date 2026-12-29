@@ -19,7 +19,7 @@
 						"type": "string",
 						"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 					},
-					"displayName": {
+					"name": {
 						"type": "string"
 					},
 					"chipImage": {
@@ -88,7 +88,7 @@
 				},
 				"required": [
 					"id",
-					"displayName",
+					"name",
 					"chipImage",
 					"collision",
 					"strings"

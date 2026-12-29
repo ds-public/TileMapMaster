@@ -82,9 +82,12 @@ class Maker:
         field.setText(text)
         field.editingFinished.emit()
 
-    def CreateChipImage(self, id, displayName):
+    def CreateChipImage(self, id, name):
         self.window.set_mode("image")
-        self.fill(self.window.studio.buttons["create_chip"], ID=id, 表示名=displayName)
+        self.fill(self.window.studio.buttons["create_chip"], ID=id, 名前=name)
+
+    def title(self, chip):
+        return self.map.data.chips[chip].definition["name"]
 
     def CreateElement(self, element):
         self.fill(self.window.studio.buttons["create_element"], ID=element.split("/")[1])
@@ -113,10 +116,10 @@ class Maker:
     def SetChipImage(self, id, deployAnimation):
         self.window.studio.timeline.deploy.click()
 
-    def CreateAttribute(self, id, displayName, chipImage, collision=None, strings=()):
+    def CreateAttribute(self, id, name, chipImage, collision=None, strings=()):
         window, panel = self.window, self.window.attribute_settings
         window.set_mode("map")
-        self.fill(window.attribute_buttons["create"], ID=id, 表示名=displayName, チップ画像=chipImage)
+        self.fill(window.attribute_buttons["create"], ID=id, 名前=name, チップ画像=self.title(chipImage))
         if collision:
             self.press(panel.shape, collision["shape"])
             self.type(panel.numbers, " ".join(str(collision[key]) for key in ("x", "y", "width", "height")))

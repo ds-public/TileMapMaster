@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
 from ..core.animation import POSE, evaluate, frame_at, posed
 from ..core.colors import canonical
 from ..core.problem import Problem
-from .widgets import Flow, Number, checker, picture, quiet
+from .widgets import Flow, Memo, Number, checker, fill_box, identity, named, picture, quiet
 
 TRACKS = dict(image="画像", rotation="回転", flipX="左右反転", flipY="上下反転", color="乗算色", visible="表示")
 NAMES = list(TRACKS)
@@ -276,7 +276,7 @@ class Timeline(QWidget):
         self.names.activated.connect(lambda: self.choose(self.names.currentData()))
         bar.add(self.names)
         self.buttons = {}
-        for name, text in (("create", "作成"), ("duplicate", "複製"), ("rename", "ID 変更"), ("delete", "削除")):
+        for name, text in (("create", "作成"), ("duplicate", "複製"), ("rename", "ID 変更"), ("describe", "名前と説明"), ("delete", "削除")):
             button = self.buttons[name] = QPushButton(text)
             button.setToolTip(f"アニメーションの{text}")
             button.clicked.connect(lambda _, name=name: studio.window_.guard(getattr(self, name)))
@@ -358,13 +358,15 @@ class Timeline(QWidget):
         with quiet(self.names):
             self.names.clear()
             self.names.addItem("アニメーションなし", None)
-            for name in sorted(chip.animations) if chip else ():
-                self.names.addItem(f"{name}（ランタイム）" if name == deployed else name, name)
+            if chip:
+                fill_box(self.names, chip.animations, {
+                    deployed: f"{named(deployed, chip.animations[deployed])}（ランタイム）"} if deployed else {})
             self.names.setCurrentIndex(max(self.names.findData(self.tab.animation), 0) if chip else 0)
         self.names.setEnabled(chip is not None)
+        self.names.setToolTip(identity(self.tab.animation, animation) if animation else "")
         self.deploy.setChecked(animation is not None and self.tab.animation == deployed)
         for widget in (self.deploy, self.play_button, self.frame_box, self.length, self.rate, self.speed, self.editor,
-                       *(self.buttons[name] for name in ("duplicate", "rename", "delete"))):
+                       *(self.buttons[name] for name in ("duplicate", "rename", "describe", "delete"))):
             widget.setEnabled(animation is not None)
         self.buttons["create"].setEnabled(chip is not None)
         if animation is not None and self.deploy.isChecked():
@@ -481,6 +483,14 @@ class Timeline(QWidget):
         if name not in (None, self.tab.animation) \
                 and self.perform([dict(op="RenameAnimation", **self.base(), to=name)], "アニメーションの ID の変更"):
             self.choose(name)
+
+    def describe(self):
+        old = {key: self.animation.get(key, "") for key in ("name", "memo")}
+        name, memo = QLineEdit(old["name"]), Memo(old["memo"])
+        if self.studio.window_.form("アニメーションの名前と説明", [("名前", name), ("説明", memo)]):
+            changed = {key: field.text() for key, field in (("name", name), ("memo", memo)) if field.text() != old[key]}
+            if changed:
+                self.set_animation("アニメーションの名前と説明", **changed)
 
     def delete(self):
         self.perform([dict(op="DeleteAnimation", **self.base())], "アニメーションの削除")

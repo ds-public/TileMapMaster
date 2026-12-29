@@ -42,7 +42,7 @@ class Sandbox:
         self.put("GridMaps/Layer_1.json", self.layer(3, 2, []))
         self.put("Attributes/soil.json", self.head("TileAttribute", chipImage="soil", collision=dict(
             shape="Rectangle", x=0, y=0, width=8, height=8)))
-        self.put("Attributes/grass.json", self.head("TileAttribute", displayName="草", chipImage="grass",
+        self.put("Attributes/grass.json", self.head("TileAttribute", name="草", chipImage="grass",
                                                     strings=["ground", ""]))
         self.put("ChipImages/soil/soil.json", self.head("ChipImage", image=dict(element="soil_0")))
         self.image("soil/soil_0", "#FF804020")

@@ -210,7 +210,7 @@ def CreateAttribute(edit, op):
 @operation
 def SetAttribute(edit, op):
     before = edit.find("attribute", op["id"])
-    edit.put_attribute(op["id"], merged(before, op, ("displayName", "chipImage", "collision", "strings")))
+    edit.put_attribute(op["id"], merged(before, op, ("name", "memo", "chipImage", "collision", "strings")))
 
 
 @operation

@@ -1,5 +1,6 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "遠い山（右下がり）",
 	"image": { "element": "peak_0" }
 }

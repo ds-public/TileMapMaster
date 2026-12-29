@@ -1,7 +1,8 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
-	"displayName": "右上がりの坂",
+	"name": "右上がりの坂",
+	"memo": "「右下がりの坂」の絵を左右反転して使う",
 	"image": { "chipImage": "slope", "element": "slope_0" },
 	"pose": { "flipX": true }
 }

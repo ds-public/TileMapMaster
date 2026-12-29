@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
-	"displayName": "遠い山（右上がり）",
+	"name": "遠い山（右上がり）",
+	"memo": "背景の山の左側の斜面",
 	"chipImage": "peak_l"
 }

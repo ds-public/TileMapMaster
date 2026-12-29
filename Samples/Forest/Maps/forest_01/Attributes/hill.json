@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
-	"displayName": "遠い山",
+	"name": "遠い山",
+	"memo": "背景の山の内側を埋める",
 	"chipImage": "hill"
 }

@@ -144,11 +144,11 @@ def test_undo_counts_cells(send, run):
 
 def test_undo_refuses_external_changes(sandbox, run, send):
     send(PAINT)
-    sandbox.change("Attributes/grass.json", displayName="外部")
+    sandbox.change("Attributes/grass.json", name="外部")
     before = tree(sandbox.root)
     run("undo", "Demo", code=6)
     assert tree(sandbox.root) == before
-    sandbox.change("Attributes/grass.json", displayName="草")
+    sandbox.change("Attributes/grass.json", name="草")
     # 元の内容に戻せば、取り消せる。
     run("undo", "Demo")
 

@@ -1,6 +1,8 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "遠い山（右上がり）",
+	"memo": "「遠い山（右下がり）」の絵を左右反転して使う",
 	"image": { "chipImage": "peak", "element": "peak_0" },
 	"pose": { "flipX": true }
 }

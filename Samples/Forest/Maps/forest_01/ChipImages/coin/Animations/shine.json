@@ -1,7 +1,8 @@
 {
 	"type": "ChipAnimation",
 	"formatVersion": 1,
-	"displayName": "光る",
+	"name": "光る",
+	"memo": "色を変えて点滅させる",
 	"frameRate": 60,
 	"durationFrames": 90,
 	"tracks": {

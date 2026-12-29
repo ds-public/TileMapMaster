@@ -1,6 +1,8 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "コイン",
+	"memo": "「光る」のアニメーションで点滅する",
 	"image": { "element": "coin_0" },
 	"deployAnimation": "shine"
 }

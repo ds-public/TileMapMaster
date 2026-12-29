@@ -6,17 +6,17 @@ import re
 from PySide6.QtCore import QAbstractListModel, QModelIndex, QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import (
-    QAbstractItemView, QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListView, QListWidget, QListWidgetItem,
+    QAbstractItemView, QComboBox, QFormLayout, QHBoxLayout, QLineEdit, QListView, QListWidget, QListWidgetItem,
     QPushButton, QVBoxLayout, QWidget)
 
-from .widgets import icon, quiet
+from .widgets import Memo, fill_box, icon, identity, named, quiet
 
 ICON = 32
 SHAPES = (("None", "なし"), ("Rectangle", "矩形"), ("Polygon", "多角形"))
 
 
 class Entries(QAbstractListModel):
-    """(ID, 表示名) の一覧。アイコンは表示するときに作る。"""
+    """(ID, 表示する文字, TIPS) の一覧。アイコンは表示するときに作る。"""
 
     def __init__(self, draw):
         super().__init__()
@@ -41,14 +41,14 @@ class Entries(QAbstractListModel):
     def data(self, index, role=Qt.ItemDataRole.DisplayRole):
         if not index.isValid():
             return None
-        name, title = self.entries[index.row()]
+        name, title, tip = self.entries[index.row()]
         if role == Qt.ItemDataRole.DisplayRole:
-            return title if name is None else f"{name}\n{title}" if title else name
+            return title
         if role == Qt.ItemDataRole.SizeHintRole:
-            # 1 行だけの項目が先頭にあっても、2 行の項目が欠けない高さにする。
+            # 行数の違う項目があっても、欠けない高さにする。
             return QSize(120, self.height)
         if role == Qt.ItemDataRole.ToolTipRole:
-            return f"{name}  {title}" if name else title
+            return tip
         if role == Qt.ItemDataRole.DecorationRole and name is not None:
             if name not in self.icons:
                 self.icons[name] = icon(self.draw(name), ICON)
@@ -71,7 +71,7 @@ class Catalog(QWidget):
         self.items, self.key = [], None
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 4, 0, 0)
-        self.search = QLineEdit(placeholderText="ID と表示名を検索", clearButtonEnabled=True)
+        self.search = QLineEdit(placeholderText="名前、ID、説明を検索", clearButtonEnabled=True)
         self.search.textChanged.connect(self.populate)
         layout.addWidget(self.search)
         self.model = Entries(draw)
@@ -83,19 +83,25 @@ class Catalog(QWidget):
         layout.addWidget(self.view, 1)
 
     def show_items(self, items, key, current):
-        """items は ID から定義への辞書。"""
-        self.items = [(name, item.get("displayName", "")) for name, item in sorted(items.items())]
+        """items は ID から定義への辞書。名前で示し、ID と説明は TIPS に出す。"""
+        self.show_entries([(name, named(name, item), identity(name, item)) for name, item in sorted(items.items())],
+                          key, current, [f"{name} {item.get('name', '')} {item.get('memo', '')}" for name, item in sorted(items.items())])
+
+    def show_entries(self, entries, key, current, words=None):
+        """entries は (ID, 表示する文字, TIPS)。words は検索の対象。"""
+        self.items = list(zip(entries, words or [text for _, text, _ in entries]))
         self.key = key
         self.current = current
         self.populate()
 
     def populate(self):
         words = self.search.text().casefold().split()
-        entries = [pair for pair in self.items if all(word in " ".join(pair).casefold() for word in words)]
+        entries = [entry for entry, text in self.items if all(word in text.casefold() for word in words)]
         if self.blank:
-            entries.insert(0, (None, self.blank))
+            entries.insert(0, (None, self.blank, self.blank))
         current = self.current
-        self.model.height = max(ICON, 2 * self.view.fontMetrics().lineSpacing()) + 8
+        lines = max((text.count("\n") + 1 for _, text, _ in entries), default=1)
+        self.model.height = max(ICON, lines * self.view.fontMetrics().lineSpacing()) + 8
         self.silent = True
         self.model.show(entries, self.key)
         self.mark(current)
@@ -103,7 +109,7 @@ class Catalog(QWidget):
     def mark(self, name):
         """選択を表示する。通知は出さない。"""
         self.current = name
-        place = next((i for i, (item, _) in enumerate(self.model.entries) if item == name), None)
+        place = next((i for i, (item, *_) in enumerate(self.model.entries) if item == name), None)
         self.silent = True
         self.view.setCurrentIndex(QModelIndex() if place is None else self.model.index(place))
         self.silent = False
@@ -241,13 +247,14 @@ class AttributeSettings(QWidget):
         super().__init__()
         form = QFormLayout(self)
         form.setContentsMargins(0, 0, 0, 0)
-        self.title = QLabel(objectName="title")
-        form.addRow("ID", self.title)
         self.name = QLineEdit()
         self.name.editingFinished.connect(self.rename)
-        form.addRow("表示名", self.name)
+        form.addRow("名前", self.name)
+        self.memo = Memo()
+        self.memo.editingFinished.connect(self.describe)
+        form.addRow("説明", self.memo)
         self.image = QComboBox()
-        self.image.activated.connect(lambda: self.send(chipImage=self.image.currentText()))
+        self.image.activated.connect(lambda: self.send(chipImage=self.image.currentData()))
         form.addRow("チップ画像", self.image)
         self.shape = QComboBox()
         for value, text in SHAPES:
@@ -276,18 +283,24 @@ class AttributeSettings(QWidget):
         self.changed.emit(items)
 
     def rename(self):
-        if self.name.text() != self.definition.get("displayName", ""):
-            self.send(displayName=self.name.text())
+        if self.name.text() != self.definition.get("name", ""):
+            self.send(name=self.name.text())
+
+    def describe(self):
+        if self.memo.text() != self.definition.get("memo", ""):
+            self.send(memo=self.memo.text())
 
     def show_attribute(self, name, definition, chips, pixels, size):
         self.definition, self.size_ = definition, size
-        self.title.setText(name)
-        self.name.setText(definition.get("displayName", ""))
-        names = sorted(chips)
-        if names != [self.image.itemText(n) for n in range(self.image.count())]:
-            self.image.clear()
-            self.image.addItems(names)
-        self.image.setCurrentText(definition["chipImage"])
+        self.name.setText(definition.get("name", ""))
+        self.name.setPlaceholderText(name)
+        self.name.setToolTip(identity(name, definition))
+        self.memo.setText(definition.get("memo", ""))
+        self.image.clear()
+        fill_box(self.image, {key: chip.definition for key, chip in chips.items()})
+        used = definition["chipImage"]
+        self.image.setCurrentIndex(self.image.findData(used))
+        self.image.setToolTip(identity(used, chips[used].definition))
         collision = definition.get("collision", {"shape": "None"})
         self.shape.setCurrentIndex([value for value, _ in SHAPES].index(collision["shape"]))
         self.view.show_shape(pixels, collision, size)

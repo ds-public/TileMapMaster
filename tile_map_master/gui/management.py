@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 import re
 
-from PySide6.QtCore import QTimer, QUrl
+from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication, QComboBox, QLineEdit
 
@@ -17,7 +17,7 @@ from ..core.colors import canonical
 from ..core.problem import Problem, Problems
 from .dialogs import DeployDialog, Listing
 from .state import Job, describe
-from .widgets import Number
+from .widgets import Number, identity, named
 
 COMMANDS = dict(save="保存", apply="一括操作", recover="復元")
 COMMANDS["import"] = "取り込み"
@@ -417,7 +417,9 @@ class Management:
             targets.sort(key=lambda item: item[0] == "attribute")
         box = QComboBox()
         for kind, name in targets:
-            box.addItem(f"{KINDS[kind]}　{name}", (kind, name))
+            definition = self.definition(kind, name)
+            box.addItem(f"{KINDS[kind]}　{named(name, definition)}", (kind, name))
+            box.setItemData(box.count() - 1, identity(name, definition), Qt.ItemDataRole.ToolTipRole)
         if not targets:
             raise Problem("INVALID_ARGUMENT", "属性かチップ画像を選んでください。")
         if not self.form("参照元を調べる", [("対象", box)]):
@@ -427,17 +429,27 @@ class Management:
                    palette=queries.palette_uses)[kind]
         self.show_uses(run(data, name))
 
+    def definition(self, kind, name, animation=None):
+        """名前と説明を持つ項目の定義。編集中の内容になければ、空とみなす。"""
+        data = self.tab.session.data if self.tab else None
+        if data and kind == "attribute":
+            return data.attributes.get(name, {})
+        chip = data.chips.get(name) if data and kind == "chipImage" else None
+        return {} if chip is None else chip.definition if animation is None else chip.animations.get(animation, {})
+
     def show_uses(self, uses):
-        """参照元の一覧。uses は queries の結果。"""
+        """参照元の一覧。uses は queries の結果。ID は、続けて示すファイルの名前で分かる。"""
+        def chip(name):
+            return named(name, self.definition("chipImage", name))
         spots = [Spot(f"レイヤー {item['layer']}",
                       dict(file=f"GridMaps/Layer_{item['layer']}.json", cell=item["cell"])) for item in uses.get("cells", ())]
-        spots += [Spot(f"属性 {name}", dict(file=f"Attributes/{name}.json")) for name in uses.get("attributes", ())]
-        spots += [Spot(f"チップ画像 {name}", dict(file=f"ChipImages/{name}/{name}.json")) for name in uses.get("chipImages", ())]
+        spots += [Spot(f"属性 {named(name, self.definition('attribute', name))}", dict(file=f"Attributes/{name}.json")) for name in uses.get("attributes", ())]
+        spots += [Spot(f"チップ画像 {chip(name)}", dict(file=f"ChipImages/{name}/{name}.json")) for name in uses.get("chipImages", ())]
         for item in uses.get("imageUses", ()):
             name, animation = item["chipImage"], item["animation"]
-            spots.append(Spot(f"チップ画像 {name} の" + (f"アニメーション {animation}" if animation else "静止画像"),
+            spots.append(Spot(f"チップ画像 {chip(name)} の" + (f"アニメーション {named(animation, self.definition('chipImage', name, animation))}" if animation else "静止画像"),
                               dict(file=f"ChipImages/{name}/" + (f"Animations/{animation}.json" if animation else f"{name}.json"))))
-        label = f"{KINDS.get(uses['kind'], uses['kind'])} {uses['id']}"
+        label = f"{KINDS.get(uses['kind'], uses['kind'])} {named(uses['id'], self.definition(uses['kind'], uses['id']))}"
         if not spots:
             self.notify(f"{label} は、どこからも参照されていません")
             return

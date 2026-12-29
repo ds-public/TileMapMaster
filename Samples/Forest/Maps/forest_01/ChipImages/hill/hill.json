@@ -1,5 +1,6 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "遠い山",
 	"image": { "element": "hill_0" }
 }

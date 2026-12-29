@@ -188,7 +188,7 @@ def test_external_change_while_dirty(sandbox, space):
     """ロックに従わないツールが書き換えた場合。上書き保存すると、外部の変更は保存履歴に残る。"""
     session = space.open("Demo")
     session.perform([PLACE])
-    sandbox.change("Attributes/grass.json", displayName="外部")
+    sandbox.change("Attributes/grass.json", name="外部")
     sandbox.put("Attributes/extra.json", sandbox.head("TileAttribute", chipImage="soil"))
     outside = tree(sandbox.map)
     with pytest.raises(Problem) as found:
@@ -199,7 +199,7 @@ def test_external_change_while_dirty(sandbox, space):
     session.save([], overwrite=True)
     assert not session.dirty and not space.holding
     same(session.data, space.project.load("Demo"))
-    assert sandbox.read("Attributes/grass.json")["displayName"] == "草"
+    assert sandbox.read("Attributes/grass.json")["name"] == "草"
     assert cli(sandbox.root, "undo", "Demo")["success"] and tree(sandbox.map) == outside
     # 保存すると退避データは消える。残っていた場合の内容は、CLI で復元できる。
     assert len(kept) == 1 and not cli(sandbox.root, "autosaves")["data"]["autosaves"]

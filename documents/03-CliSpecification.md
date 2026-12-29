@@ -172,8 +172,8 @@ tmm.bat render forest_01 --output Preview.png --source deployed --camera 120,0 -
 
 | 操作 | 必須項目 | 任意項目 |
 | --- | --- | --- |
-| `CreateAttribute` | `id`、`chipImage` | `displayName`、`collision`、`strings` |
-| `SetAttribute` | `id` | `displayName`、`chipImage`、`collision`、`strings` |
+| `CreateAttribute` | `id`、`chipImage` | `name`、`memo`、`collision`、`strings` |
+| `SetAttribute` | `id` | `name`、`memo`、`chipImage`、`collision`、`strings` |
 | `DuplicateAttribute` | `id`、`to` | なし |
 | `RenameAttribute` | `id`、`to` | なし |
 | `DeleteAttribute` | `id` | なし |
@@ -184,8 +184,8 @@ tmm.bat render forest_01 --output Preview.png --source deployed --camera 120,0 -
 
 | 操作 | 必須項目 | 任意項目 |
 | --- | --- | --- |
-| `CreateChipImage` | `id` | `displayName`、`image`（共有参照）、`pose` |
-| `SetChipImage` | `id` | `displayName`、`image`、`pose`、`representativeColor`、`deployAnimation`、`palette`、`paletteMode` |
+| `CreateChipImage` | `id` | `name`、`memo`、`image`（共有参照）、`pose` |
+| `SetChipImage` | `id` | `name`、`memo`、`image`、`pose`、`representativeColor`、`deployAnimation`、`palette`、`paletteMode` |
 | `DuplicateChipImage` | `id`、`to` | `shareImages` |
 | `RenameChipImage` | `id`、`to` | なし |
 | `DeleteChipImage` | `id` | なし |
@@ -217,8 +217,8 @@ tmm.bat render forest_01 --output Preview.png --source deployed --camera 120,0 -
 
 | 操作 | 必須項目 | 任意項目 |
 | --- | --- | --- |
-| `CreateAnimation` | `chipImage`、`id` | `displayName`、`frameRate`、`durationFrames`、`tracks` |
-| `SetAnimation` | `chipImage`、`id` | `displayName`、`frameRate`、`durationFrames`、`allowTruncate` |
+| `CreateAnimation` | `chipImage`、`id` | `name`、`memo`、`frameRate`、`durationFrames`、`tracks` |
+| `SetAnimation` | `chipImage`、`id` | `name`、`memo`、`frameRate`、`durationFrames`、`allowTruncate` |
 | `DuplicateAnimation` | `chipImage`、`id`、`to` | なし |
 | `RenameAnimation` | `chipImage`、`id`、`to` | なし |
 | `DeleteAnimation` | `chipImage`、`id` | なし |

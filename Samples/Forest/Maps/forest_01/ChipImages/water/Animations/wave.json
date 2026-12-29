@@ -1,7 +1,8 @@
 {
 	"type": "ChipAnimation",
 	"formatVersion": 1,
-	"displayName": "ゆれる水面",
+	"name": "ゆれる水面",
+	"memo": "2 枚の絵を切り替える",
 	"frameRate": 10,
 	"durationFrames": 12,
 	"tracks": {

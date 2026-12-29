@@ -1,5 +1,6 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "水中",
 	"image": { "element": "deep_0" }
 }

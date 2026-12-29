@@ -62,7 +62,7 @@ def test_no_question_without_changes(gui, file):  # noqa: F811
 
 def test_failed_save_refuses(gui, file):  # noqa: F811
     gui.drag((0, 0))
-    gui.sandbox.change("Attributes/grass.json", displayName="外部")
+    gui.sandbox.change("Attributes/grass.json", name="外部")
     gui.answers = ["保存して始める", "キャンセル"]
     result = call(gui, file)
     assert result["exitCode"] == 5 and "保存できなかった" in result["errors"][0]["message"] and gui.tab.session.dirty

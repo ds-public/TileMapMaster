@@ -387,8 +387,12 @@
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"collision": {
 					"type": "object",
@@ -471,8 +475,12 @@
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"collision": {
 					"type": "object",
@@ -550,8 +558,12 @@
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"image": {
 					"type": "object",
@@ -617,11 +629,18 @@
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 				},
-				"displayName": {
+				"name": {
 					"type": [
 						"string",
 						"null"
 					]
+				},
+				"memo": {
+					"type": [
+						"string",
+						"null"
+					],
+					"maxLength": 1000
 				},
 				"image": {
 					"type": "object",
@@ -1847,8 +1866,12 @@
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"frameRate": {
 					"type": "integer",
@@ -2037,8 +2060,12 @@
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"frameRate": {
 					"type": "integer",

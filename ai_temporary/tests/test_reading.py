@@ -354,3 +354,23 @@ def test_decimals_stay_exact(sandbox):
     sandbox.change(L0, scroll=dict(velocity=dict(x=0.1, y=-12.3456)))
     velocity = Project(sandbox.root).load("Demo").layers[0].definition["scroll"]["velocity"]
     assert velocity == dict(x=Decimal("0.1"), y=Decimal("-12.3456"))
+
+
+def test_former_names(sandbox):
+    """0.1.0 までの displayName を name として読み、保存すると新しい形になる。"""
+    files = ("Attributes/grass.json", "ChipImages/grass/grass.json", "ChipImages/grass/Animations/wave.json")
+    for file in files:
+        sandbox.change(file, name=None, displayName="旧")
+    data = Project(sandbox.root).load("Demo")
+    assert not data.problems
+    chip = data.chips["grass"]
+    assert [d["name"] for d in (data.attributes["grass"], chip.definition, chip.animations["wave"])] == ["旧"] * 3
+    source = sandbox.root / "operations.json"
+    source.write_bytes(json.dumps(dict(type="Operations", formatVersion=1, operations=[
+        dict(op="SetAttribute", id="grass", memo="説明"), dict(op="SetChipImage", id="grass", memo="説明"),
+        dict(op="SetAnimation", chipImage="grass", id="wave", memo="説明")])).encode())
+    assert execute(["apply", "Demo", "--input", str(source), "--project", str(sandbox.root)])["success"]
+    assert all({"name": "旧", "memo": "説明"}.items() <= sandbox.read(file).items() and "displayName" not in sandbox.read(file)
+               for file in files)
+    sandbox.change(files[0], displayName="両方")
+    assert "displayName" in Project(sandbox.root).load("Demo").problems[0].message

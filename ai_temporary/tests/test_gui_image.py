@@ -423,7 +423,7 @@ def test_chip_settings(image):
     assert "representativeColor" not in definition()
     panel.name.setText("芝")
     panel.name.editingFinished.emit()
-    assert definition()["displayName"] == "芝"
+    assert definition()["name"] == "芝"
 
 
 def test_no_chips(image):
@@ -743,4 +743,15 @@ def test_typing_is_not_taken_as_shortcuts(image):
     QTest.keyClicks(field, "be gum")
     assert field.text() == "be gum" and image.canvas.tool == "pen" and not image.timeline.timer.isActive()
     image.key(KEY.Key_Return, widget=field)
-    assert image.data.chips["grass"].definition["displayName"] == "be gum"
+    assert image.data.chips["grass"].definition["name"] == "be gum"
+
+
+def test_animation_name_and_memo(image):
+    timeline = image.studio.timeline
+    image.studio.choose_chip("grass")
+    image.gui.fields = [lambda fields: (fields["名前"].setText("ゆれる"), fields["説明"].setText("風でなびく"))]
+    image.gui.button(timeline.buttons["describe"])
+    animation = image.data.chips["grass"].animations["wave"]
+    assert (animation["name"], animation["memo"]) == ("ゆれる", "風でなびく")
+    assert timeline.names.currentText() == "ゆれる（ランタイム）" and timeline.names.currentData() == "wave"
+    assert timeline.names.toolTip() == "ID: wave\n風でなびく"

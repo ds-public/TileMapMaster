@@ -6,12 +6,14 @@
 """
 
 from contextlib import contextmanager
+from textwrap import wrap
 
 import numpy as np
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import (
-    QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget)
+    QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QPlainTextEdit, QSizePolicy, QVBoxLayout,
+    QWidget)
 
 from ..core.rendering import packed
 
@@ -31,7 +33,7 @@ QWidget#panel { border-radius:6px; }
 QLabel { padding:2px; }
 QLabel#title { color:#66DFCC; font-weight:600; }
 QLabel#warning { color:#FFB454; }
-QPushButton, QLineEdit, QTabBar::tab, QSpinBox, QDoubleSpinBox, QComboBox {
+QPushButton, QLineEdit, QPlainTextEdit, QTabBar::tab, QSpinBox, QDoubleSpinBox, QComboBox {
     background:#283548; border:1px solid #425268; border-radius:4px; padding:4px 6px; }
 QCheckBox::indicator { width:11px; height:11px; border:1px solid #66798F; border-radius:3px; background:#101722; }
 QCheckBox::indicator:checked { background:#48D9BE; border-color:#A8F0E3; }
@@ -191,6 +193,46 @@ class Form(QDialog):
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
+
+
+def named(key, definition):
+    """一覧や選択欄に示す名前。付けていなければ ID を示す。"""
+    return definition.get("name", "") or key
+
+
+def identity(key, definition):
+    """名前だけで示した項目の TIPS。ID と説明。1 行目に記号がないので、Qt は書式とみなさない。"""
+    lines = [part for line in definition.get("memo", "").splitlines() for part in wrap(line, 48) or [""]]
+    return "\n".join([f"ID: {key}", *lines[:12], *["…"] * (len(lines) > 12)])
+
+
+def fill_box(box, items, texts=None):
+    """選択欄に、ID から定義への辞書を名前で並べる。値は ID。"""
+    for key, definition in sorted(items.items()):
+        box.addItem((texts or {}).get(key) or named(key, definition), key)
+        box.setItemData(box.count() - 1, identity(key, definition), Qt.ItemDataRole.ToolTipRole)
+
+
+class Memo(QPlainTextEdit):
+    """説明の入力欄。離れたときに、入力の終わりを知らせる。"""
+
+    editingFinished = Signal()
+
+    def __init__(self, text=""):
+        super().__init__(text, tabChangesFocus=True, placeholderText="省略できます")
+        self.setFixedHeight(64)
+
+    def text(self):
+        return self.toPlainText()
+
+    def setText(self, text):
+        # 同じ内容なら、入力位置を動かさない。
+        if text != self.toPlainText():
+            self.setPlainText(text)
+
+    def focusOutEvent(self, event):
+        super().focusOutEvent(event)
+        self.editingFinished.emit()
 
 
 def row(*widgets):

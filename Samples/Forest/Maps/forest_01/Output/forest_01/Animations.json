@@ -5,7 +5,7 @@
 		{
 			"chipImage": "coin",
 			"id": "shine",
-			"displayName": "光る",
+			"name": "光る",
 			"frameRate": 60,
 			"durationFrames": 90,
 			"tracks": {
@@ -19,7 +19,7 @@
 		{
 			"chipImage": "water",
 			"id": "wave",
-			"displayName": "ゆれる水面",
+			"name": "ゆれる水面",
 			"frameRate": 10,
 			"durationFrames": 12,
 			"tracks": {

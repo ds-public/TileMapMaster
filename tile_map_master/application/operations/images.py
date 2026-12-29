@@ -31,7 +31,7 @@ def CreateChipImage(edit, op):
         chip.elements[element] = np.zeros((size, size, 4), np.uint8)
         image = dict(element=element)
     edit.data.chips[name] = chip
-    edit.put_chip(name, merged(head("ChipImage", image=image), op, ("displayName", "pose")))
+    edit.put_chip(name, merged(head("ChipImage", image=image), op, ("name", "memo", "pose")))
 
 
 @operation
@@ -39,7 +39,7 @@ def SetChipImage(edit, op):
     name = op["id"]
     chip = edit.chip(name)
     edit.put_chip(name, merged(chip.definition, op, (
-        "displayName", "image", "pose", "representativeColor", "deployAnimation")))
+        "name", "memo", "image", "pose", "representativeColor", "deployAnimation")))
     if op.get("palette") is not None:
         edit.find("palette", op["palette"])
     chip.editor = json_io.checked("ChipImageEditor", merged(chip.editor, op, ("palette", "paletteMode")))

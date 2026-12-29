@@ -4,98 +4,98 @@
 	"attributes": [
 		{
 			"id": "cloud",
-			"displayName": "雲",
+			"name": "雲",
 			"chipImage": "cloud",
 			"collision": { "shape": "None" },
 			"strings": []
 		},
 		{
 			"id": "coin",
-			"displayName": "コイン",
+			"name": "コイン",
 			"chipImage": "coin",
 			"collision": { "shape": "Rectangle", "x": 1, "y": 1, "width": 6, "height": 6 },
 			"strings": ["item=coin", "value=1"]
 		},
 		{
 			"id": "deep",
-			"displayName": "水中",
+			"name": "水中",
 			"chipImage": "deep",
 			"collision": { "shape": "None" },
 			"strings": ["water"]
 		},
 		{
 			"id": "grass",
-			"displayName": "草地",
+			"name": "草地",
 			"chipImage": "grass",
 			"collision": { "shape": "Rectangle", "x": 0, "y": 2, "width": 8, "height": 6 },
 			"strings": ["ground", "footstep=grass"]
 		},
 		{
 			"id": "hill",
-			"displayName": "遠い山",
+			"name": "遠い山",
 			"chipImage": "hill",
 			"collision": { "shape": "None" },
 			"strings": []
 		},
 		{
 			"id": "leaf",
-			"displayName": "手前の草",
+			"name": "手前の草",
 			"chipImage": "leaf",
 			"collision": { "shape": "None" },
 			"strings": []
 		},
 		{
 			"id": "peak",
-			"displayName": "遠い山（右下がり）",
+			"name": "遠い山（右下がり）",
 			"chipImage": "peak",
 			"collision": { "shape": "None" },
 			"strings": []
 		},
 		{
 			"id": "peak_l",
-			"displayName": "遠い山（右上がり）",
+			"name": "遠い山（右上がり）",
 			"chipImage": "peak_l",
 			"collision": { "shape": "None" },
 			"strings": []
 		},
 		{
 			"id": "slope_l",
-			"displayName": "右上がりの坂",
+			"name": "右上がりの坂",
 			"chipImage": "slope_l",
 			"collision": { "shape": "Polygon", "points": [[0, 8], [8, 0], [8, 8]] },
 			"strings": ["ground", "slope"]
 		},
 		{
 			"id": "slope_r",
-			"displayName": "右下がりの坂",
+			"name": "右下がりの坂",
 			"chipImage": "slope",
 			"collision": { "shape": "Polygon", "points": [[0, 0], [8, 8], [0, 8]] },
 			"strings": ["ground", "slope"]
 		},
 		{
 			"id": "soil",
-			"displayName": "土",
+			"name": "土",
 			"chipImage": "soil",
 			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
 			"strings": ["ground"]
 		},
 		{
 			"id": "stone",
-			"displayName": "石",
+			"name": "石",
 			"chipImage": "stone",
 			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
 			"strings": ["ground", "footstep=stone"]
 		},
 		{
 			"id": "wall",
-			"displayName": "見えない壁",
+			"name": "見えない壁",
 			"chipImage": "clear",
 			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
 			"strings": ["wall"]
 		},
 		{
 			"id": "water",
-			"displayName": "水面",
+			"name": "水面",
 			"chipImage": "water",
 			"collision": { "shape": "None" },
 			"strings": ["water", "damage=0"]

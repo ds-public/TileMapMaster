@@ -8,6 +8,7 @@ import pytest
 
 pytest.importorskip("pytestqt")
 
+from PySide6 import QtGui
 from PySide6.QtCore import QPoint, QPointF, Qt
 from PySide6.QtGui import QWheelEvent
 from PySide6.QtTest import QTest
@@ -20,6 +21,7 @@ from tile_map_master.cli import execute
 from tile_map_master.core.model import Layer
 from tile_map_master.core.rendering import Renderer, scene_from_map
 from tile_map_master.gui.canvas import stamp
+from tile_map_master.gui.widgets import identity
 from tile_map_master.gui.window import Window
 
 from test_saving import operations, tree
@@ -81,6 +83,10 @@ class Driver:
             QTest.mouseRelease(canvas, button, NONE, self.at(*cells[-1]))
 
     def key(self, key, modifier=NONE, widget=None):
+        if widget is None and not QApplication.activeModalWidget() and not self.window.isActiveWindow():
+            # offscreen では、まれに窓が操作の対象から外れ、ショートカットが届かなくなる。
+            self.window.activateWindow()
+            QApplication.processEvents()
         QTest.keyClick(widget or self.window, key, modifier)
 
     def button(self, widget):
@@ -167,7 +173,7 @@ def test_fill_pick_and_empty(gui):
     gui.drag((0, 0))
     assert gui.grid()[1] == ["soil"] * 6
     QTest.mouseClick(gui.window.canvas, RIGHT, NONE, gui.at(4, 2))
-    assert gui.tab.attribute == "grass" and gui.window.attribute_settings.title.text() == "grass"
+    assert gui.tab.attribute == "grass" and gui.window.attribute_settings.name.text() == "草"
     gui.key(Qt.Key.Key_U)
     gui.drag((1, 1), (2, 0))
     assert gui.grid()[0] == gui.grid()[1] == ["soil", "grass", "grass", "soil", "soil", "soil"]
@@ -361,7 +367,7 @@ def test_layer_settings(gui):
 
 def test_attributes(gui):
     window, panel = gui.window, gui.window.attribute_settings
-    gui.fields = [lambda fields: (fields["ID"].setText("rock"), fields["表示名"].setText("岩"))]
+    gui.fields = [lambda fields: (fields["ID"].setText("rock"), fields["名前"].setText("岩"))]
     gui.button(window.attribute_buttons["create"])
     assert gui.tab.attribute == "rock" and gui.data.attributes["rock"]["chipImage"] == "soil"
     panel.shape.setCurrentIndex(1)
@@ -416,10 +422,42 @@ def test_collision_is_edited_by_dragging(gui):
     assert sorted(map(tuple, gui.data.attributes["soil"]["collision"]["points"])) == [(0, 8), (8, 0), (8, 8)]
 
 
+def test_names_and_tips(gui):
+    """一覧と選択欄には名前だけを示し、ID と説明は TIPS に出す。"""
+    window, panel = gui.window, gui.window.attribute_settings
+    tip = Qt.ItemDataRole.ToolTipRole
+    window.pick_attribute("grass")
+    panel.memo.setFocus()
+    QTest.keyClicks(panel.memo, "be gum")
+    # 入力中の説明も、保存の前に確定する。
+    gui.key(Qt.Key.Key_S, CTRL)
+    assert gui.sandbox.read("Attributes/grass.json")["memo"] == "be gum"
+    window.perform([dict(op="SetAttribute", id="grass", memo="歩ける地面\n<b>下は土</b>"),
+                    dict(op="SetChipImage", id="soil", name="土の絵", memo="絵の説明")])
+    model = window.attributes.model
+    shown = {model.index(n).data(): model.index(n).data(tip) for n in range(model.rowCount())}
+    # 名前がなければ ID を、説明がなければ ID だけを示す。
+    assert shown == {"空セル（消去）": "空セル（消去）", "草": "ID: grass\n歩ける地面\n<b>下は土</b>", "soil": "ID: soil"}
+    assert not QtGui.Qt.mightBeRichText(shown["草"])
+    assert panel.name.text() == "草" and panel.name.toolTip() == shown["草"] and panel.memo.text() == "歩ける地面\n<b>下は土</b>"
+    window.attributes.search.setText("歩ける")
+    assert [name for name, *_ in model.entries] == [None, "grass"]
+    window.pick_attribute("soil")
+    assert panel.image.currentText() == "土の絵" and panel.image.toolTip() == "ID: soil\n絵の説明"
+    panel.image.setCurrentIndex(panel.image.findText("grass"))
+    panel.image.activated.emit(panel.image.currentIndex())
+    assert gui.data.attributes["soil"]["chipImage"] == "grass"
+
+
+def test_long_memo_is_folded(gui):
+    lines = identity("a", dict(memo="長い説明" * 250)).splitlines()
+    assert lines[0] == "ID: a" and lines[-1] == "…" and len(lines) == 14 and max(map(len, lines)) == 48
+
+
 def test_search(gui):
     catalog = gui.window.attributes
     catalog.search.setText("草")
-    assert [name for name, _ in catalog.model.entries] == [None, "grass"]
+    assert [name for name, *_ in catalog.model.entries] == [None, "grass"]
     assert gui.tab.attribute == "soil"
     catalog.view.setCurrentIndex(catalog.model.index(1))
     assert gui.tab.attribute == "grass"
@@ -590,10 +628,10 @@ def test_outside_changes_are_reloaded(gui, tmp_path):
 @pytest.mark.parametrize("answer", ["読み直す", "上書き保存", "キャンセル"])
 def test_changed_while_dirty(gui, answer):
     gui.drag((0, 0))
-    gui.sandbox.change("Attributes/grass.json", displayName="外部")
+    gui.sandbox.change("Attributes/grass.json", name="外部")
     gui.answers = [answer]
     gui.key(Qt.Key.Key_S, CTRL)
-    changed = gui.sandbox.read("Attributes/grass.json")["displayName"] == "外部"
+    changed = gui.sandbox.read("Attributes/grass.json")["name"] == "外部"
     assert changed == (answer != "上書き保存") and gui.tab.session.dirty == (answer == "キャンセル")
     assert gui.grid()[0][0] == ("" if answer == "読み直す" else "soil")
     assert gui.cli("autosaves")["data"]["count"] == (answer == "読み直す")

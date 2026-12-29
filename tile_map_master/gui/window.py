@@ -20,7 +20,7 @@ from .dialogs import Busy
 from .frame import COLORS, Frame
 from .management import Management
 from .state import Job, Tab
-from .widgets import Form, Number, row
+from .widgets import Form, Memo, Number, fill_box, row
 from .work_lock import WorkLock
 
 OWNERS = dict(GUI="他の GUI", CLI="CLI")
@@ -230,7 +230,7 @@ class Window(Management, Frame):
         widget = self.focusWidget()
         if isinstance(widget, QAbstractSpinBox):
             widget.interpretText()
-        elif isinstance(widget, QLineEdit):
+        elif isinstance(widget, (QLineEdit, Memo)):
             widget.editingFinished.emit()
 
     # ---- 編集メニュー
@@ -362,19 +362,18 @@ class Window(Management, Frame):
 
     def create_attribute(self):
         data = self.tab.session.data
-        name, title, image = QLineEdit(), QLineEdit(), QComboBox()
-        image.addItems(sorted(data.chips))
+        name, title, memo, image = QLineEdit(), QLineEdit(), Memo(), QComboBox()
+        fill_box(image, {key: chip.definition for key, chip in data.chips.items()})
         from_chips = self.catalogs.currentWidget() is self.chips
         chosen = self.chips.current if from_chips else \
             data.attributes[self.tab.attribute]["chipImage"] if self.tab.attribute else None
         if chosen in data.chips:
-            image.setCurrentText(chosen)
+            image.setCurrentIndex(image.findData(chosen))
             if from_chips:
                 name.setText(chosen)
-        if self.form("属性の作成", [("ID", name), ("表示名", title), ("チップ画像", image)]):
-            item = dict(op="CreateAttribute", id=name.text(), chipImage=image.currentText())
-            if title.text():
-                item["displayName"] = title.text()
+        if self.form("属性の作成", [("ID", name), ("名前", title), ("説明", memo), ("チップ画像", image)]):
+            item = dict(op="CreateAttribute", id=name.text(), chipImage=image.currentData())
+            item |= {key: field.text() for key, field in (("name", title), ("memo", memo)) if field.text()}
             self.add_attribute(item, "属性の作成", name.text())
 
     def add_attribute(self, item, label, name):

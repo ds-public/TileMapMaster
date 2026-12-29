@@ -33,13 +33,13 @@ def put(edit, owner, name, definition):
 def CreateAnimation(edit, op):
     new_name(edit, op["chipImage"], op["id"])
     put(edit, op["chipImage"], op["id"], head(
-        "ChipAnimation", displayName=op.get("displayName", ""), frameRate=op.get("frameRate", 60),
+        "ChipAnimation", name=op.get("name", ""), memo=op.get("memo", ""), frameRate=op.get("frameRate", 60),
         durationFrames=op.get("durationFrames", 60), tracks=op.get("tracks", {})))
 
 
 @operation
 def SetAnimation(edit, op):
-    definition = merged(find(edit, op), op, ("displayName", "frameRate", "durationFrames"))
+    definition = merged(find(edit, op), op, ("name", "memo", "frameRate", "durationFrames"))
     duration = definition["durationFrames"]
     tracks = {name: [key for key in keys if key["frame"] < duration] for name, keys in definition["tracks"].items()}
     count = sum(map(len, definition["tracks"].values())) - sum(map(len, tracks.values()))

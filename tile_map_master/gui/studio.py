@@ -22,7 +22,7 @@ from .palettes import PaletteDialog, read_file
 from .qt_dialogs import FileDialog
 from .swatches import ColorEditor, Swatches
 from .timeline import Timeline
-from .widgets import Flow, panel, quiet, row
+from .widgets import Flow, Memo, identity, panel, quiet, row
 
 MODES = (("Free", "自由に描く"), ("Warn", "パレット外の色を警告"), ("Nearest", "最も近い登録色に変換"))
 
@@ -44,11 +44,12 @@ class ChipSettings(QWidget):
         super().__init__()
         form = QFormLayout(self)
         form.setContentsMargins(0, 0, 0, 0)
-        self.title = QLabel(objectName="title")
-        form.addRow("ID", self.title)
         self.name = QLineEdit()
         self.name.editingFinished.connect(self.rename)
-        form.addRow("表示名", self.name)
+        form.addRow("名前", self.name)
+        self.memo = Memo()
+        self.memo.editingFinished.connect(self.describe)
+        form.addRow("説明", self.memo)
         self.still = QLabel()
         self.use_button = QPushButton("編集中の画像にする")
         form.addRow("静止画像", self.still)
@@ -84,8 +85,12 @@ class ChipSettings(QWidget):
         self.send(pose=pose or None)
 
     def rename(self):
-        if self.name.text() != self.definition.get("displayName", ""):
-            self.send(displayName=self.name.text())
+        if self.name.text() != self.definition.get("name", ""):
+            self.send(name=self.name.text())
+
+    def describe(self):
+        if self.memo.text() != self.definition.get("memo", ""):
+            self.send(memo=self.memo.text())
 
     def type_color(self):
         text = self.color.text().strip()
@@ -101,8 +106,10 @@ class ChipSettings(QWidget):
         self.definition = chip.definition
         self.pose = POSE | chip.definition.get("pose", {})
         self.shown = representative
-        self.title.setText(name)
-        self.name.setText(chip.definition.get("displayName", ""))
+        self.name.setText(chip.definition.get("name", ""))
+        self.name.setPlaceholderText(name)
+        self.name.setToolTip(identity(name, chip.definition))
+        self.memo.setText(chip.definition.get("memo", ""))
         image = chip.definition["image"]
         self.still.setText("/".join(filter(None, (image.get("chipImage"), image["element"]))))
         self.rotation.setCurrentIndex(self.rotation.findData(self.pose["rotation"]))
@@ -300,11 +307,12 @@ class Studio(QSplitter):
         data, chip = self.data, self.chip
         self.chips.show_items({name: item.definition for name, item in data.chips.items()}, data.chips, self.tab.chip)
         own, borrowed = self.paths() if chip else ([], [])
-        items = {}
+        items = []
         for path in own + borrowed:
             count = len(self.users(path))
-            items[path] = dict(displayName="共有画像" if path in borrowed else f"{count} 件が参照" if count else "未使用")
-        self.elements.show_items(items, data.chips, self.tab.element)
+            note = "共有画像" if path in borrowed else f"{count} 件が参照" if count else "未使用"
+            items.append((path, f"{path}\n{note}", f"{path}  {note}"))
+        self.elements.show_entries(items, data.chips, self.tab.element)
         self.timeline.refresh()
         path = self.tab.element
         count = len(self.users(path)) if path else 0
@@ -474,16 +482,15 @@ class Studio(QSplitter):
         return done
 
     def create_chip(self):
-        title, image = QLineEdit(), QComboBox()
+        title, memo, image = QLineEdit(), Memo(), QComboBox()
         image.addItem("透明の画像を新しく作る", None)
         if self.tab.element:
             owner, element = self.tab.element.split("/")
             image.addItem(f"編集中の画像を共有する（{self.tab.element}）", dict(chipImage=owner, element=element))
-        name = self.ask("チップ画像の作成", "", ("表示名", title), ("画像", image))
+        name = self.ask("チップ画像の作成", "", ("名前", title), ("説明", memo), ("画像", image))
         if name is not None:
             item = dict(op="CreateChipImage", id=name)
-            if title.text():
-                item["displayName"] = title.text()
+            item |= {key: field.text() for key, field in (("name", title), ("memo", memo)) if field.text()}
             if image.currentData():
                 item["image"] = image.currentData()
             self.apply(item, "チップ画像の作成", name)

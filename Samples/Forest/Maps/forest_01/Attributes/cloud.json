@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
-	"displayName": "雲",
+	"name": "雲",
+	"memo": "空に浮かべる飾り。当たり判定はない",
 	"chipImage": "cloud"
 }

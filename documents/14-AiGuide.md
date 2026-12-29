@@ -43,6 +43,7 @@ $env:TILEMAPMASTER_PROJECT = "D:\Game\First"
 1. `CreateChipImage` と `SetPixelMap` で絵を作る。必要なら `CreateElement` と `CreateAnimation` で動きを付ける。
 2. `SetChipImage` の `deployAnimation` で、ゲームで使うアニメーションを選ぶ。
 3. `CreateAttribute` で、絵、コリジョン、文字列を組み合わせる。
+   属性、チップ画像、アニメーションには、`name` に日本語の名前、`memo` に用途や置き方の説明を付ける。画面には名前を示し、後で作業する AI も内容を理解する手がかりにする。
 4. `FillRect`、`SetGrid`、`SetCells` で配置する。
 5. `AddLayer` と `SetLayer` で背景や前景を加える。途中に加えると、それ以降のレイヤー番号が変わる点に注意する。
 

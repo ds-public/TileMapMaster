@@ -1,5 +1,6 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "土",
 	"image": { "element": "soil_0" }
 }

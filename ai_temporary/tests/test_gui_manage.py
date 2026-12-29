@@ -298,7 +298,7 @@ def test_recovery(manage, sandbox):
 def test_recovery_after_change(manage, sandbox):
     leave_autosave(manage, sandbox)
     manage.qtbot.wait(50)
-    sandbox.change("Attributes/grass.json", displayName="外部")
+    sandbox.change("Attributes/grass.json", name="外部")
     # 退避した後に保存されていれば、開いたときには尋ねず、メニューから選べる。
     reopen(manage, [])
     assert not manage.dialogs and len(saved(manage)) == 1

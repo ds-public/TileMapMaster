@@ -96,6 +96,22 @@ def _explain(error):
     return error.message
 
 
+# 0.1.0 までは、マップチップの名前の項目が displayName だった。値は、項目を持つ配列の名前。None は最上位。
+RENAMED = dict(TileAttribute=None, ChipImage=None, ChipAnimation=None, RuntimeAttributes="attributes",
+               RuntimeChipImages="chipImages", RuntimeAnimations="animations")
+
+
+def _modern(kind, data):
+    """以前の形式の displayName を name に読み替える。"""
+    if kind in RENAMED:
+        key = RENAMED[kind]
+        items = [data] if key is None else data.get(key)
+        for item in items if isinstance(items, list) else ():
+            if isinstance(item, dict) and "displayName" in item and "name" not in item:
+                item["name"] = item.pop("displayName")
+    return data
+
+
 def load(raw, kind, report):
     """解析と Schema 検査に通った内容を返す。問題があれば report に渡して None を返す。"""
     try:
@@ -110,6 +126,7 @@ def load(raw, kind, report):
     if type(version) is int and version != 1:
         report(Problem("UNSUPPORTED_VERSION", f"formatVersion {version} には対応していません。", value=version))
         return None
+    _modern(kind, data)
     # 区間は件数が多いため、専用の処理に任せる。
     subject = dict(data, rows=[]) if isinstance(data.get("rows"), list) else data
     return data if check(_validator(kind), subject, report) else None

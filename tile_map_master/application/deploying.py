@@ -60,9 +60,6 @@ def build(data: MapData, layers, size_mode="MultipleOf8"):
             x, y = layout.position(number)
             regions.append(dict(id=name, x=x, y=y, width=size, height=size))
 
-    def display(definition):
-        return definition.get("displayName", "")
-
     looks, animations = [], []
     for name in chips:
         chip = data.chips[name]
@@ -73,21 +70,21 @@ def build(data: MapData, layers, size_mode="MultipleOf8"):
             return f"{image.get('chipImage', name)}/{image['element']}"
 
         pose = POSE | definition.get("pose", {})
-        looks.append(dict(id=name, displayName=display(definition), region=region(definition["image"]),
+        looks.append(dict(id=name, name=definition.get("name", ""), region=region(definition["image"]),
                           pose={key: pose[key] for key in POSE}, representativeColor=canonical(data.representative(name)),
                           animation=active))
         if active is not None:
             animation = chip.animations[active]
             tracks = {key: [dict(frame=k["frame"], value=region(k["value"]) if key == "image" else k["value"])
                             for k in keys] for key, keys in animation["tracks"].items()}
-            animations.append(dict(chipImage=name, id=active, displayName=display(animation),
+            animations.append(dict(chipImage=name, id=active, name=animation.get("name", ""),
                                    frameRate=animation["frameRate"], durationFrames=animation["durationFrames"],
                                    tracks=tracks))
     definition = data.definition
-    files["Map.json"] = encode(head("RuntimeTileMap", id=data.id, displayName=display(definition), chipSize=size,
+    files["Map.json"] = encode(head("RuntimeTileMap", id=data.id, displayName=definition.get("displayName", ""), chipSize=size,
                                     maxColors=limit, baseLayer=definition["baseLayer"], layers=definition["layers"]))
     files["Attributes.json"] = encode(head("RuntimeAttributes", attributes=[
-        dict(id=name, displayName=display(item), chipImage=item["chipImage"],
+        dict(id=name, name=item.get("name", ""), chipImage=item["chipImage"],
              collision=item.get("collision", {"shape": "None"}), strings=item.get("strings", []))
         for name, item in ((name, data.attributes[name]) for name in attributes)]))
     files["ChipImages.json"] = encode(head("RuntimeChipImages", atlas=sheet, regions=regions, chipImages=looks))

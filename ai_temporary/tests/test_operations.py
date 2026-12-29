@@ -49,7 +49,7 @@ def test_map_from_empty_folder(tmp_path, monkeypatch):
     made = execute(["create", "forest", "--width", "16", "--height", "8", "--colors", "16"])
     assert made["data"]["createdFiles"] == ["GridMaps/Layer_0.json", "Map.json"]
     Path("Input.json").write_bytes(operations([
-        dict(op="CreateChipImage", id="grass", displayName="草"),
+        dict(op="CreateChipImage", id="grass", name="草"),
         dict(op="SetPixelMap", element="grass/grass_0", at=[0, 4], legend={"g": "#00FF00", "s": "#FF804020"},
              rows=["gggggggg", "gsgsgsgs", "ssssssss", "ssssssss"]),
         dict(op="CreateAttribute", id="grass", chipImage="grass", strings=["ground"],
@@ -108,7 +108,7 @@ def test_new_attribute_keeps_existing_cells(sandbox, send):
 
 def test_map_and_attribute_settings(sandbox, send):
     done = send(dict(op="SetMap", displayName="", maxColors=16, screen=dict(width=320, height=180)),
-                dict(op="SetAttribute", id="grass", displayName="", strings=[], chipImage="soil"),
+                dict(op="SetAttribute", id="grass", name="", strings=[], chipImage="soil"),
                 dict(op="SetAttribute", id="soil", collision=dict(shape="Polygon", points=[[0, 0], [0, 8], [8, 8]])))
     assert done["data"]["createdFiles"] == [".TileMapMaster/Editor.json"]
     assert done["data"]["modifiedFiles"] == ["Attributes/grass.json", "Attributes/soil.json", "Map.json"]

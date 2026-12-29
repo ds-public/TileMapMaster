@@ -19,7 +19,7 @@
 	"chipImages": [
 		{
 			"id": "clear",
-			"displayName": "全透明",
+			"name": "全透明",
 			"region": "clear/clear_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#00000000",
@@ -27,7 +27,7 @@
 		},
 		{
 			"id": "cloud",
-			"displayName": "",
+			"name": "雲",
 			"region": "cloud/cloud_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FFDCE8F4",
@@ -35,7 +35,7 @@
 		},
 		{
 			"id": "coin",
-			"displayName": "",
+			"name": "コイン",
 			"region": "coin/coin_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FFF2C230",
@@ -43,7 +43,7 @@
 		},
 		{
 			"id": "deep",
-			"displayName": "",
+			"name": "水中",
 			"region": "deep/deep_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF2F6FB0",
@@ -51,7 +51,7 @@
 		},
 		{
 			"id": "grass",
-			"displayName": "",
+			"name": "草地",
 			"region": "grass/grass_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF7A4A2A",
@@ -59,7 +59,7 @@
 		},
 		{
 			"id": "hill",
-			"displayName": "",
+			"name": "遠い山",
 			"region": "hill/hill_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF16324A",
@@ -67,7 +67,7 @@
 		},
 		{
 			"id": "leaf",
-			"displayName": "",
+			"name": "手前の草",
 			"region": "leaf/leaf_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF4FA060",
@@ -75,7 +75,7 @@
 		},
 		{
 			"id": "peak",
-			"displayName": "",
+			"name": "遠い山（右下がり）",
 			"region": "peak/peak_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF16324A",
@@ -83,7 +83,7 @@
 		},
 		{
 			"id": "peak_l",
-			"displayName": "",
+			"name": "遠い山（右上がり）",
 			"region": "peak/peak_0",
 			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF16324A",
@@ -91,7 +91,7 @@
 		},
 		{
 			"id": "slope",
-			"displayName": "",
+			"name": "右下がりの坂",
 			"region": "slope/slope_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF7A4A2A",
@@ -99,7 +99,7 @@
 		},
 		{
 			"id": "slope_l",
-			"displayName": "右上がりの坂",
+			"name": "右上がりの坂",
 			"region": "slope/slope_0",
 			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF7A4A2A",
@@ -107,7 +107,7 @@
 		},
 		{
 			"id": "soil",
-			"displayName": "",
+			"name": "土",
 			"region": "soil/soil_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF7A4A2A",
@@ -115,7 +115,7 @@
 		},
 		{
 			"id": "stone",
-			"displayName": "",
+			"name": "石",
 			"region": "stone/stone_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF5A5F6B",
@@ -123,7 +123,7 @@
 		},
 		{
 			"id": "water",
-			"displayName": "",
+			"name": "水面",
 			"region": "water/water_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF2F6FB0",

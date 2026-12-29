@@ -1,5 +1,7 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "草地",
+	"memo": "上の辺に草が生えた地面",
 	"image": { "element": "grass_0" }
 }

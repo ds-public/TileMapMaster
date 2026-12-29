@@ -17,7 +17,7 @@ from .home import Home
 from .layers import LayerList, LayerSettings
 from .preview import Preview, PreviewBar
 from .studio import Studio, scrolled
-from .widgets import STYLE, Flow, panel, quiet
+from .widgets import STYLE, Flow, Memo, panel, quiet
 
 COLORS = (4, 16, 64, 256)
 TURNS = (("flip_x", "左右反転", dict(axis="X")), ("flip_y", "上下反転", dict(axis="Y")),
@@ -80,6 +80,8 @@ class Frame(QMainWindow):
             for field in part.findChildren(QLineEdit):
                 # 入力中の値は確定するまで反映されないが、そのまま保存できるようにする。
                 field.textEdited.connect(lambda: self.actions_["save"].setEnabled(True))
+            for field in part.findChildren(Memo):
+                field.textChanged.connect(lambda field=field: field.hasFocus() and self.actions_["save"].setEnabled(True))
 
     def build_left(self):
         box, layout = panel("レイヤー（上が奥）")

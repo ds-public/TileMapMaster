@@ -1,5 +1,6 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
+	"name": "右下がりの坂",
 	"image": { "element": "slope_0" }
 }

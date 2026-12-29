@@ -84,7 +84,7 @@ GUI に未保存の変更がある場合は、保存してからデプロイす�
 	"attributes": [
 		{
 			"id": "grass",
-			"displayName": "草",
+			"name": "草",
 			"chipImage": "grass",
 			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 16, "height": 16 },
 			"strings": ["ground"]
@@ -92,6 +92,8 @@ GUI に未保存の変更がある場合は、保存してからデプロイす�
 	]
 }
 ```
+
+制作用の説明 `memo` は出力しません。チップ画像とアニメーションも同じです。
 
 ### 5.3 ChipImages.json
 
@@ -107,7 +109,7 @@ GUI に未保存の変更がある場合は、保存してからデプロイす�
 	"chipImages": [
 		{
 			"id": "grass",
-			"displayName": "草",
+			"name": "草",
 			"region": "grass/grass_0",
 			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
 			"representativeColor": "#FF3A7D44",
@@ -133,7 +135,7 @@ GUI に未保存の変更がある場合は、保存してからデプロイす�
 		{
 			"chipImage": "grass",
 			"id": "wave",
-			"displayName": "ゆれる",
+			"name": "ゆれる",
 			"frameRate": 60,
 			"durationFrames": 40,
 			"tracks": {

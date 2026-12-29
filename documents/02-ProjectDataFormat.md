@@ -65,7 +65,17 @@
 | 属性、チップ画像、パレット | マップ内の種別ごと |
 | 要素画像、アニメーション | 所有するチップ画像 |
 
-日本語の名称は、各定義の `displayName` に書きます。重複してもかまいません。省略時や空文字の場合は ID を表示します。プロジェクトフォルダの名前は、Windows で使える名前なら制限しません。
+日本語の名称は、マップチップ（属性、チップ画像、アニメーション）では `name`、マップ、レイヤー、パレット、プロジェクトでは `displayName` に書きます。重複してもかまいません。省略時や空文字の場合は ID を表示します。プロジェクトフォルダの名前は、Windows で使える名前なら制限しません。
+
+マップチップの情報は、次の 3 項目を基本とします。
+
+| 項目 | 用途 | 既定値 |
+| --- | --- | --- |
+| ID | 内部の識別子。ファイル名に使い、JSON の中には書かない。出力データと CLI の結果では `id` | 必須 |
+| `name` | 画面に示す名前。AI が内容を理解する手がかりにも使う | 空文字 |
+| `memo` | 画面の TIPS に示す説明。1000 文字まで。改行できる。AI が内容を理解する手がかりにも使う | 空文字 |
+
+0.1.0 までのデータでは、`name` の代わりに `displayName` を使っていました。読み込むときに `name` とみなし、そのファイルを次に保存するときに書き換えます。両方がある場合はエラーとします。
 
 ### 2.1 参照の更新と削除
 
@@ -191,7 +201,8 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
-	"displayName": "右上がりの坂",
+	"name": "右上がりの坂",
+	"memo": "左が低い。歩いて登れる",
 	"chipImage": "slope_r",
 	"collision": { "shape": "Polygon", "points": [[0, 16], [16, 0], [16, 16]] },
 	"strings": ["ground", "footstep=grass"]
@@ -220,7 +231,8 @@
 {
 	"type": "ChipImage",
 	"formatVersion": 1,
-	"displayName": "右向きの草",
+	"name": "右向きの草",
+	"memo": "左向きの草の絵を反転して使う",
 	"image": { "chipImage": "grass_l", "element": "grass_l_0" },
 	"pose": { "flipX": true },
 	"representativeColor": "#FF3A7D44",
@@ -246,7 +258,8 @@ PNG は非インターレースの RGBA 各 8 ビットで、幅と高さがチ�
 {
 	"type": "ChipAnimation",
 	"formatVersion": 1,
-	"displayName": "ゆれる",
+	"name": "ゆれる",
+	"memo": "風でゆっくりなびく",
 	"frameRate": 60,
 	"durationFrames": 40,
 	"tracks": {

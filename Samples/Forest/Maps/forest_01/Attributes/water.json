@@ -1,7 +1,8 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
-	"displayName": "水面",
+	"name": "水面",
+	"memo": "水の最も上の段に置く。下には「水中」を置く",
 	"chipImage": "water",
 	"strings": ["water", "damage=0"]
 }
