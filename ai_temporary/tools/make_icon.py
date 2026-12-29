@@ -1,5 +1,9 @@
-"""アプリのアイコンの PNG から、ショートカット用の .ico を作る。PNG を変えたら実行する。"""
+"""アプリのアイコンの PNG から、同じ場所にショートカット用の .ico を作る。PNG を変えたら実行する。
 
+引数に PNG を渡すと、その PNG から作る。姉妹ツールの .ico も、これで作る。
+"""
+
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -17,11 +21,12 @@ def scaled(image, size):
                         Image.Resampling.NEAREST).resize((size, size), Image.Resampling.BOX)
 
 
-def main():
-    image = Image.open(SOURCE).convert("RGBA")
+def make(source):
+    image = Image.open(source).convert("RGBA")
     images = [scaled(image, size) for size in SIZES]
-    images[-1].save(SOURCE.with_suffix(".ico"), sizes=[item.size for item in images], append_images=images[:-1])
+    images[-1].save(source.with_suffix(".ico"), sizes=[item.size for item in images], append_images=images[:-1])
 
 
 if __name__ == "__main__":
-    main()
+    for name in sys.argv[1:] or [SOURCE]:
+        make(Path(name))
