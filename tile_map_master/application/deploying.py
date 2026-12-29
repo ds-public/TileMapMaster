@@ -17,7 +17,7 @@ from ..core.model import MapData, image_uses
 from ..core.problem import Problem, Problems
 from ..core.rendering import ZOOMS, Renderer, scene_from_map
 from . import queries
-from .editing import head
+from .editing import encode_layer, head
 from .saving import commit, reading, writing
 
 SIZE_MODES = tuple(atlas.SIZE_MODES)
@@ -50,7 +50,9 @@ def build(data: MapData, layers, size_mode="MultipleOf8"):
     if problems:
         raise Problems(problems)
 
-    files = {f"GridMaps/Layer_{number}.json": raw for number, raw in layers.items()}
+    # 以前の形式のままのレイヤーは、項目名を今の形式に揃えて出力する。
+    files = {f"GridMaps/Layer_{number}.json": encode_layer(data.layers[number], data.names) if b'"displayName"' in raw else raw
+             for number, raw in layers.items()}
     regions, sheet = [], None
     if images:
         layout = atlas.plan(len(images), size, size_mode)

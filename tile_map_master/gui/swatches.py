@@ -1,11 +1,13 @@
 """色の編集欄と、色見本の一覧。"""
 
-from PySide6.QtCore import QEvent, QRect, Qt, Signal
+from PySide6.QtCore import QRect, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import QGridLayout, QLabel, QLineEdit, QSlider, QToolTip, QWidget
 
 from ..core.colors import canonical, hex_color, rgba
 from ..core.problem import Problem
+from . import theme
+from .tips import live
 from .widgets import Number, checker, quiet
 
 
@@ -27,7 +29,7 @@ class Sample(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         paint_color(painter, self.rect(), self.color, self.tile)
-        painter.setPen(QColor("#66798F"))
+        painter.setPen(theme.color("swatch_edge"))
         painter.drawRect(self.rect().adjusted(0, 0, -1, -1))
 
 
@@ -121,6 +123,8 @@ class Swatches(QWidget):
         self.entries = []
         self.current = None
         self.tile = checker(5)
+        self.setMouseTracking(True)
+        live(self)
         self.setFixedHeight(self.SIDE)
 
     def show_colors(self, entries, current=None):
@@ -156,7 +160,7 @@ class Swatches(QWidget):
             rect = self.box(number)
             paint_color(painter, rect, color, self.tile)
             chosen = number == self.current
-            painter.setPen(QPen(QColor("#FFCE65" if chosen else "#52657D"), 3 if chosen else 1))
+            painter.setPen(QPen(theme.color("chosen" if chosen else "handle"), 3 if chosen else 1))
             painter.drawRect(rect.adjusted(0, 0, -1, -1))
 
     def mousePressEvent(self, event):
@@ -164,9 +168,8 @@ class Swatches(QWidget):
         if number is not None and event.button() == Qt.MouseButton.LeftButton:
             self.chosen.emit(number)
 
-    def event(self, event):
-        if event.type() == QEvent.Type.ToolTip:
-            number = self.number(event.pos())
-            QToolTip.showText(event.globalPos(), "" if number is None else "  ".join(filter(None, self.entries[number])), self)
-            return True
-        return super().event(event)
+    def mouseMoveEvent(self, event):
+        number = self.number(event.position())
+        tip = "" if number is None else "  ".join(filter(None, self.entries[number]))
+        if tip != self.toolTip():
+            self.setToolTip(tip)

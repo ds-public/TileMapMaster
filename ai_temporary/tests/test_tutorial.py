@@ -128,14 +128,14 @@ class Maker:
             panel.strings.item(number).setText(text)
             self.qtbot.waitUntil(lambda: self.map.data.attributes[id].get("strings", [])[number:] == [text])
 
-    def AddLayer(self, index, width, height, displayName):
-        self.fill(self.window.add_button, 名称=displayName, 幅と高さ=(width, height), 位置=f"{index} の位置")
+    def AddLayer(self, index, width, height, name):
+        self.fill(self.window.add_button, 名前=name, 幅と高さ=(width, height), 位置=f"{index} の位置")
 
-    def SetLayer(self, layer, displayName=None, mode=None, offset=None, factor=None, repeat=None):
+    def SetLayer(self, layer, name=None, mode=None, offset=None, factor=None, repeat=None):
         panel = self.window.layer_settings
         self.window.select_layer(layer)
-        if displayName:
-            self.type(panel.name, displayName)
+        if name:
+            self.type(panel.name, name)
         if mode:
             self.press(panel.mode, mode)
         for axis, value in (offset or {}).items():

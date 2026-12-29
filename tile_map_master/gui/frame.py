@@ -9,15 +9,18 @@ from PySide6.QtWidgets import (
 from .. import VERSION
 from ..adapters import settings
 from ..core.rendering import ZOOMS
+from . import theme
 from .attributes import AttributeSettings, Catalog
 from .canvas import TOOLS, Canvas
+from .descriptions import describe
 from .drawing import LABELS, PIXEL_TOOLS
 from .help import open_page
 from .home import Home
 from .layers import LayerList, LayerSettings
 from .preview import Preview, PreviewBar
 from .studio import Studio, scrolled
-from .widgets import STYLE, Flow, Memo, panel, quiet
+from .tips import SWITCH, Tips, attach
+from .widgets import Flow, Memo, panel, quiet
 
 COLORS = (4, 16, 64, 256)
 TURNS = (("flip_x", "左右反転", dict(axis="X")), ("flip_y", "上下反転", dict(axis="Y")),
@@ -41,7 +44,11 @@ class Frame(QMainWindow):
         # 既定の Windows 11 の部品は余白が広く、狭い欄の数字が隠れる。
         if QApplication.style().name() != "fusion":
             QApplication.setStyle("Fusion")
-        self.setStyleSheet(STYLE)
+        theme.restore()
+        self.setStyleSheet(theme.style())
+        Tips.set_enabled(settings.tips())
+        # Windows の設定に従っている間は、その変更にも合わせる。
+        QApplication.styleHints().colorSchemeChanged.connect(self.show_theme, Qt.ConnectionType.QueuedConnection)
         body = QWidget()
         self.setCentralWidget(body)
         layout = QVBoxLayout(body)
@@ -75,7 +82,11 @@ class Frame(QMainWindow):
         for item in (self.cell_label, self.zoom_label, self.lock_label, self.output_label,
                      self.warning_button):
             self.statusBar().addPermanentWidget(item)
+        self.tips_box = QCheckBox("TIPS", checked=Tips.enabled, focusPolicy=Qt.FocusPolicy.NoFocus, toolTip=SWITCH)
+        self.tips_box.clicked.connect(self.set_tips)
+        self.statusBar().addPermanentWidget(self.tips_box)
         self.build_menus()
+        describe(self)
         for part in (self.layer_settings, self.attribute_settings, self.studio.settings, self.studio.timeline):
             for field in part.findChildren(QLineEdit):
                 # 入力中の値は確定するまで反映されないが、そのまま保存できるようにする。
@@ -258,6 +269,9 @@ class Frame(QMainWindow):
                 if name == "save_all":
                     menu.addSeparator()
                     self.add_backups(menu.addMenu("バックアップ間隔"))
+            if title == "表示":
+                menu.addSeparator()
+                self.add_looks(menu)
         self.shortcuts = {}
         # 参照を残さないと、Python 側の後始末でボタンごと消える。
         self.corner = corner = QWidget()
@@ -273,6 +287,44 @@ class Frame(QMainWindow):
             button.clicked.connect(lambda _, action=action: (action.trigger(), self.update_actions()))
             line.addWidget(button)
         self.menuBar().setCornerWidget(corner)
+
+    def add_looks(self, menu):
+        """配色と TIPS。マップを開いていなくても使える。"""
+        self.themes, group = {}, QActionGroup(menu)
+        for name, text, tip in ((theme.LIGHT, "ライトモード", "明るい配色にします"), (theme.DARK, "ダークモード", "暗い配色にします")):
+            action = self.themes[name] = group.addAction(menu.addAction(text))
+            action.setCheckable(True)
+            action.setToolTip(tip)
+            action.triggered.connect(lambda _, name=name: self.set_theme(name))
+        self.themes[theme.current].setChecked(True)
+        menu.addSeparator()
+        self.tips_action = menu.addAction("TIPS を表示")
+        self.tips_action.setCheckable(True)
+        self.tips_action.setChecked(Tips.enabled)
+        self.tips_action.setToolTip(SWITCH)
+        self.tips_action.triggered.connect(self.set_tips)
+
+    def set_theme(self, name):
+        settings.save(theme=name)
+        self.show_theme()
+
+    def show_theme(self):
+        """今の配色を画面に反映する。開いているダイアログにも伝わる。"""
+        before = theme.current
+        theme.restore()
+        self.themes[theme.current].setChecked(True)
+        if theme.current != before:
+            self.setStyleSheet(theme.style())
+
+    def set_tips(self, on):
+        settings.save(tips=on)
+        Tips.set_enabled(on)
+        self.tips_box.setChecked(on)
+        self.tips_action.setChecked(on)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        attach(self)
 
     def add_backups(self, menu):
         """自動退避の間隔を選ぶメニュー。選択中の印は apply_settings で付ける。"""
@@ -299,7 +351,7 @@ class Frame(QMainWindow):
                 # 画面の配置が決まってから合わせる。
                 QTimer.singleShot(0, lambda: self.canvas.fit() if self.tab is tab else None)
             self.layers.show_layers(data, tab.layer, tab.hidden)
-            self.layer_settings.show_layer(data.layers[tab.layer], tab.layer == data.definition["baseLayer"]["number"])
+            self.layer_settings.show_layer(tab.layer, data.layers[tab.layer], tab.layer == data.definition["baseLayer"]["number"])
             self.canvas.prepare()
             self.attributes.show_items(data.attributes, self.canvas.key, tab.attribute)
             self.chips.show_items({name: chip.definition for name, chip in data.chips.items()}, data.chips, tab.chip)

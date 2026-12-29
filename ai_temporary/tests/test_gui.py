@@ -9,8 +9,8 @@ import pytest
 pytest.importorskip("pytestqt")
 
 from PySide6 import QtGui
-from PySide6.QtCore import QPoint, QPointF, Qt
-from PySide6.QtGui import QWheelEvent
+from PySide6.QtCore import QEvent, QPoint, QPointF, Qt
+from PySide6.QtGui import QMouseEvent, QWheelEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -314,11 +314,11 @@ def test_layer_buttons(gui):
     window = gui.window
 
     def fill(fields):
-        fields["名称"].setText("雲")
+        fields["名前"].setText("雲"), fields["説明"].setText("奥の雲")
         fields["位置"].setCurrentIndex(0)
     gui.fields = [fill]
     gui.button(window.add_button)
-    assert gui.data.layers[0].definition["displayName"] == "雲" and gui.tab.layer == 0
+    assert (gui.data.layers[0].definition["name"], gui.data.layers[0].definition["memo"]) == ("雲", "奥の雲") and gui.tab.layer == 0
     assert gui.data.definition["baseLayer"]["number"] == 1
     window.select_layer(1)
     gui.button(window.delete_button)
@@ -346,7 +346,14 @@ def test_layer_settings(gui):
     QTest.keyClicks(panel.name, "Sky")
     # 入力中の欄は、保存の前に確定する。
     gui.key(Qt.Key.Key_S, CTRL)
-    assert gui.sandbox.read("GridMaps/Layer_1.json")["displayName"] == "Sky"
+    assert gui.sandbox.read("GridMaps/Layer_1.json")["name"] == "Sky"
+    panel.memo.setFocus()
+    QTest.keyClicks(panel.memo, "far")
+    gui.key(Qt.Key.Key_S, CTRL)
+    assert gui.sandbox.read("GridMaps/Layer_1.json")["memo"] == "far"
+    # 名前の上では ID と説明を示す。レイヤーの ID は番号。
+    window.layers.mouseMoveEvent(QMouseEvent(QEvent.Type.MouseMove, QPointF(120, 45), QPointF(120, 45), Qt.MouseButton.NoButton, Qt.MouseButton.NoButton, NONE))
+    assert window.layers.toolTip() == panel.name.toolTip() == "ID: 1\nfar"
     panel.mode.setCurrentIndex(1)
     panel.mode.activated.emit(1)
     assert panel.velocity[0].isEnabled() and not panel.factor[0].isEnabled()

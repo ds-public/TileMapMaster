@@ -22,7 +22,7 @@ from .palettes import PaletteDialog, read_file
 from .qt_dialogs import FileDialog
 from .swatches import ColorEditor, Swatches
 from .timeline import Timeline
-from .widgets import Flow, Memo, identity, panel, quiet, row
+from .widgets import Flow, Memo, fill_box, identity, panel, quiet, row
 
 MODES = (("Free", "自由に描く"), ("Warn", "パレット外の色を警告"), ("Nearest", "最も近い登録色に変換"))
 
@@ -340,9 +340,9 @@ class Studio(QSplitter):
         with quiet(self.palette_box):
             self.palette_box.clear()
             self.palette_box.addItem("パレットなし", None)
-            for name in sorted(data.palettes):
-                self.palette_box.addItem(name, name)
+            fill_box(self.palette_box, data.palettes)
             self.palette_box.setCurrentIndex(max(self.palette_box.findData(self.palette), 0))
+        self.palette_box.setToolTip(identity(self.palette, data.palettes[self.palette]) if self.palette else "")
         self.palette_box.setEnabled(chip is not None)
         self.mode_box.setEnabled(self.palette is not None)
         self.mode_box.setToolTip("" if self.palette else "パレットを選ぶと使えます")

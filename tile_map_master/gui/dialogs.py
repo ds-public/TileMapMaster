@@ -2,12 +2,14 @@
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QListWidget, QProgressBar, QPushButton, QVBoxLayout)
+    QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QLabel, QListWidget, QProgressBar, QPushButton, QVBoxLayout)
+
+from .tips import Dialog
 
 SIZE_MODES = (("MultipleOf8", "8 の倍数に切り上げる"), ("PowerOfTwo", "2 の累乗に切り上げる"))
 
 
-class Busy(QDialog):
+class Busy(Dialog):
     """処理中の表示。task があれば、正式データの反映を始めるまで中止できる。"""
 
     def __init__(self, parent, title, task=None):
@@ -44,7 +46,7 @@ class Busy(QDialog):
         """Esc では閉じない。"""
 
 
-class Listing(QDialog):
+class Listing(Dialog):
     """一覧から 1 件を選んで操作する。chosen は (ボタンの番号, 行)。閉じた場合は None。
 
     allowed は (ボタンの番号, 行) から、使えない理由を返す関数。使えるなら空文字を返す。
@@ -89,7 +91,7 @@ class Listing(QDialog):
             self.accept()
 
 
-class DeployDialog(QDialog):
+class DeployDialog(Dialog):
     """出力する内容を確かめてから実行する。plan(寸法の切り上げ方) は (結果, 警告の文) を返す。"""
 
     def __init__(self, parent, name, plan):

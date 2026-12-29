@@ -515,8 +515,12 @@ def test_palette_dialog(image, tmp_path, monkeypatch):
         assert names() == before[:-1] + ["赤", before[-1]]
         dialog.title.setText("森")
         dialog.title.editingFinished.emit()
+        dialog.memo.setText("森の色")
+        dialog.memo.editingFinished.emit()
+        item = dialog.names.currentItem()
+        assert (item.text(), item.toolTip()) == ("森", "ID: forest\n森の色") and palette()["memo"] == "森の色"
         image.pick(dialog.limit, 4)
-        assert palette()["displayName"] == "森" and palette()["maxColors"] == 4
+        assert palette()["name"] == "森" and palette()["maxColors"] == 4
         monkeypatch.setattr(FileDialog, "getSaveFileName", lambda *args: (str(saved), ""))
         press("write")
         assert json.loads(saved.read_bytes()) == palette()
@@ -538,6 +542,7 @@ def test_palette_dialog(image, tmp_path, monkeypatch):
     image.window.open_dialog = drive
     image.button("manage_palettes")
     assert image.studio.palette_box.currentData() == "wood"
+    assert image.studio.palette_box.currentText() == "森" and image.studio.palette_box.toolTip() == "ID: wood\n森の色"
     while image.tab.session.undo_stack:
         image.key(KEY.Key_Z, CTRL)
     assert not image.tab.session.dirty

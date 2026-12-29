@@ -1,7 +1,8 @@
 {
 	"type": "TileMapLayer",
 	"formatVersion": 1,
-	"displayName": "地形",
+	"name": "地形",
+	"memo": "地面、足場、水、コイン。当たり判定に使う基準レイヤー",
 	"width": 96,
 	"height": 27,
 	"pivot": { "x": 0.5, "y": 0.5 },

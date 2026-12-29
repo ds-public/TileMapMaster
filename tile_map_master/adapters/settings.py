@@ -85,6 +85,17 @@ def grid_color():
         return None
 
 
+def theme():
+    """選んである配色の名前。選んでいなければ None。"""
+    name = load().get("theme")
+    return name if name in ("light", "dark") else None
+
+
+def tips():
+    """部品の説明を表示するか。"""
+    return load().get("tips") is not False
+
+
 def recent():
     found = load().get("recentProjects", [])
     return [item for item in found if isinstance(item, str)] if isinstance(found, list) else []

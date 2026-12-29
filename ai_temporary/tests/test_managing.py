@@ -349,10 +349,15 @@ def test_palette_files(sandbox, run, tmp_path):
     assert run("get", "Demo", "--palette", "again")["data"]["definition"] == exported
     assert run("import", "Demo", "--palette-file", output, "--palette", "forest", code=7)["errors"][0]["code"] == "CONFIRMATION_REQUIRED"
     run("import", "Demo", "--palette-file", output, "--palette", "forest", "--confirm")
-    other = dict(type="Palette", formatVersion=2, maxColors=4, colors=[dict(name="a", color="#80112233")])
+    other = dict(type="Palette", formatVersion=2, name="絵", memo="説明", maxColors=4, colors=[dict(name="a", color="#80112233")])
     output.write_text(json.dumps(other), "utf-8")
     run("import", "Demo", "--palette-file", output, "--palette", "sprite")
-    assert run("get", "Demo", "--palette", "sprite")["data"]["definition"]["colors"] == other["colors"]
+    assert run("get", "Demo", "--palette", "sprite")["data"]["definition"] == other | dict(type="TilePalette", formatVersion=1)
+    # 0.1.0 までに書き出したパレットも読める。
+    former = {key: value for key, value in exported.items() if key != "name"} | dict(displayName="旧")
+    output.write_text(json.dumps(former), "utf-8")
+    run("import", "Demo", "--palette-file", output, "--palette", "former")
+    assert run("get", "Demo", "--palette", "former")["data"]["definition"]["name"] == "旧"
     for change, code in ((dict(formatVersion=1), "UNSUPPORTED_VERSION"), (dict(type="TileMap"), "INVALID_VALUE"),
                          (dict(extra=1), "INVALID_VALUE")):
         output.write_text(json.dumps(other | change), "utf-8")

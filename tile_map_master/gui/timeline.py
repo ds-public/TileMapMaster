@@ -8,13 +8,15 @@
 import time
 
 from PySide6.QtCore import QPoint, QPointF, QRect, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
+from PySide6.QtGui import QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollBar, QVBoxLayout, QWidget)
 
 from ..core.animation import POSE, evaluate, frame_at, posed
 from ..core.colors import canonical
 from ..core.problem import Problem
+from . import theme
+from .tips import live
 from .widgets import Flow, Memo, Number, checker, fill_box, identity, named, picture, quiet
 
 TRACKS = dict(image="画像", rotation="回転", flipX="左右反転", flipY="上下反転", color="乗算色", visible="表示")
@@ -48,6 +50,7 @@ class KeyTable(QWidget):
         super().__init__()
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setMouseTracking(True)
+        live(self)
         self.bar = QScrollBar(Qt.Orientation.Horizontal, self)
         self.bar.valueChanged.connect(self.update)
         self.setFixedHeight(self.HEAD + self.ROW * len(NAMES) + 13)
@@ -97,44 +100,44 @@ class KeyTable(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor("#101722"))
+        painter.fillRect(self.rect(), theme.color("cells"))
         first = self.bar.value() // self.STEP
         last = min((self.bar.value() + self.width() - self.LABEL) // self.STEP + 1, self.duration)
         bottom = self.HEAD + self.ROW * len(NAMES)
         for frame in range(first, last):
-            color = "#305675" if frame == self.frame else "#273442" if frame % 5 == 0 else "#1D2834"
-            painter.fillRect(self.left(frame), self.HEAD, self.STEP - 1, bottom - self.HEAD, QColor(color))
-        painter.setPen(QColor("#A8B6C5"))
+            color = "cell_head" if frame == self.frame else "cell_five" if frame % 5 == 0 else "cell"
+            painter.fillRect(self.left(frame), self.HEAD, self.STEP - 1, bottom - self.HEAD, theme.color(color))
+        painter.setPen(theme.color("message"))
         for frame in range(first - first % 5, last, 5):
             painter.drawText(QRect(self.left(frame) - 14, 0, self.STEP + 28, self.HEAD), Qt.AlignmentFlag.AlignCenter, str(frame))
         shift = self.drag["delta"] if self.drag and self.drag["kind"] == "move" else 0
         for row, name in enumerate(NAMES):
             top = self.HEAD + row * self.ROW
-            painter.setPen(QColor("#101722"))
+            painter.setPen(theme.color("cells"))
             painter.drawLine(self.LABEL, top, self.width(), top)
             for frame in self.tracks.get(name, {}):
                 chosen = (name, frame) in self.chosen
                 if first <= frame < last and not (chosen and shift):
-                    self.diamond(painter, name, frame, "#FFCE65" if chosen else "#68E6CF")
+                    self.diamond(painter, name, frame, "chosen" if chosen else "key")
             if shift:
                 for other, frame in self.chosen:
                     if other == name:
-                        self.diamond(painter, name, frame + shift, "#FFCE65")
+                        self.diamond(painter, name, frame + shift, "chosen")
         if self.drag and self.drag["kind"] == "band":
-            painter.setPen(QPen(QColor("#48D9BE"), 1, Qt.PenStyle.DashLine))
+            painter.setPen(QPen(theme.color("accent"), 1, Qt.PenStyle.DashLine))
             painter.drawRect(QRect(self.drag["from"], self.drag["to"]).normalized())
-        painter.fillRect(0, 0, self.LABEL, self.height(), QColor("#1E2733"))
+        painter.fillRect(0, 0, self.LABEL, self.height(), theme.color("panel"))
         for row, (name, text) in enumerate(TRACKS.items()):
             rect = QRect(0, self.HEAD + row * self.ROW, self.LABEL - 2, self.ROW)
             if name == self.row and self.duration:
-                painter.fillRect(rect, QColor("#145B59"))
-            painter.setPen(QColor("#E4EAF2" if self.duration else "#6F7D90"))
+                painter.fillRect(rect, theme.color("checked"))
+            painter.setPen(theme.color("text" if self.duration else "off_text"))
             painter.drawText(rect.adjusted(6, 0, 0, 0), Qt.AlignmentFlag.AlignVCenter, text)
 
     def diamond(self, painter, name, frame, color):
         x, y = self.center(name, frame).toTuple()
-        painter.setPen(QColor("#101722"))
-        painter.setBrush(QColor(color))
+        painter.setPen(theme.color("field"))
+        painter.setBrush(theme.color(color))
         painter.drawPolygon(QPolygonF([QPointF(x, y - 6), QPointF(x + 5, y), QPointF(x, y + 6), QPointF(x - 5, y)]))
 
     # ---- 操作
@@ -251,7 +254,7 @@ class PoseView(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor("#101722"))
+        painter.fillRect(self.rect(), theme.color("field"))
         if self.pixels is None:
             return
         side = self.width() // len(self.pixels) * len(self.pixels)

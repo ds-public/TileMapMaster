@@ -1,15 +1,17 @@
 """PNG の取り込みと減色のダイアログ。実行前に、結果の見た目と色数を示す。"""
 
 from PySide6.QtCore import QRect, Qt
-from PySide6.QtGui import QColor, QPainter
+from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget)
+    QCheckBox, QComboBox, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget)
 
 from ..application import importing
 from ..core.images import colors
 from ..core.painting import DITHERINGS
 from ..core.problem import Problem, Problems
-from .widgets import Number, checker, picture
+from . import theme
+from .tips import Dialog
+from .widgets import Number, checker, identity, named, picture
 
 MODES = dict(error="そのまま（寸法が同じ場合だけ）", pad="透明の余白を加える", crop="はみ出す部分を切り落とす",
              resize="拡大縮小する（最近傍法）")
@@ -43,8 +45,8 @@ class PixelView(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         area = QRect(0, 24, 200, 200)
-        painter.fillRect(area, QColor("#101722"))
-        painter.setPen(QColor("#A8B6C5"))
+        painter.fillRect(area, theme.color("field"))
+        painter.setPen(theme.color("message"))
         text = self.title
         if self.pixels is not None:
             height, width = self.pixels.shape[:2]
@@ -59,7 +61,7 @@ class PixelView(QWidget):
         painter.drawText(QRect(0, 0, 200, 22), Qt.AlignmentFlag.AlignVCenter, text)
 
 
-class Conversion(QDialog):
+class Conversion(Dialog):
     """左に条件、右に変換前と変換後を並べる。派生先は change で結果を作る操作を返す。"""
 
     def __init__(self, parent, title, session, path, accept):
@@ -172,7 +174,8 @@ class ReduceDialog(Conversion):
         self.source = QComboBox()
         self.source.addItem("画像から色を選ぶ", None)
         for name, item in sorted(session.data.palettes.items()):
-            self.source.addItem(f"パレット {name}（{len(item['colors'])} 色）", name)
+            self.source.addItem(f"パレット {named(name, item)}（{len(item['colors'])} 色）", name)
+            self.source.setItemData(self.source.count() - 1, identity(name, item), Qt.ItemDataRole.ToolTipRole)
         self.source.setCurrentIndex(max(self.source.findData(palette), 0))
         self.form.addRow("対象", self.target)
         self.form.addRow("減色後の色", self.source)

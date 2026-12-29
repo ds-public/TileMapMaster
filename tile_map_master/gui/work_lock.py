@@ -13,6 +13,7 @@ from ..adapters import work
 from ..adapters.locking import editing
 from ..application.saving import reclaim
 from ..core.problem import Problem
+from .tips import Tips
 
 # この秒数 AI の操作がなければ、止まっている可能性を知らせる。
 QUIET = 120
@@ -157,6 +158,7 @@ class WorkLock:
 
     def suspend(self, current):
         self.suspended = True
+        Tips.shared().hide()
         self.curtain.start(current)
         self.window.update_status()
 

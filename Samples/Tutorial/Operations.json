@@ -68,7 +68,7 @@
 			"chipImage": "coin",
 			"strings": ["item=coin"]
 		},
-		{ "op": "SetLayer", "layer": 0, "displayName": "地形" },
+		{ "op": "SetLayer", "layer": 0, "name": "地形" },
 		{ "op": "FillRect", "layer": 0, "rect": [0, 20, 48, 1], "attribute": "grass" },
 		{ "op": "FillRect", "layer": 0, "rect": [0, 21, 48, 6], "attribute": "soil" },
 		{
@@ -78,7 +78,7 @@
 			"legend": { ".": null, "o": "coin", "=": "grass", "#": "soil" },
 			"rows": [".oo.", "....", "====", "####"]
 		},
-		{ "op": "AddLayer", "index": 0, "width": 24, "height": 12, "displayName": "山" },
+		{ "op": "AddLayer", "index": 0, "width": 24, "height": 12, "name": "山" },
 		{
 			"op": "SetLayer",
 			"layer": 0,

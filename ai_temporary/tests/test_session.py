@@ -17,7 +17,7 @@ from test_saving import operations, tree
 PLACE = dict(op="SetCells", layer=1, cells=[[0, 0], [2, 1]], attribute="soil")
 EDITS = [
     [PLACE],
-    [dict(op="SetLayer", layer=0, displayName="地形", pivot=dict(x=0.25, y=1.0), factor=dict(x=1.5, y=2.0), repeat=dict(x=True))],
+    [dict(op="SetLayer", layer=0, name="地形", pivot=dict(x=0.25, y=1.0), factor=dict(x=1.5, y=2.0), repeat=dict(x=True))],
     [dict(op="AddLayer", index=0, width=9, height=7)],
     [dict(op="CreateAttribute", id="rock", chipImage="soil", collision=dict(shape="Polygon", points=[[0, 0], [0, 8], [8, 8]]))],
     [dict(op="FillRect", layer=0, rect=[1, 1, 4, 3], attribute="rock")],

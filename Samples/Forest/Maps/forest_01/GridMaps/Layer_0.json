@@ -1,7 +1,8 @@
 {
 	"type": "TileMapLayer",
 	"formatVersion": 1,
-	"displayName": "雲",
+	"name": "雲",
+	"memo": "最も奥の雲。操作しなくても流れ続ける",
 	"width": 60,
 	"height": 8,
 	"pivot": { "x": 0.5, "y": 0.5 },

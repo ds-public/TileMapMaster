@@ -42,7 +42,7 @@ def AddLayer(edit, op):
         raise Problem("OUT_OF_RANGE", f"index は 0～{len(layers)} で指定してください。", value=index)
     width, height = (op.get(key, base.definition[key]) for key in ("width", "height"))
     layers.insert(index, make_layer(
-        head("TileMapLayer", displayName=op.get("displayName", ""), width=width, height=height),
+        head("TileMapLayer", name=op.get("name", ""), memo=op.get("memo", ""), width=width, height=height),
         np.zeros((height, width), np.uint16)))
     edit.restack(layers, base)
 
@@ -103,7 +103,7 @@ def ResizeLayer(edit, op):
 @operation
 def SetLayer(edit, op):
     layer = edit.layer(op["layer"])
-    definition = merged(layer.definition, op, ("displayName", "pivot"))
+    definition = merged(layer.definition, op, ("name", "memo", "pivot"))
     scroll = merged(definition["scroll"], op, ("mode", "offset", "velocity", "factor"))
     if "repeat" in op:
         scroll["repeat"] = merged(scroll.get("repeat", {}), op["repeat"], ("x", "y"))

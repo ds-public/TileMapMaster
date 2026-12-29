@@ -106,7 +106,7 @@ def dialog(qtbot, tmp_path):
 def test_rows(dialog, tmp_path):
     two, one = (dialog.rows.item(i) for i in range(2))
     assert [row.data(start.PARTS)[0] for row in (two, one)] == ["二", "一"] and dialog.path == str(tmp_path / "two")
-    assert "&lt;b&gt;次" in one.toolTip() and two.toolTip().count("<br>") == start.MEMO_LINES and "…" in two.toolTip()
+    assert "<b>次" in one.toolTip() and len(two.toolTip().splitlines()) == start.MEMO_LINES + 1 and "…" in two.toolTip()
     assert two.data(start.PARTS)[1].startswith("保存 20")
     dialog.rows.setCurrentRow(1)
     assert dialog.path == str(tmp_path / "one")

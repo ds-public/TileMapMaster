@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView, QComboBox, QFormLayout, QHBoxLayout, QLineEdit, QListView, QListWidget, QListWidgetItem,
     QPushButton, QVBoxLayout, QWidget)
 
+from . import theme
 from .widgets import Memo, fill_box, icon, identity, named, quiet
 
 ICON = 32
@@ -168,7 +169,7 @@ class ShapeView(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor("#101722"))
+        painter.fillRect(self.rect(), theme.color("field"))
         area = self.area()
         painter.fillRect(area, Qt.GlobalColor.black)
         if self.pixels:

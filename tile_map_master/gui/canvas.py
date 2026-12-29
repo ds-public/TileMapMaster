@@ -11,10 +11,10 @@ from ..core.layers import write_rows
 from ..core.model import Layer
 from ..core.painting import line
 from ..core.rendering import Look, Renderer, Scene, scene_from_map
+from . import theme
 from .surface import Surface
 
 TOOLS = dict(pen=("配置", "B"), erase=("消去", "E"), rect=("矩形塗り", "U"), fill=("塗りつぶし", "G"), select=("選択", "M"))
-OUTSIDE = QColor("#1B2330")
 COLLISION = "#FF5C7A"
 
 
@@ -154,7 +154,7 @@ class Canvas(Surface):
         for rect in (QRect(0, 0, width, inside.top()), QRect(0, inside.bottom() + 1, width, height),
                      QRect(0, 0, inside.left(), height), QRect(inside.right() + 1, 0, width, height)) \
                 if not inside.isEmpty() else (view,):
-            painter.fillRect(rect & view, OUTSIDE)
+            painter.fillRect(rect & view, theme.color("outside"))
         step = self.size_ * self.zoom // 100
         if self.show_grid and step >= 4 and not inside.isEmpty():
             painter.setPen(self.grid_color)

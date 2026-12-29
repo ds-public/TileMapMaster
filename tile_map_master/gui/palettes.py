@@ -10,17 +10,19 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton, QVBoxLayout,
+    QComboBox, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout,
     QWidget)
 
 from ..application import importing
 from ..core.problem import Problem
 from .qt_dialogs import FileDialog
 from .swatches import ColorEditor, Swatches
-from .widgets import quiet
+from .tips import Dialog
+from .widgets import Memo, identity, named, quiet
 
 COUNTS = (4, 16, 64, 256)
 FILTER = "パレット (*.json)"
+ID = Qt.ItemDataRole.UserRole
 
 
 def read_file(path):
@@ -30,7 +32,7 @@ def read_file(path):
         raise Problem("READ_FAILED", f"{path} を読み取れません。{exc.strerror}") from exc
 
 
-class PaletteDialog(QDialog):
+class PaletteDialog(Dialog):
     """変更は 1 件ずつ、その場でマップの編集に加える。閉じた後でも元に戻せる。"""
 
     def __init__(self, studio, name=None):
@@ -44,7 +46,7 @@ class PaletteDialog(QDialog):
         for part, stretch in ((left, 2), (middle, 3), (right, 2)):
             body.addLayout(part, stretch)
         self.names = QListWidget()
-        self.names.currentTextChanged.connect(self.choose)
+        self.names.currentItemChanged.connect(lambda item: self.choose(item.data(ID) if item else None))
         left.addWidget(self.names, 1)
         grid = QGridLayout()
         left.addLayout(grid)
@@ -54,13 +56,15 @@ class PaletteDialog(QDialog):
                 ("load", "読み込み…"), ("write", "書き出し…"), ("delete", "削除"))):
             grid.addWidget(self.button(name, text), *divmod(number, 2))
         self.title = QLineEdit()
-        self.title.setPlaceholderText("表示名")
+        self.title.setPlaceholderText("名前なし")
         self.title.editingFinished.connect(self.retitle)
+        self.memo = Memo()
+        self.memo.editingFinished.connect(self.describe)
         self.limit = QComboBox()
         for count in COUNTS:
             self.limit.addItem(f"{count} 色", count)
         self.limit.activated.connect(lambda: self.put("色数の上限", maxColors=self.limit.currentData()))
-        for text, widget in (("表示名", self.title), ("色数の上限", self.limit)):
+        for text, widget in (("名前", self.title), ("説明", self.memo), ("色数の上限", self.limit)):
             middle.addWidget(QLabel(text))
             middle.addWidget(widget)
         self.count = QLabel()
@@ -118,14 +122,17 @@ class PaletteDialog(QDialog):
     def reload(self, name):
         with quiet(self.names):
             self.names.clear()
-            self.names.addItems(sorted(self.palettes))
-            found = self.names.findItems(name or "", Qt.MatchFlag.MatchExactly)
-            self.names.setCurrentRow(self.names.row(found[0]) if found else 0)
-        self.name = self.names.currentItem().text() if self.names.currentItem() else None
+            keys = sorted(self.palettes)
+            for key in keys:
+                item = QListWidgetItem(named(key, self.palettes[key]), self.names)
+                item.setData(ID, key)
+                item.setToolTip(identity(key, self.palettes[key]))
+            self.names.setCurrentRow(keys.index(name) if name in keys else 0)
+        self.name = self.names.currentItem().data(ID) if keys else None
         self.show_palette()
 
     def choose(self, name):
-        self.name, self.place = name or None, None
+        self.name, self.place = name, None
         self.show_palette()
 
     def show_palette(self):
@@ -133,11 +140,13 @@ class PaletteDialog(QDialog):
         entries = palette["colors"] if palette else []
         if self.place is not None and self.place >= len(entries):
             self.place = None
-        self.title.setText(palette.get("displayName", "") if palette else "")
+        self.title.setText(palette.get("name", "") if palette else "")
+        self.title.setToolTip(identity(self.name, palette) if palette else "")
+        self.memo.setText(palette.get("memo", "") if palette else "")
         self.limit.setCurrentIndex(COUNTS.index(palette["maxColors"]) if palette else 1)
         self.count.setText(f"{len(entries)} / {palette['maxColors']} 色" if palette else "パレットがありません")
         self.swatches.show_colors([(entry["color"], entry["name"]) for entry in entries], self.place)
-        for widget in (self.title, self.limit):
+        for widget in (self.title, self.memo, self.limit):
             widget.setEnabled(palette is not None)
         for name in ("duplicate", "rename", "write", "delete", "add"):
             self.buttons[name].setEnabled(palette is not None)
@@ -175,9 +184,10 @@ class PaletteDialog(QDialog):
 
     def create(self):
         box = self.counts(self.studio.tab.session.data.definition["maxColors"])
-        name = self.ask("パレットの作成", "", ("色数の上限", box))
+        title, memo = QLineEdit(), Memo()
+        name = self.ask("パレットの作成", "", ("名前", title), ("説明", memo), ("色数の上限", box))
         if name is not None:
-            self.perform([dict(op="CreatePalette", id=name, maxColors=box.currentData())], "パレットの作成", name)
+            self.perform([dict(op="CreatePalette", id=name, name=title.text(), memo=memo.text(), maxColors=box.currentData())], "パレットの作成", name)
 
     def extract(self):
         """編集中のチップ画像の使用色から作る。"""
@@ -224,8 +234,12 @@ class PaletteDialog(QDialog):
         self.reload(self.name)
 
     def retitle(self):
-        if self.name and self.title.text() != self.palettes[self.name].get("displayName", ""):
-            self.put("パレットの表示名", displayName=self.title.text())
+        if self.name and self.title.text() != self.palettes[self.name].get("name", ""):
+            self.put("パレットの名前", name=self.title.text())
+
+    def describe(self):
+        if self.name and self.memo.text() != self.palettes[self.name].get("memo", ""):
+            self.put("パレットの説明", memo=self.memo.text())
 
     # ---- 色
 

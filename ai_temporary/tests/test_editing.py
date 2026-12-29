@@ -64,7 +64,7 @@ def test_capabilities_match_specification():
 
 def test_layers_move_with_contents(sandbox):
     """番号が変わっても、配置・設定・基準の指定はレイヤー自体に付いて動く。"""
-    apply(sandbox, dict(op="AddLayer", index=1, width=9, displayName="追加"),
+    apply(sandbox, dict(op="AddLayer", index=1, width=9, name="追加"),
           dict(op="SetLayer", layer=1, mode="Auto", velocity=dict(x=-6.5, y=0), repeat=dict(y=True), pivot=dict(x=0.25, y=1)),
           dict(op="FillRect", layer=1, rect=[0, 0, 2, 1], attribute="grass"))
     data = load(sandbox)
@@ -426,7 +426,7 @@ def random_operation(pick, data):
         lambda: dict(op="DeleteLayer", layer=layer()), lambda: dict(op="MoveLayer", layer=layer(), to=layer()),
         lambda: dict(op="SetBaseLayer", layer=layer()),
         lambda: dict(op="ResizeLayer", layer=layer(), width=number(1, 9), height=number(1, 9)),
-        lambda: dict(op="SetLayer", layer=layer(), mode=pick.choice(["Static", "Auto", "Follow"]), displayName=new()),
+        lambda: dict(op="SetLayer", layer=layer(), mode=pick.choice(["Static", "Auto", "Follow"]), name=new()),
         lambda: dict(op="FillRect", layer=layer(), rect=rect(), attribute=attribute()),
         lambda: dict(op="FloodFill", layer=layer(), at=[number(0, 4), number(0, 4)], attribute=pick.choice([attribute(), None])),
         lambda: dict(op="CopyRect", layer=layer(), rect=rect(), to=[number(-2, 5), number(-2, 5)], toLayer=layer(),

@@ -65,8 +65,8 @@ def info(project, name):
     layers = []
     for number, layer in data.layers.items():
         scroll = layer.definition["scroll"]
-        layers.append(dict(number=number, displayName=layer.definition.get("displayName", ""), isBase=number == base,
-                           width=layer.definition["width"], height=layer.definition["height"], mode=scroll["mode"],
+        layers.append(dict(number=number, name=layer.definition.get("name", ""), memo=layer.definition.get("memo", ""),
+                           isBase=number == base, width=layer.definition["width"], height=layer.definition["height"], mode=scroll["mode"],
                            filledCells=int((layer.grid > 0).sum())))
     return dict(id=name, displayName=data.definition.get("displayName", ""), chipSize=data.definition["chipSize"],
                 maxColors=data.definition["maxColors"], screen=screen(data.editor),

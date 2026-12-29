@@ -807,8 +807,12 @@
 					"minimum": 1,
 					"maximum": 1024
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				}
 			},
 			"required": [
@@ -920,8 +924,12 @@
 					"minimum": 0,
 					"maximum": 7
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"pivot": {
 					"type": "object",
@@ -2335,8 +2343,12 @@
 						256
 					]
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"colors": {
 					"type": "array",
@@ -2386,8 +2398,12 @@
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"
 				},
-				"displayName": {
+				"name": {
 					"type": "string"
+				},
+				"memo": {
+					"type": "string",
+					"maxLength": 1000
 				},
 				"maxColors": {
 					"type": "integer",

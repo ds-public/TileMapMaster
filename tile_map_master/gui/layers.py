@@ -3,9 +3,11 @@
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (
-    QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QToolTip, QWidget)
+    QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QWidget)
 
-from .widgets import Number, quiet
+from . import theme
+from .tips import live
+from .widgets import Memo, Number, identity, quiet
 
 ROW = 30
 RADIO, EYE, NAME = 20, 46, 64
@@ -26,6 +28,7 @@ class LayerList(QWidget):
         super().__init__()
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setMouseTracking(True)
+        live(self)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.rows = []
         self.current = self.base = 0
@@ -34,8 +37,9 @@ class LayerList(QWidget):
         self.pressed = self.target = None
 
     def show_layers(self, data, current, hidden):
-        self.rows = [(layer.definition.get("displayName", "") or f"レイヤー {number}",
-                      f"{layer.definition['width']}×{layer.definition['height']}") for number, layer in data.layers.items()]
+        self.rows = [(layer.definition.get("name", "") or f"レイヤー {number}",
+                      f"{layer.definition['width']}×{layer.definition['height']}", identity(number, layer.definition))
+                     for number, layer in data.layers.items()]
         self.base = data.definition["baseLayer"]["number"]
         self.current, self.hidden = current, hidden
         self.pressed = self.target = None
@@ -48,25 +52,28 @@ class LayerList(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.fillRect(self.rect(), QColor("#101722"))
-        for number, (name, size) in enumerate(self.rows):
+        painter.fillRect(self.rect(), theme.color("field"))
+        for number, (name, size, _) in enumerate(self.rows):
             top = number * ROW
             if number == self.current:
-                painter.fillRect(0, top, self.width(), ROW, QColor("#176A66"))
+                painter.fillRect(0, top, self.width(), ROW, theme.color("selected"))
             middle = top + ROW / 2
-            painter.setPen(QPen(QColor("#9FB4C8"), 1.5))
+            # 選択中の行は、どちらの配色でも地が濃い。
+            chosen = number == self.current
+            text = QColor("#E4EAF2") if chosen else theme.color("text")
+            painter.setPen(QPen(QColor("#9FB4C8") if chosen else theme.color("mark"), 1.5))
             painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.drawEllipse(QPointF(RADIO, middle), 6, 6)
             if number == self.base:
                 painter.setPen(Qt.PenStyle.NoPen)
-                painter.setBrush(QColor("#FFCE65"))
+                painter.setBrush(QColor("#FFCE65") if chosen else theme.color("base"))
                 painter.drawEllipse(QPointF(RADIO, middle), 3.5, 3.5)
             shown = number not in self.hidden
-            painter.setPen(QPen(QColor("#E4EAF2" if shown else "#5D6B7D"), 1.5))
+            painter.setPen(QPen(text if shown else theme.color("hidden"), 1.5))
             painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.drawEllipse(QRectF(EYE - 8, middle - 4.5, 16, 9))
             if shown:
-                painter.setBrush(QColor("#E4EAF2"))
+                painter.setBrush(text)
                 painter.drawEllipse(QPointF(EYE, middle), 2, 2)
             else:
                 painter.drawLine(QPointF(EYE - 7, middle + 6), QPointF(EYE + 7, middle - 6))
@@ -77,7 +84,7 @@ class LayerList(QWidget):
             painter.drawText(QRectF(NAME, top, space, ROW), Qt.AlignmentFlag.AlignVCenter,
                              metrics.elidedText(f"{number}  {name}", Qt.TextElideMode.ElideRight, int(space)))
         if self.target is not None:
-            painter.setPen(QPen(QColor("#FFCE65"), 3))
+            painter.setPen(QPen(theme.color("chosen"), 3))
             y = min(max(self.target * ROW, 1), self.height() - 1)
             painter.drawLine(0, y, self.width(), y)
 
@@ -105,9 +112,8 @@ class LayerList(QWidget):
             number = self.row(event)
             x = event.position().x()
             tip = "" if number is None else "基準レイヤーにする" if x < (RADIO + EYE) / 2 \
-                else "表示を切り替える" if x < NAME - 6 else f"{self.rows[number][0]}（ドラッグで並べ替え）"
+                else "表示を切り替える" if x < NAME - 6 else self.rows[number][2]
             if tip != self.toolTip():
-                QToolTip.hideText()
                 self.setToolTip(tip)
             return
         number, start = self.pressed
@@ -151,7 +157,10 @@ class LayerSettings(QWidget):
         self.form = form
         self.name = QLineEdit()
         self.name.editingFinished.connect(self.rename)
-        form.addRow("名称", self.name)
+        form.addRow("名前", self.name)
+        self.memo = Memo()
+        self.memo.editingFinished.connect(self.describe)
+        form.addRow("説明", self.memo)
         self.pivot = self.pair("ピボット", "pivot", 0, 1, 6, 0.5)
         self.mode = QComboBox()
         for value, text in MODES:
@@ -188,18 +197,24 @@ class LayerSettings(QWidget):
         return boxes
 
     def rename(self):
-        if self.name.text() != self.before:
-            self.send(displayName=self.name.text())
+        if self.name.text() != self.before.get("name", ""):
+            self.send(name=self.name.text())
+
+    def describe(self):
+        if self.memo.text() != self.before.get("memo", ""):
+            self.send(memo=self.memo.text())
 
     def send(self, **items):
         self.changed.emit(items)
 
-    def show_layer(self, layer, is_base):
+    def show_layer(self, number, layer, is_base):
         definition = layer.definition
         scroll = definition["scroll"]
-        self.before = definition.get("displayName", "")
-        self.name.setText(self.before)
-        self.name.setPlaceholderText("名称なし")
+        self.before = definition
+        self.name.setText(definition.get("name", ""))
+        self.name.setPlaceholderText("名前なし")
+        self.name.setToolTip(identity(number, definition))
+        self.memo.setText(definition.get("memo", ""))
         for key, boxes in (("pivot", self.pivot), ("offset", self.offset), ("velocity", self.velocity), ("factor", self.factor)):
             for axis, box in zip("xy", boxes):
                 with quiet(box):

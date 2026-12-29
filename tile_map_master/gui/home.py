@@ -1,7 +1,5 @@
 """マップの一覧。"""
 
-from html import escape
-
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton, QWidget
 
@@ -60,7 +58,7 @@ class Home(QWidget):
             project = space.project
             title = project.definition.get("displayName", "") or project.root.name
             self.title.setText(f"{title}　チップ寸法 {project.definition['chipSize']} px\n{project.root}")
-            self.title.setToolTip(escape(project.definition.get("memo", "")).replace("\n", "<br>"))
+            self.title.setToolTip(project.definition.get("memo", ""))
             for name in project.maps():
                 definition, problems = project.summary(name)
                 text = f"{name}  {(definition or {}).get('displayName', '')}"

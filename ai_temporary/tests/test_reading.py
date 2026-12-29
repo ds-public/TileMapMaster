@@ -54,7 +54,7 @@ def test_document_examples_round_trip():
 
 def test_canonical_layer_text():
     data = json_io.canonical("TileMapLayer", json_io.parse(
-        b'{"rows":[{"y":1,"runs":[[0,2,"a"]]}],"height":2,"width":4,"displayName":"","formatVersion":1,'
+        b'{"rows":[{"y":1,"runs":[[0,2,"a"]]}],"height":2,"width":4,"name":"","formatVersion":1,'
         b'"type":"TileMapLayer","pivot":{"y":0.250,"x":1.0}}'))
     assert encode(data).decode() == '''{
 	"type": "TileMapLayer",
@@ -358,17 +358,24 @@ def test_decimals_stay_exact(sandbox):
 
 def test_former_names(sandbox):
     """0.1.0 までの displayName を name として読み、保存すると新しい形になる。"""
-    files = ("Attributes/grass.json", "ChipImages/grass/grass.json", "ChipImages/grass/Animations/wave.json")
+    files = ("Attributes/grass.json", "ChipImages/grass/grass.json", "ChipImages/grass/Animations/wave.json",
+             "GridMaps/Layer_0.json", "ChipImages/Palettes/forest.json")
     for file in files:
         sandbox.change(file, name=None, displayName="旧")
     data = Project(sandbox.root).load("Demo")
     assert not data.problems
     chip = data.chips["grass"]
-    assert [d["name"] for d in (data.attributes["grass"], chip.definition, chip.animations["wave"])] == ["旧"] * 3
+    assert [d["name"] for d in (data.attributes["grass"], chip.definition, chip.animations["wave"],
+                                    data.layers[0].definition, data.palettes["forest"])] == ["旧"] * 5
+    # 保存し直していないレイヤーも、出力では新しい形になる。
+    assert execute(["deploy", "Demo", "--project", str(sandbox.root)])["success"]
+    shipped = json.loads((sandbox.map / "Output/Demo/GridMaps/Layer_0.json").read_bytes())
+    assert shipped["name"] == "旧" and "displayName" not in shipped and shipped["rows"] == sandbox.read(files[3])["rows"]
     source = sandbox.root / "operations.json"
     source.write_bytes(json.dumps(dict(type="Operations", formatVersion=1, operations=[
         dict(op="SetAttribute", id="grass", memo="説明"), dict(op="SetChipImage", id="grass", memo="説明"),
-        dict(op="SetAnimation", chipImage="grass", id="wave", memo="説明")])).encode())
+        dict(op="SetAnimation", chipImage="grass", id="wave", memo="説明"),
+        dict(op="SetLayer", layer=0, memo="説明"), dict(op="SetPalette", id="forest", memo="説明")])).encode())
     assert execute(["apply", "Demo", "--input", str(source), "--project", str(sandbox.root)])["success"]
     assert all({"name": "旧", "memo": "説明"}.items() <= sandbox.read(file).items() and "displayName" not in sandbox.read(file)
                for file in files)

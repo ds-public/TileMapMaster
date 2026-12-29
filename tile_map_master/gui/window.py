@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PySide6.QtCore import QEventLoop, Qt, QTimer
 from PySide6.QtWidgets import (
-    QAbstractSpinBox, QApplication, QComboBox, QLineEdit, QListWidget, QListWidgetItem, QMessageBox)
+    QAbstractSpinBox, QApplication, QComboBox, QLineEdit, QListWidget, QListWidgetItem, QMessageBox, QTabBar)
 
 from ..adapters import handover, settings
 from ..application import managing
@@ -20,6 +20,7 @@ from .dialogs import Busy
 from .frame import COLORS, Frame
 from .management import Management
 from .state import Job, Tab
+from .tips import attach
 from .widgets import Form, Memo, Number, fill_box, row
 from .work_lock import WorkLock
 
@@ -318,15 +319,14 @@ class Window(Management, Frame):
     def add_layer(self):
         data = self.tab.session.data
         base = data.definition["baseLayer"]
-        name = QLineEdit()
+        name, memo = QLineEdit(), Memo()
         boxes = self.layer_size(base["width"], base["height"])
         place = QComboBox()
         place.addItems([f"{n} の位置" for n in range(len(data.layers))] + ["最も手前"])
         place.setCurrentIndex(len(data.layers))
-        if self.form("レイヤーの追加", [("名称", name), ("幅と高さ", row(*boxes)), ("位置", place)]):
+        if self.form("レイヤーの追加", [("名前", name), ("説明", memo), ("幅と高さ", row(*boxes)), ("位置", place)]):
             item = dict(op="AddLayer", index=place.currentIndex(), width=boxes[0].number(), height=boxes[1].number())
-            if name.text():
-                item["displayName"] = name.text()
+            item |= {key: field.text() for key, field in (("name", name), ("memo", memo)) if field.text()}
             if self.perform([item], "レイヤーの追加"):
                 self.select_layer(item["index"])
 
@@ -447,7 +447,13 @@ class Window(Management, Frame):
             tab.layer = data.definition["baseLayer"]["number"]
             tab.attribute = min(data.attributes, default=None)
             self.opened.append(tab)
-            self.tabs.addTab(name)
+            place = self.tabs.addTab(name)
+            # 閉じるボタンは Qt が作る。
+            for side in (QTabBar.ButtonPosition.LeftSide, QTabBar.ButtonPosition.RightSide):
+                button = self.tabs.tabButton(place, side)
+                if button:
+                    button.setToolTip("このタブを閉じます  Ctrl+W")
+                    attach(button)
         self.tabs.setCurrentIndex(self.opened.index(tab) + 1)
 
     def create_map(self):

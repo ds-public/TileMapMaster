@@ -10,8 +10,13 @@
 			"type": "integer",
 			"const": 1
 		},
-		"displayName": {
+		"name": {
 			"type": "string",
+			"default": ""
+		},
+		"memo": {
+			"type": "string",
+			"maxLength": 1000,
 			"default": ""
 		},
 		"maxColors": {

@@ -88,7 +88,7 @@ def read_palette(raw):
         hint = "SpriteMaster の migrate で変換してから読み込んでください。" if data["type"] == "Palette" else ""
         raise Problem("UNSUPPORTED_VERSION", f"{data['type']} の formatVersion {data.get('formatVersion')} には対応していません。{hint}",
                       value=data.get("formatVersion"))
-    return data | dict(type="TilePalette", formatVersion=1)
+    return json_io.modern("TilePalette", data | dict(type="TilePalette", formatVersion=1))
 
 
 def import_palette(raw, name):

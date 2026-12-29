@@ -1,7 +1,8 @@
 {
 	"type": "TileMapLayer",
 	"formatVersion": 1,
-	"displayName": "手前の草",
+	"name": "手前の草",
+	"memo": "最も手前の草。飾りで、当たり判定には使わない",
 	"width": 60,
 	"height": 2,
 	"pivot": { "x": 0.5, "y": 0 },

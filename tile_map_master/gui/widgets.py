@@ -1,8 +1,7 @@
-"""画面で共通に使う部品と配色。
+"""画面で共通に使う部品。
 
-配色と市松模様のコピー元: SpriteMaster sprite_master/gui/window.py、sprite_master/gui/canvas.py
+市松模様のコピー元: SpriteMaster sprite_master/gui/canvas.py
 コミット: f105b4b762642f1ff7da77ef20ec388ed25eb849
-変更点: 使わない部品の指定を除いた。
 """
 
 from contextlib import contextmanager
@@ -12,42 +11,11 @@ import numpy as np
 from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import (
-    QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QPlainTextEdit, QSizePolicy, QVBoxLayout,
+    QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QPlainTextEdit, QSizePolicy, QVBoxLayout,
     QWidget)
 
 from ..core.rendering import packed
-
-STYLE = """
-QWidget { font-size:13px; color:#E4EAF2; background:#141922; selection-background-color:#176A66; }
-QSplitter::handle { background:#3B485B; }
-QScrollBar { background:#101722; }
-QScrollBar:vertical { width:12px; }
-QScrollBar:horizontal { height:12px; }
-QScrollBar::handle { background:#52657D; border-radius:4px; min-height:18px; min-width:18px; }
-QScrollBar::handle:hover { background:#48D9BE; }
-QScrollBar::add-line, QScrollBar::sub-line { width:0; height:0; }
-QScrollBar::add-page, QScrollBar::sub-page { background:transparent; }
-QWidget:disabled { color:#8997A9; }
-QWidget#panel, QWidget#bar, QWidget#row, QWidget#panel QLabel, QWidget#panel QCheckBox { background:#1E2733; }
-QWidget#panel { border-radius:6px; }
-QLabel { padding:2px; }
-QLabel#title { color:#66DFCC; font-weight:600; }
-QLabel#warning { color:#FFB454; }
-QPushButton, QLineEdit, QPlainTextEdit, QTabBar::tab, QSpinBox, QDoubleSpinBox, QComboBox {
-    background:#283548; border:1px solid #425268; border-radius:4px; padding:4px 6px; }
-QCheckBox::indicator { width:11px; height:11px; border:1px solid #66798F; border-radius:3px; background:#101722; }
-QCheckBox::indicator:checked { background:#48D9BE; border-color:#A8F0E3; }
-QCheckBox::indicator:disabled { border-color:#3B485B; background:#1B2330; }
-QPushButton:hover, QMenu::item:selected, QMenuBar::item:selected { background:#355263; }
-QPushButton:checked, QTabBar::tab:selected { background:#145B59; border-color:#48D9BE; }
-QPushButton:focus, QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus { border-color:#48D9BE; }
-QPushButton:disabled, QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {
-    color:#6F7D90; background:#1B2330; border-color:#2C3848; }
-QListView, QListWidget { background:#101722; border:1px solid #2C3848; }
-QListView::item { padding:3px; }
-QListView::item:selected { background:#176A66; color:#FFFFFF; }
-QToolTip { background:#283548; color:#FFCE65; border:1px solid #425268; }
-"""
+from .tips import Dialog
 
 
 @contextmanager
@@ -173,7 +141,7 @@ class Flow(QWidget):
         return QSize(max((item.sizeHint().width() for item in self.items), default=0), self.height())
 
 
-class Form(QDialog):
+class Form(Dialog):
     """入力欄を並べたダイアログ。"""
 
     def __init__(self, parent, title, rows, note="", accept="OK"):
@@ -201,7 +169,7 @@ def named(key, definition):
 
 
 def identity(key, definition):
-    """名前だけで示した項目の TIPS。ID と説明。1 行目に記号がないので、Qt は書式とみなさない。"""
+    """名前だけで示した項目の TIPS。ID と説明。"""
     lines = [part for line in definition.get("memo", "").splitlines() for part in wrap(line, 48) or [""]]
     return "\n".join([f"ID: {key}", *lines[:12], *["…"] * (len(lines) > 12)])
 

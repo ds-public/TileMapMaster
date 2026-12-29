@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QPushButton
 
 from ..application.queries import screen
 from ..core.rendering import GRID, ZOOMS, Renderer, scene_from_map
+from . import theme
 from .surface import Surface
 from .widgets import Flow, Number, quiet
 
@@ -129,7 +130,7 @@ class Preview(Surface):
             if self.hide_outside:
                 for rect in (QRect(0, 0, width, box.top()), QRect(0, box.bottom() + 1, width, height),
                              QRect(0, 0, box.left(), height), QRect(box.right() + 1, 0, width, height)):
-                    painter.fillRect(rect & self.view(), QColor("#1B2330"))
+                    painter.fillRect(rect & self.view(), theme.color("outside"))
             if self.frame:
                 painter.setPen(QColor("#FFCE65"))
                 painter.drawRect(box.adjusted(-1, -1, 0, 0))

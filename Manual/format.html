@@ -82,7 +82,8 @@
 			<pre><code>{
 	"type": "TileMapLayer",
 	"formatVersion": 1,
-	"displayName": "地形",
+	"name": "地形",
+	"memo": "足場と地面。当たり判定に使う",
 	"width": 128,
 	"height": 32,
 	"pivot": { "x": 0.5, "y": 0.5 },
@@ -99,7 +100,7 @@
 	]
 }</code></pre>
 			<p><code>rows</code> が配置です。<code>y</code> は上から数えた行（0 始まり）、<code>runs</code> の 1 件は <code>[開始 X, 長さ, 属性 ID]</code> です。書かれていない行とマスは空です。</p>
-			<p>このファイルだけは、省略されている項目があります。<code>displayName</code> がなければ名前なし、<code>repeat</code> かその <code>x</code>、<code>y</code> がなければ、<code>mode</code> が <code>Auto</code> でその軸の速度が 0 でないときだけ繰り返します。</p>
+			<p>このファイルだけは、省略されている項目があります。<code>name</code> がなければ名前なし、<code>memo</code>（制作用の説明）がなければ説明なし、<code>repeat</code> かその <code>x</code>、<code>y</code> がなければ、<code>mode</code> が <code>Auto</code> でその軸の速度が 0 でないときだけ繰り返します。</p>
 			<h3 id="position">表示する位置</h3>
 			<p>画面の大きさを <code>(Vw, Vh)</code>、レイヤーの大きさ（マスの数×チップ寸法）を <code>(Lw, Lh)</code>、カメラを <code>(Cx, Cy)</code>、時刻を <code>t</code> 秒とします。カメラは X が右、Y が上に正です。レイヤーの左上は、画面の左上を原点、Y を下向きとして次の位置です。</p>
 			<pre><code>Left = round( floor( Vw / 2 ) + offset.x + Mx - pivot.x * Lw )

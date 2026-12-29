@@ -434,6 +434,8 @@ class Management:
         data = self.tab.session.data if self.tab else None
         if data and kind == "attribute":
             return data.attributes.get(name, {})
+        if data and kind == "palette":
+            return data.palettes.get(name, {})
         chip = data.chips.get(name) if data and kind == "chipImage" else None
         return {} if chip is None else chip.definition if animation is None else chip.animations.get(animation, {})
 

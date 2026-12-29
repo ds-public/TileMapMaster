@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QApplication
 from ..core.colors import hex_color
 from ..core.painting import line
 from ..core.problem import Problem
+from . import theme
 from .surface import Surface
 from .widgets import checker, picture
 
@@ -113,10 +114,10 @@ class PixelCanvas(Surface):
 
     def picture(self, width, height):
         result = QImage(width, height, QImage.Format.Format_RGB32)
-        result.fill(QColor("#13181F"))
+        result.fill(theme.color("canvas"))
         painter = QPainter(result)
         if not self.ready:
-            painter.setPen(QColor("#A8B6C5"))
+            painter.setPen(theme.color("message"))
             font = painter.font()
             font.setPixelSize(round(14 * self.devicePixelRatioF()))
             painter.setFont(font)
@@ -153,7 +154,7 @@ class PixelCanvas(Surface):
             for n in range(1, self.side()):
                 painter.drawLines([QLine(area.left() + n * step, area.top(), area.left() + n * step, area.bottom()),
                                    QLine(area.left(), area.top() + n * step, area.right(), area.top() + n * step)])
-        painter.setPen(QColor("#8596AA"))
+        painter.setPen(theme.color("image_edge"))
         painter.drawRect(area.adjusted(-1, -1, 0, 0))
         if self.floating:
             block, x, y = self.floating

@@ -391,13 +391,13 @@ def CreatePalette(edit, op):
         if len(entries) > op["maxColors"]:
             raise Problem("COLOR_LIMIT_EXCEEDED", f"使用色 {len(entries)} 色が上限 {op['maxColors']} 色を超えています。",
                           value=dict(count=len(entries), limit=op["maxColors"]))
-    put_palette(edit, name, head("TilePalette", displayName=op.get("displayName", ""), maxColors=op["maxColors"],
-                                 colors=named(entries)))
+    put_palette(edit, name, head("TilePalette", name=op.get("name", ""), memo=op.get("memo", ""),
+                                 maxColors=op["maxColors"], colors=named(entries)))
 
 
 @operation
 def SetPalette(edit, op):
-    definition = merged(edit.find("palette", op["id"]), op, ("displayName", "maxColors", "colors"))
+    definition = merged(edit.find("palette", op["id"]), op, ("name", "memo", "maxColors", "colors"))
     put_palette(edit, op["id"], definition | dict(colors=named(definition["colors"])))
 
 

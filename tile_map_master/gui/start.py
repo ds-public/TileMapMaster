@@ -6,16 +6,15 @@
 """
 
 from datetime import datetime
-from html import escape
 from pathlib import Path
 import re
 import sys
 from typing import NamedTuple
 
 from PySide6.QtCore import QSize, Qt, QTimer, QUrl
-from PySide6.QtGui import QColor, QDesktopServices
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
+    QCheckBox, QComboBox, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
     QListWidgetItem, QMenu, QPlainTextEdit, QPushButton, QStyle, QStyledItemDelegate, QStyleOptionViewItem, QVBoxLayout,
     QWidget)
 
@@ -24,14 +23,13 @@ from ..adapters.files import safe
 from ..adapters.project import LEGACY, SUFFIX, project_file, project_files, read_definition, saved_at
 from ..application.saving import create_project, describe_project
 from ..core.problem import Problem, Problems
-from . import menu_icons
+from . import menu_icons, theme
 from .qt_dialogs import FileDialog
-from .widgets import STYLE
+from .tips import Dialog, Tips, attach
 
 PATH, PARTS, FOUND = (Qt.ItemDataRole.UserRole + i for i in range(3))
 MORE, MORE_WIDTH = "⋯", 34
 NAME_LENGTH, MEMO_LENGTH, MEMO_LINES = 100, 1000, 15
-WEAK, TEXT = "#8997A9", "#E4EAF2"
 FILTER = f"TileMapMaster のプロジェクト (*{SUFFIX} {Path(LEGACY).name})"
 
 
@@ -85,7 +83,7 @@ def filer():
     return {"win32": "エクスプローラー", "darwin": "Finder"}.get(sys.platform, "ファイルマネージャー")
 
 
-class Describe(QDialog):
+class Describe(Dialog):
     """プロジェクトの名前と説明。"""
 
     title, accept_text = "プロジェクトの表示名を設定", "設定する"
@@ -199,7 +197,7 @@ class Row(QStyledItemDelegate):
         title, date, path = index.data(PARTS)
         selected = option.state & QStyle.StateFlag.State_Selected
         enabled = option.state & QStyle.StateFlag.State_Enabled
-        weak = QColor("#FFFFFF" if selected else WEAK)
+        weak = theme.color("selected_text" if selected else "weak")
         area = option.rect.adjusted(10, 7, -MORE_WIDTH - 20, -7)
         metrics, line = option.fontMetrics, option.fontMetrics.height() + 4
         top, left = Qt.AlignmentFlag.AlignTop, Qt.AlignmentFlag.AlignLeft
@@ -208,13 +206,13 @@ class Row(QStyledItemDelegate):
         painter.drawText(area, Qt.AlignmentFlag.AlignRight | top, date)
         painter.drawText(area.adjusted(0, line, 0, 0), left | top,
                          metrics.elidedText(path, Qt.TextElideMode.ElideMiddle, area.width()))
-        painter.setPen(QColor(TEXT) if enabled and not selected else weak)
+        painter.setPen(theme.color("text") if enabled and not selected else weak)
         painter.drawText(area, left | top, metrics.elidedText(
             title, Qt.TextElideMode.ElideRight, area.width() - metrics.horizontalAdvance(date) - 16))
         painter.restore()
 
 
-class Start(QDialog):
+class Start(Dialog):
     """最近開いたプロジェクトから選ぶか、作るか、一覧にないものを探す。結果は path。
 
     opened は開いているプロジェクトのフォルダ、describe はその名前と説明を変える関数。
@@ -223,7 +221,9 @@ class Start(QDialog):
     def __init__(self, names, parent=None, notice="", opened=None, describe=None):
         super().__init__(parent)
         if parent is None:
-            self.setStyleSheet(STYLE)
+            theme.restore()
+            self.setStyleSheet(theme.style())
+            Tips.enabled = settings.tips()
         self.setWindowTitle("TileMapMaster　プロジェクトを開く")
         self.resize(720, 500)
         self.path, self.opened, self.describe = None, opened, describe
@@ -282,7 +282,7 @@ class Start(QDialog):
         lines = found.memo.splitlines()
         if lines:
             shown = lines[:MEMO_LINES] + ["…"] * (len(lines) > MEMO_LINES)
-            row.setToolTip("<qt>" + "<br>".join(map(escape, shown)) + "</qt>")
+            row.setToolTip("\n".join(shown))
         if found.problem:
             row.setFlags(Qt.ItemFlag.NoItemFlags)
         self.rows.addItem(row)
@@ -297,6 +297,7 @@ class Start(QDialog):
         button.clicked.connect(lambda: self.open_menu(row, button.mapToGlobal(button.rect().bottomLeft())))
         side.addWidget(button)
         self.rows.setItemWidget(row, box)
+        attach(box)
 
     def context_menu(self, point):
         row = self.rows.itemAt(point)
@@ -315,7 +316,7 @@ class Start(QDialog):
                 (menu_icons.folder, f"{filer()}で表示", self.reveal, usable),
                 (menu_icons.pen, "プロジェクトの表示名を設定", self.rename, usable),
                 (menu_icons.trash, "リストからプロジェクトを削除", self.remove, True)):
-            entry = menu.addAction(menu_icons.menu_icon(draw, "#E4EAF2"), text)
+            entry = menu.addAction(menu_icons.menu_icon(draw, theme.code("text")), text)
             entry.setEnabled(enabled)
             # メニューを閉じてから動かす。一覧を作り直すと、押したボタンも消えるため。
             entry.triggered.connect(lambda _, run=action: QTimer.singleShot(0, self, lambda: run(name)))

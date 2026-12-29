@@ -1,7 +1,8 @@
 {
 	"type": "TileMapLayer",
 	"formatVersion": 1,
-	"displayName": "遠い山",
+	"name": "遠い山",
+	"memo": "遠くに見える山。カメラよりゆっくり動く",
 	"width": 60,
 	"height": 14,
 	"pivot": { "x": 0.5, "y": 0 },

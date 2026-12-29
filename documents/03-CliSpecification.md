@@ -133,12 +133,12 @@ tmm.bat render forest_01 --output Preview.png --source deployed --camera 120,0 -
 | 操作 | 必須項目 | 任意項目 |
 | --- | --- | --- |
 | `SetMap` | なし | `displayName`、`maxColors`、`screen` |
-| `AddLayer` | なし | `index`、`width`、`height`、`displayName` |
+| `AddLayer` | なし | `index`、`width`、`height`、`name`、`memo` |
 | `DeleteLayer` | `layer` | なし |
 | `MoveLayer` | `layer`、`to` | なし |
 | `SetBaseLayer` | `layer` | なし |
 | `ResizeLayer` | `layer`、`width`、`height` | `allowTruncate` |
-| `SetLayer` | `layer` | `displayName`、`pivot`、`mode`、`offset`、`velocity`、`factor`、`repeat` |
+| `SetLayer` | `layer` | `name`、`memo`、`pivot`、`mode`、`offset`、`velocity`、`factor`、`repeat` |
 
 - `repeat` の軸に `null` を指定すると、方式ごとの既定に戻します。書かなかった軸は変更しません。
 - `AddLayer` の `index` を省略すると最前面に加えます。幅と高さの既定は基準レイヤーと同じ値です。
@@ -232,8 +232,8 @@ tmm.bat render forest_01 --output Preview.png --source deployed --camera 120,0 -
 
 | 操作 | 必須項目 | 任意項目 |
 | --- | --- | --- |
-| `CreatePalette` | `id`、`maxColors` | `displayName`、`colors`、`fromElements` |
-| `SetPalette` | `id` | `displayName`、`maxColors`、`colors` |
+| `CreatePalette` | `id`、`maxColors` | `name`、`memo`、`colors`、`fromElements` |
+| `SetPalette` | `id` | `name`、`memo`、`maxColors`、`colors` |
 | `DuplicatePalette` | `id`、`to` | なし |
 | `RenamePalette` | `id`、`to` | なし |
 | `DeletePalette` | `id` | なし |
