@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 
+from PIL import Image
 import pytest
 
 from tile_map_master import bootstrap
@@ -127,3 +128,14 @@ sys.exit(bootstrap.gui_main())
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, cwd=ROOT, text=True, timeout=60,
                           env=os.environ | dict(QT_QPA_PLATFORM="offscreen"))
     assert done.returncode == 0 and done.stdout.split() == ["True", "TileMapMaster.Gui"], done.stderr
+
+
+def test_shortcut_icon_matches():
+    """ショートカット用の .ico は、アプリのアイコンと同じ絵で、大きく表示しても粗くならない寸法を持つ。"""
+    icon = Image.open(bootstrap.ICON.with_suffix(".ico"))
+    assert {(size, size) for size in (16, 24, 32, 48, 64, 96, 128, 256)} == icon.info["sizes"]
+    source = Image.open(bootstrap.ICON).convert("RGBA")
+    for scale in (1, 2, 8):
+        size = (source.width * scale, source.height * scale)
+        shown = icon.ico.getimage(size).convert("RGBA")
+        assert shown.tobytes() == source.resize(size, Image.Resampling.NEAREST).tobytes()

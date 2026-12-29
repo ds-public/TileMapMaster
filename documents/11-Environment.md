@@ -59,7 +59,7 @@ TileMapMaster/
 ├─ documents/           仕様書。records/ は段階ごとの記録
 └─ ai_temporary/        削除してもソフトウェアの動作に影響しない開発用のもの
    ├─ tests/            自動試験
-   └─ tools/            全試験の実行、性能の計測
+   └─ tools/            全試験の実行、性能の計測、アイコンの作成
 ```
 
 - `core` はファイル、GUI、コマンド引数に依存しません。

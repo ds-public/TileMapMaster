@@ -23,7 +23,7 @@
 - 「最後に開いたプロジェクトを自動で開く」（既定はオフ）をオンにすると、次の起動から、この画面を出さずに開きます。開けなければ、理由を添えてこの画面を表示します。
 - 起動引数にプロジェクトのフォルダを渡すと、この画面を出さずに開きます。
 
-窓とタスクバーには、TileMapMaster のアイコン（`tile_map_master/gui/tile_map_master.png`）を表示します。
+窓とタスクバーには、TileMapMaster のアイコン（`tile_map_master/gui/tile_map_master.png`）を表示します。同じ場所の `tile_map_master.ico` は、ショートカット用です。PNG を変えたら、`ai_temporary/tools/make_icon.py` で作り直します。
 
 ## 2. 編集画面
 
