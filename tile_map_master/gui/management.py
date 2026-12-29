@@ -184,7 +184,7 @@ class Management:
 
     def autosave(self, done=()):
         """未保存の変更を退避する。ZIP の作成は別スレッドで行い、編集を止めない。done は、今回の周期で退避を終えたマップ。"""
-        if self.saving or not self.space:
+        if self.saving or not self.space or self.work_lock.suspended:
             return
         for session in self.space.sessions.values():
             if session.dirty:

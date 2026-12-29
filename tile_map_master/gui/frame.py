@@ -330,7 +330,7 @@ class Frame(QMainWindow):
             self.zoom_label.setText(f"{zoom}%")
 
     def update_status(self):
-        self.lock_label.setText("" if not self.space else "編集中" if self.space.holding else "閲覧中")
+        self.lock_label.setText("" if not self.space else "AI の作業中" if self.work_lock.suspended else "編集中" if self.space.holding else "閲覧中")
         for place, tab in enumerate(self.opened, 1):
             self.tabs.setTabText(place, ("● " if tab.session.dirty else "") + tab.session.name)
         state = self.output_state() if self.tab else None

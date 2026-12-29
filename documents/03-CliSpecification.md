@@ -11,7 +11,7 @@ python -m tile_map_master <コマンド> [対象] [オプション]
 - 対象 `M` はマップ ID です。
 - プロジェクトは、`--project PATH`、環境変数 `TILEMAPMASTER_PROJECT`、現在のフォルダから上へ探した最寄りのプロジェクトの順で決めます。明示した場所が無効なら、他を探さずエラーとします。
 - 入出力ファイルの相対パスは、現在のフォルダを基準にします。制作データや出力データを、`--output` の書き出し先には指定できません。
-- GUI に未保存の変更がある間の書き込みは、利用者が GUI で扱いを選ぶまで、最長 90 秒待ちます（[10-ProjectPersistence.md](10-ProjectPersistence.md) 1.3）。
+- GUI に未保存の変更がある間の書き込みは、利用者が GUI で扱いを選ぶまで、最長 90 秒待ちます（[10-ProjectPersistence.md](10-ProjectPersistence.md) 1.3、1.4）。
 - `--input -` は標準入力から読みます。
 - CLI は PySide6 を読み込みません。
 
@@ -53,7 +53,16 @@ python -m tile_map_master <コマンド> [対象] [オプション]
 | `history M` | 保存履歴。新しい順 |
 | `autosaves` | 自動復旧用データの一覧 |
 
-### 3.2 変更
+### 3.2 作業の区間と変更
+
+| コマンド | 内容 |
+| --- | --- |
+| `work begin TEXT` | 作業を始め、GUI の操作を止める。TEXT は画面に示す 1〜200 文字 |
+| `work end` | 作業を終え、GUI の操作を戻す。作業中でなくても成功し、作業中だったかを `ended` で返す |
+| `work status` | 作業の状態 |
+
+3 つとも、`state`（`active` か `idle`）、`text`、`screenOpen`、`elapsedSeconds` を返します。GUI が開いているときに続けて変更する場合は、作業全体を `work begin` と `work end` で囲みます。動作は [10-ProjectPersistence.md](10-ProjectPersistence.md) 1.4 に従います。囲まなくても書き込めますが、その場合、GUI は 1 回ごとの書き込みの間しか譲りません。
+
 
 | コマンド | 内容 |
 | --- | --- |
@@ -314,5 +323,6 @@ SpriteMaster と同じ番号体系とします。
 | 検証、参照元の確認 | `validate`、`refs` |
 | 保存履歴、自動復旧 | `history`、`undo`、`redo`、`autosaves`、`recover`、`discard-autosave` |
 | デプロイ | `deploy` |
+| AI の作業中の操作の停止 | `work` |
 
 選択、表示倍率、パネル配置、編集中の Undo は GUI の表示や未保存の状態に属するため、CLI には設けません。機能を追加するときは、この表に対応するコマンドを必ず加えます。

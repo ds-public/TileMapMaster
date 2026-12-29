@@ -8,7 +8,7 @@ import sys
 from typing import Callable
 
 from .. import VERSION
-from ..adapters import json_io
+from ..adapters import json_io, work
 from ..adapters.project import Project, find_project
 from ..application import deploying, importing, managing, previewing, queries, saving
 from ..application.operations import OPERATIONS
@@ -108,8 +108,15 @@ def chosen(args, *names):
     return used[0]
 
 
+def located(args):
+    """対象のプロジェクトのフォルダ。AI の作業中なら、AI が動いていることを記録する。"""
+    root = find_project(args.project)
+    args.working = root if work.touch(root) else None
+    return root
+
+
 def project(args):
-    return Project(find_project(args.project))
+    return Project(located(args))
 
 
 def reads(run):
@@ -295,6 +302,17 @@ def deploy(args, warnings):
                             expected=args.expect_revision)
 
 
+def declare_work(args, warnings):
+    """画面に、AI の作業の開始と終了を伝える。"""
+    if (args.action == "begin") != (args.text is not None):
+        raise Problem("INVALID_ARGUMENT", "作業の内容は、work begin のときだけ、必ず指定してください。")
+    root = located(args)
+    if args.action == "begin":
+        work.begin(root, args.text)
+    ended = dict(ended=work.end(root)) if args.action == "end" else {}
+    return work.status(root) | ended
+
+
 def describe(name):
     command = COMMANDS[name]
     options = {key: config["help"] for key, config in command.arguments if key.startswith("--")} | COMMON
@@ -320,6 +338,9 @@ COMMANDS = {
                     (("topic", dict(nargs="?")),)),
     "schema": Command("JSON Schema 本体を取得する", schema, "種別", ("schema TileMap --json --pretty",),
                       (("kind", {}),)),
+    "work": Command("AI の作業の開始と終了を画面に伝え、その間の画面の操作を止める", declare_work, "begin TEXT | end | status",
+                    ('work begin "足場を追加" --json', "work end --json", "work status --json"),
+                    (("action", dict(choices=("begin", "end", "status"))), ("text", dict(nargs="?")), PROJECT)),
     "list": Command("マップの一覧を取得する", reads(lambda found, args, warnings: queries.list_maps(found, warnings)),
                     examples=("list --json",), arguments=(PROJECT,)),
     "info": Command("マップの概要と照合値を取得する", reads(lambda found, args, warnings: queries.info(found, args.target)),

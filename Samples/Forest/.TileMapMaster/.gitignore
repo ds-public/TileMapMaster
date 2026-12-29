@@ -1,5 +1,7 @@
 Session.lock
 Session.json
+Handover.json
+Work.json
 State.json
 Transactions/
 History/

@@ -5,7 +5,7 @@ import json
 import sys
 import traceback
 
-from ..adapters import handover
+from ..adapters import handover, work
 from ..core.problem import EXIT_CODES, Problem, Problems
 from .commands import COMMANDS, COMMON
 
@@ -43,7 +43,7 @@ def parse(argv):
 def execute(argv):
     """応答オブジェクトを作る。例外は外へ出さない。"""
     command = argv[0] if argv and argv[0] in COMMANDS else None
-    target = data = None
+    args = target = data = None
     warnings = []
     errors = []
     try:
@@ -65,6 +65,9 @@ def execute(argv):
         errors.append(Problem("INTERNAL_ERROR", f"内部エラーです。{type(exc).__name__}: {exc}").diagnostic())
     finally:
         handover.command = None
+        if getattr(args, "working", None):
+            # 時間のかかる処理の終わりも、AI が動いている記録に含める。
+            work.touch(args.working, revive=True)
     return response(command, target, data, [item.diagnostic() for item in warnings], errors)
 
 

@@ -21,8 +21,10 @@ from .frame import COLORS, Frame
 from .management import Management
 from .state import Job, Tab
 from .widgets import Form, Number, row
+from .work_lock import WorkLock
 
 OWNERS = dict(GUI="他の GUI", CLI="CLI")
+UNSAVED = "画面の変更を保存できなかったため、書き込めません。利用者に確かめてから再実行してください。"
 
 
 class Window(Management, Frame):
@@ -38,9 +40,10 @@ class Window(Management, Frame):
         self.busy = self.asking = False
         # 自動退避の ZIP を作っているスレッド。
         self.saving = None
-        # 表示中の確認と、その確認が答える CLI の要求。
+        # 表示中の確認と、その確認に答える相手がまだ待っているかを調べる関数。
         self.box = self.request = None
         self.build()
+        self.work_lock = WorkLock(self)
         self.saver = QTimer(self)
         self.saver.timeout.connect(lambda: self.autosave())
         self.apply_settings()
@@ -426,13 +429,15 @@ class Window(Management, Frame):
         for tab in list(self.opened):
             self.drop(tab)
         self.space = space
+        self.work_lock.join(root)
         settings.remember(root)
         self.tabs.setCurrentIndex(0)
         self.home.refresh(space)
         self.update_title()
         self.update_actions()
         self.update_status()
-        self.offer_recovery()
+        if not self.work_lock.suspended:
+            self.offer_recovery()
 
     def open_map(self, name=None):
         name = name or self.home.selected()
@@ -590,6 +595,7 @@ class Window(Management, Frame):
             self.watch.stop()
             self.door.stop()
             self.saver.stop()
+            self.work_lock.leave()
             if self.saving:
                 # 未保存の変更は、保存か破棄を選び終えている。
                 self.saving.task.cancel()
@@ -597,79 +603,106 @@ class Window(Management, Frame):
             settings.save(window=bytes(self.saveGeometry().toBase64()).decode())
             event.accept()
 
-    # ---- CLI への引き渡し
+    # ---- AI への引き渡し
 
     def check_request(self):
-        """CLI が書き込もうとして待っていれば、未保存の変更の扱いを尋ねる。"""
-        if not self.space or not (self.space.holding or self.request):
+        """AI が作業か書き込みを始めようとして待っていれば、未保存の変更の扱いを尋ねる。"""
+        if not self.space:
             return
         root = self.space.project.root
         try:
-            request = handover.waiting(root)
             if self.request:
-                if (request is None or request["token"] != self.request["token"]) and self.box:
-                    # CLI が待つのをやめた。
+                if not self.request() and self.box:
+                    # AI が待つのをやめた。
                     self.box.done(0)
                 return
-            if request is None:
+            if current := self.work_lock.check():
+                waits, run = lambda: self.work_lock.waits(current), lambda: self.start_work(current)
+            elif self.space.holding and (request := handover.waiting(root)):
+                if request["state"] == handover.REQUESTED:
+                    handover.answer(root, request, handover.SEEN)
+                waits, run = lambda: self.still_waiting(root, request), lambda: self.hand_over(root, request)
+            else:
                 return
-            if request["state"] == handover.REQUESTED:
-                handover.answer(root, request, handover.SEEN)
         except (OSError, Problem):
-            return  # 書き換えの途中で読めなかった場合は、次の機会に確かめる。
+            return  # 書き換えの途中で読めなかった場合と、AI の書き込み中は、次の機会に確かめる。
         if self.busy or self.asking or self.board.drag or QApplication.activeModalWidget() \
                 or QApplication.activePopupWidget() or QApplication.mouseButtons() != Qt.MouseButton.NoButton:
             return
-        self.request = request
+        self.request = waits
         # 同じタイマーは処理を終えるまで次の回を知らせないので、確認の表示は切り離す。
-        QTimer.singleShot(0, lambda: self.answer_request(root, request))
+        QTimer.singleShot(0, lambda: self.answer_request(run))
 
-    def answer_request(self, root, request):
+    def answer_request(self, run):
         try:
-            self.guard(lambda: self.hand_over(root, request))
+            self.guard(run)
         finally:
             self.request = None
 
+    @staticmethod
+    def still_waiting(root, request):
+        found = handover.waiting(root)
+        return found is not None and found["token"] == request["token"]
+
     def hand_over(self, root, request):
-        reason = "画面の変更を保存できなかったため、書き込めません。利用者に確かめてから再実行してください。"
+        """作業を宣言しない書き込み 1 回のために、編集権を手放す。"""
+        reason = UNSAVED
         try:
-            self.commit_editing()
-            dirty = [tab for tab in self.opened if tab.session.dirty]
-            if dirty:
-                names = "、".join(tab.session.name for tab in dirty)
-                choice = self.hold(lambda: self.ask(
-                    "AI の作業の開始", "AI が作業を始めようとしていますが、保存していない変更があります。\n保存しますか？",
-                    ["保存して始める", "保存せずに始める", "始めさせない"],
-                    f"AI の作業: {request['command']}\n保存していない変更: {names}\n\n「保存せずに始める」を選ぶと、"
-                    "保存していない変更は画面から消え、AI は最後に保存した内容から作業します。"))
-                found = handover.waiting(root)
-                if found is None or found["token"] != request["token"]:
-                    reason = ""
-                    self.notify("AI が待つのをやめたため、作業は始まっていません")
-                    return
-                if choice == 2:
-                    reason = "画面で、書き込みの開始が取り消されました。利用者に確かめてから再実行してください。"
-                    self.notify("AI の作業を始めさせませんでした")
-                    return
-                if choice == 0:
-                    if not self.save_tabs(dirty):
-                        return
-                else:
-                    for tab in dirty:
-                        tab.session.discard()
-                        tab.fit()
-                    self.refresh()
-            self.settle()
-            if not self.space.holding:
-                reason = ""
+            reason = self.make_way(request["command"])
         finally:
             if reason:
                 handover.answer(root, request, handover.REFUSED, reason)
 
+    def start_work(self, current):
+        """AI の作業が終わるまで、画面の操作を止める。"""
+        reason = UNSAVED
+        try:
+            reason = self.make_way(current.text)
+        finally:
+            if reason:
+                self.work_lock.refuse(current, reason)
+        if reason == "":
+            self.work_lock.give(current)
+
+    def make_way(self, text):
+        """未保存の変更をなくして、編集権を手放す。できなければ理由を返す。AI が待つのをやめていれば None。"""
+        self.commit_editing()
+        dirty = [tab for tab in self.opened if tab.session.dirty]
+        if dirty:
+            names = "、".join(tab.session.name for tab in dirty)
+            choice = self.hold(lambda: self.ask(
+                "AI の作業の開始", "AI が作業を始めようとしていますが、保存していない変更があります。\n保存しますか？",
+                ["保存して始める", "保存せずに始める", "始めさせない"],
+                f"AI の作業: {text}\n保存していない変更: {names}\n\n「保存せずに始める」を選ぶと、"
+                "保存していない変更は画面から消え、AI は最後に保存した内容から作業します。"))
+            if not self.request():
+                self.notify("AI が待つのをやめたため、作業は始まっていません")
+                return None
+            if choice == 2:
+                self.notify("AI の作業を始めさせませんでした")
+                return "画面で、作業の開始が取り消されました。利用者に確かめてから再実行してください。"
+            if choice == 0:
+                if not self.save_tabs(dirty):
+                    return UNSAVED
+            else:
+                for tab in dirty:
+                    tab.session.discard()
+                    tab.fit()
+                self.refresh()
+        self.settle()
+        return UNSAVED if self.space.holding else ""
+
+    def resumed(self, title):
+        """AI の作業が終わり、操作できるようになった。変わったマップだけを読み直す。"""
+        self.statusBar().clearMessage()
+        self.check_outside()
+        self.update_status()
+        self.notify("　".join(filter(None, (title, self.statusBar().currentMessage()))))
+
     # ---- 外部変更
 
     def check_outside(self):
-        if not self.space or self.busy or self.asking or self.board.drag or self.board.floating \
+        if not self.space or self.work_lock.suspended or self.busy or self.asking or self.board.drag or self.board.floating \
                 or QApplication.activeModalWidget():
             return
         try:

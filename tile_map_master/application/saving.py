@@ -8,7 +8,7 @@ import uuid
 
 import numpy as np
 
-from ..adapters import handover, history, json_io, transactions
+from ..adapters import handover, history, json_io, transactions, work
 from ..adapters.files import content, digest, replace, safe, write_synced
 from ..adapters.locking import access, editing
 from ..adapters.project import Project, entries, now, project_file, revision, stamped
@@ -20,7 +20,8 @@ from . import operations
 from .editing import Edit, encode_layer, head
 
 STATE = ".TileMapMaster/State.json"
-IGNORED = ("Session.lock", "Session.json", "Handover.json", "State.json", "Transactions/", "History/", "Autosave/", ".*.tmp")
+IGNORED = ("Session.lock", "Session.json", "Handover.json", "Work.json", "State.json", "Transactions/", "History/",
+           "Autosave/", ".*.tmp")
 
 
 def _ignore(phase):
@@ -40,12 +41,28 @@ def reading(root):
 @contextmanager
 def writing(root, owner="CLI", checkpoint=_ignore):
     """編集権を取得し、中断された保存があれば先に復旧する。CLI は、画面に未保存の変更があれば答えを待つ。"""
+    by_command = handover.command is not None
+    work.check(root, by_command)
     handover.wait(root)
     with editing(root, owner):
-        if transactions.leftover(root):
-            with access(root, write=True):
-                transactions.recover(root, checkpoint)
+        # 待っている間に、作業の開始か強制解除があったかもしれない。
+        work.check(root, by_command)
+        _recover(root, checkpoint)
         yield
+
+
+def _recover(root, checkpoint=_ignore):
+    if transactions.leftover(root):
+        with access(root, write=True):
+            transactions.recover(root, checkpoint)
+
+
+def reclaim(root, current, state):
+    """画面が AI から操作を取り戻す。AI が書き込み中なら SESSION_LOCKED。state は、作業状態を変える場合の値。"""
+    with editing(root, "GUI"):
+        _recover(root)
+        if state:
+            work.answer(root, current, state)
 
 
 def _serial(root):

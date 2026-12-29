@@ -12,6 +12,7 @@
 │  ├─ Session.lock             OS ロックの対象ファイル
 │  ├─ Session.json             ロック所有者の表示用情報
 │  ├─ Handover.json            CLI が編集権を待っている間の要求
+│  ├─ Work.json                AI の作業状態。作業中だけ置く
 │  ├─ State.json               保存の通し番号
 │  ├─ Transactions/            保存途中の復旧記録
 │  ├─ History/                 保存単位の履歴

@@ -81,6 +81,18 @@ def editing(root, owner):
 
 
 @contextmanager
+def region(root, offset):
+    """短い読み書きのための排他。待ち時間を超えたら SESSION_BUSY。"""
+    with _open(root) as stream:
+        limit = time.monotonic() + WAIT
+        while not _acquire(stream, offset, EXCLUSIVE):
+            if time.monotonic() >= limit:
+                raise Problem("SESSION_BUSY", "他の処理が作業の状態を使用中です。時間をおいて再実行してください。")
+            time.sleep(0.02)
+        yield
+
+
+@contextmanager
 def access(root, write=False, wait=None):
     """制作データの読み書き。読み取り同士は並行できる。待ち時間を超えたら SESSION_BUSY。"""
     with _open(root) as stream:
