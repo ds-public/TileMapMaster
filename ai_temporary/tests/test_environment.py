@@ -101,3 +101,29 @@ def test_missing_package_is_explained(monkeypatch, capsys):
     output = capsys.readouterr()
     assert json.loads(output.out)["errors"][0]["code"] == "MISSING_DEPENDENCY"
     assert "setup.bat" in output.err
+
+
+def test_application_icon():
+    """窓に付属のアイコンを使い、タスクバーでは Python と別のアプリとして扱わせる。"""
+    code = """
+import ctypes, sys
+from PySide6.QtGui import QImage
+from tile_map_master import bootstrap
+from tile_map_master.gui import start
+
+def begin(window, *names):
+    size = QImage(str(bootstrap.ICON)).size()
+    shown = window.windowIcon().pixmap(size, 1.0).toImage().convertToFormat(QImage.Format.Format_RGBA8888_Premultiplied)
+    print(not shown.isNull() and shown == QImage(str(bootstrap.ICON)).convertToFormat(shown.format()))
+    name = ctypes.c_wchar_p()
+    ctypes.windll.shell32.GetCurrentProcessExplicitAppUserModelID(ctypes.byref(name))
+    print(name.value)
+    return False
+
+start.begin = begin
+sys.argv = ["gui"]
+sys.exit(bootstrap.gui_main())
+"""
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, cwd=ROOT, text=True, timeout=60,
+                          env=os.environ | dict(QT_QPA_PLATFORM="offscreen"))
+    assert done.returncode == 0 and done.stdout.split() == ["True", "TileMapMaster.Gui"], done.stderr
