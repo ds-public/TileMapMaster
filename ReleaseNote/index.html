@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>リリースノート - TileMapMaster</title>
+	<link rel="stylesheet" href="../Manual/style.css">
+	<style>
+		.notes {
+			max-width: 50rem;
+			margin: 0 auto;
+		}
+
+		time {
+			color: var(--weak);
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>リリースノート</span>
+	</header>
+	<main class="notes">
+		<h1>リリースノート</h1>
+		<!-- 新しい更新を上に加える。同じ版の同じ日付は 1 つにまとめ、時刻は書かない。版を上げる指示がなければ、最も新しい版の下に加える -->
+		<h2>Version 0.1.0.dev0</h2>
+		<article>
+			<time datetime="2026-12-29">2026/12/29</time>
+			<ul>
+				<li>このリリースノートを加えました。画面の「ヘルプ」からも開けます。</li>
+				<li><a href="../Manual/index.html">マニュアル</a>を加えました。画面の「ヘルプ」の「マニュアル」と「困ったとき」から開けます。</li>
+				<li><a href="../Manual/ai.html#work">AI の作業中の表示</a>を加えました。AI が作業を始めると画面が暗くなって操作が止まり、終わると変わったマップを読み直します。すぐに操作したいときは「強制解除」を押します。</li>
+				<li>AI 用のコマンド <code>work begin</code>、<code>work end</code>、<code>work status</code> を加えました。AI が作業を終え忘れても、Claude Code では応答が終わったとき、そのほかでは最後の操作から 5 分で、画面の操作が戻ります。</li>
+				<li>起動用のファイルを、画面は <code>tmm-gui.bat</code>、コマンドは <code>tmm.bat</code> に変えました。以前の起動用のファイルは使えません。ショートカットは作り直してください。</li>
+				<li>ダブルクリックで必要なライブラリを導入できる <code>setup.bat</code> と、<code>README.md</code> を加えました。</li>
+				<li>開発用の試験と道具を、<code>ai_temporary</code> へ移しました。使い方は変わりません。</li>
+			</ul>
+		</article>
+		<article>
+			<time datetime="2026-12-26">2026/12/26</time>
+			<ul>
+				<li><a href="../Manual/index.html#start">プロジェクトを選ぶ画面</a>を加えました。最近開いたプロジェクトを、名前、保存した日時、場所で並べます。新規作成と、名前と説明の設定もできます。</li>
+				<li>「最後に開いたプロジェクトを自動で開く」を加えました。</li>
+				<li>プロジェクトの管理ファイルを、プロジェクトフォルダの直下の <code>（プロジェクトフォルダ名）.tmm.json</code> に変えました。以前のプロジェクトも開けます。次に保存したときに、新しいファイルに変わります。</li>
+				<li>個人用の設定を、このツールのフォルダの <code>.system</code> に保存するようにしました。<a href="../Manual/trouble.html#settings">ツールのフォルダの外</a>には情報を残しません。</li>
+			</ul>
+		</article>
+		<article>
+			<time datetime="2026-12-25">2026/12/25</time>
+			<ul>
+				<li>保存していない変更がある間に AI が書き込もうとすると、<a href="../Manual/ai.html#ask">保存して始めるか、保存せずに始めるか、始めさせないか</a>を選べるようにしました。</li>
+				<li>自動で退避する間隔を、「ファイル」の<a href="../Manual/trouble.html#recover">「バックアップ間隔」</a>で選べるようにしました。</li>
+			</ul>
+		</article>
+		<article>
+			<time datetime="2026-12-20">2026/12/20</time>
+			<ul>
+				<li>最初の版です。<a href="../Manual/map.html">マップの編集</a>、<a href="../Manual/image.html">チップの絵とアニメーションの編集</a>、<a href="../Manual/export.html">プレビューとゲーム用の出力</a>を、画面とコマンドの両方で行えます。</li>
+				<li>保存履歴と、保存していない変更の自動復旧を備えています。</li>
+				<li>見本のマップと、最初から作る手順の見本を付けました。</li>
+			</ul>
+		</article>
+	</main>
+</body>
+</html>

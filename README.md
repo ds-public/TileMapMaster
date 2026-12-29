@@ -21,7 +21,7 @@ Python を更新した場合と、フォルダを移した場合は、`setup.bat
 2. `tmm-gui.bat` をダブルクリックし、「リストに無い既存のプロジェクトフォルダを選ぶ」で、コピーの中の `Forest.tmm.json` を選びます。
 3. マップの一覧から `forest_01` を開きます。
 
-図のある[マニュアル](https://ds-public.github.io/TileMapMaster/Manual/)は、ブラウザで読めます。画面の「ヘルプ」からも開けます。最初から作る手順は、[はじめてのマップ](https://ds-public.github.io/TileMapMaster/Manual/tutorial.html)にあります。
+図のある[マニュアル](https://ds-public.github.io/TileMapMaster/Manual/)と[更新履歴](https://ds-public.github.io/TileMapMaster/ReleaseNote/)は、ブラウザで読めます。画面の「ヘルプ」からも開けます。最初から作る手順は、[はじめてのマップ](https://ds-public.github.io/TileMapMaster/Manual/tutorial.html)にあります。
 
 ## AI に作ってもらう
 

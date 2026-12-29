@@ -233,8 +233,9 @@ class Frame(QMainWindow):
                 None,
                 ("edit_settings", "個人設定…", "", self.edit_settings))),
             ("ヘルプ", (
-                ("manual", "マニュアル", "", lambda: open_page("index.html")),
-                ("trouble", "困ったとき", "", lambda: open_page("trouble.html")))))
+                ("manual", "マニュアル", "", lambda: open_page("Manual/index.html")),
+                ("trouble", "困ったとき", "", lambda: open_page("Manual/trouble.html")),
+                ("release_note", "リリースノート", "", lambda: open_page("ReleaseNote/index.html")))))
         self.actions_ = {}
         modes = QActionGroup(self)
         for title, items in menus:
