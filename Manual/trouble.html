@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>困ったとき - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html">はじめに</a></li>
+				<li><a href="tutorial.html">はじめてのマップ</a></li>
+				<li><a href="map.html">マップを組み立てる</a></li>
+				<li><a href="image.html">チップの絵と動きを作る</a></li>
+				<li><a href="export.html">確かめて出力する</a></li>
+				<li><a href="format.html">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html">AI と作る</a></li>
+				<li><a href="trouble.html" aria-current="page">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>困ったとき</h1>
+			<h2 id="start">起動と導入</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>症状</th><th>対処</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>Python が見つからないと出る</td><td>Python 3.15 以上を導入して PATH に登録し、<code>setup.bat</code> を実行する</td></tr>
+						<tr><td>必要なパッケージがないと出る</td><td><code>setup.bat</code> を実行する。フォルダの移動や Python の更新の後にも必要</td></tr>
+						<tr><td>リストからプロジェクトが消えた</td><td>フォルダを移動や削除したか、管理ファイル（<code>*.tmm.json</code>）が壊れている。壊れている場合は、バックアップや Git から元に戻す。その後、<a href="index.html#open-project">リストにないものを開く</a>手順で選び直す</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="edit">編集と出力</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>症状</th><th>対処</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>ボタンやメニューを押せない</td><td>マウスを重ねると、理由を表示する</td></tr>
+						<tr><td>警告が表示された</td><td>右下の「警告」を押すと一覧が開き、該当する場所へ移動できる</td></tr>
+						<tr><td>属性や絵を削除できない</td><td>どこかで使っている。「管理」の「参照元を調べる…」で場所を確かめる</td></tr>
+						<tr><td>色数が上限を超えた</td><td>「画像」の「減色…」で減らすか、「編集」の「マップの設定…」で上限を上げる。超えたままでも保存はできるが、デプロイはできない</td></tr>
+						<tr><td>プレビューで絵が動かない</td><td>「再生」を押す。それでも動かなければ、<a href="image.html#animation">アニメーション</a>で「ランタイムで使う」を選んでいるか確かめる</td></tr>
+						<tr><td>「出力後に制作データが変更されています」と出る</td><td>もう一度デプロイする</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="lock">ほかの画面や AI との同時編集</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>症状</th><th>対処</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>「編集できません」と出る</td><td>ほかの画面かコマンドが編集中。終わるのを待って「再試行」を押す</td></tr>
+						<tr><td>「AI が作業を始めようとしています」と出る</td><td>保存していない変更の扱いを選ぶ。<a href="ai.html#ask">3 つの違い</a></td></tr>
+						<tr><td>「AI が作業中です」のまま戻らない</td><td>AI の最後の操作から 5 分で自動的に戻る。待たずに戻すには「強制解除」を押す。AI がファイルを書き込んでいる間は解除できないため、少し待つ</td></tr>
+						<tr><td>編集中に、外部でファイルが変わった</td><td>保存するときに「読み直す」か「上書き保存」を選ぶ。読み直すと、編集中の内容は退避される</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="recover">元に戻す</h2>
+			<ul>
+				<li>編集を間違えたときは、<kbd>Ctrl</kbd>＋<kbd>Z</kbd> で戻します。</li>
+				<li>以前の保存に戻すには、「管理」の「保存履歴…」で 1 回分ずつ戻します。やり直しもできます。</li>
+				<li>保存する前に終了してしまったときは、次に開いたときに、自動で退避した内容を復元できます。後から「管理」の「自動復旧…」でも選べます。</li>
+				<li>退避は 10 分ごとです。間隔は、「ファイル」の「バックアップ間隔」で選びます。「無し」にすると、退避も、開いたときの確認もしません。</li>
+			</ul>
+			<div class="note">マップの作成、複製、ID の変更、削除は、元に戻せません。大切なプロジェクトは、Git などでも管理してください。プロジェクトフォルダの中の <code>.TileMapMaster</code> には、復旧に必要な記録が入っています。手で消さないでください。</div>
+			<h2 id="settings">設定とその保存先</h2>
+			<p>グリッドの色、「元に戻す」の回数、保存履歴の量は、「管理」の「個人設定…」で変えられます。</p>
+			<p>個人用の設定は、このツールのフォルダの <code>.system</code> に保存します。プロジェクトを除き、このツールのフォルダの外には情報を残しません。ツールを別のフォルダに入れ直すときは、<code>.system</code> もコピーすると引き継げます。</p>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ゲーム用データフォーマット - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html">はじめに</a></li>
+				<li><a href="tutorial.html">はじめてのマップ</a></li>
+				<li><a href="map.html">マップを組み立てる</a></li>
+				<li><a href="image.html">チップの絵と動きを作る</a></li>
+				<li><a href="export.html">確かめて出力する</a></li>
+				<li><a href="format.html" aria-current="page">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html">AI と作る</a></li>
+				<li><a href="trouble.html">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>ゲーム用データフォーマット</h1>
+			<p>デプロイで作るデータの形式です。ゲームで読み込む処理を作る人に向けた説明です。</p>
+			<h2 id="files">ファイル</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>ファイル</th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td><code>Map.json</code></td><td>マップの名前、チップ寸法、基準レイヤー、レイヤーの一覧</td></tr>
+						<tr><td><code>GridMaps/Layer_（番号）.json</code></td><td>レイヤーの設定と配置</td></tr>
+						<tr><td><code>Attributes.json</code></td><td>マスで使っている属性</td></tr>
+						<tr><td><code>ChipImages.json</code></td><td>チップ画像と、アトラスの中の位置</td></tr>
+						<tr><td><code>ChipImages.png</code></td><td>絵をまとめた画像（アトラス）。使う絵がなければ作らない</td></tr>
+						<tr><td><code>Animations.json</code></td><td>ゲームで使うアニメーション</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p>JSON はすべて UTF-8（BOM なし）です。先頭に、種類を表す <code>type</code> と、形式の版 <code>formatVersion</code>（現在は 1）があります。違う値なら、読み込みを止めてください。</p>
+			<p>次の順にたどります。</p>
+			<ol>
+				<li><code>Map.json</code> の <code>layers</code> にある番号の <code>Layer_（番号）.json</code> を読む。</li>
+				<li>マスの属性 ID を、<code>Attributes.json</code> の <code>id</code> から探す。</li>
+				<li>属性の <code>chipImage</code> を、<code>ChipImages.json</code> の <code>chipImages</code> から探す。</li>
+				<li>チップ画像の <code>region</code> を <code>regions</code> から、<code>animation</code> を <code>Animations.json</code> から探す。</li>
+			</ol>
+			<h2 id="map-json">Map.json</h2>
+			<pre><code>{
+	"type": "RuntimeTileMap",
+	"formatVersion": 1,
+	"id": "forest_01",
+	"displayName": "森の入口",
+	"chipSize": 16,
+	"maxColors": 16,
+	"baseLayer": { "number": 1, "width": 128, "height": 32 },
+	"layers": [0, 1, 2]
+}</code></pre>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>項目</th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td><code>chipSize</code></td><td>1 マスの一辺（px）。8、16、24、32 のどれか</td></tr>
+						<tr><td><code>maxColors</code></td><td>1 枚の絵の色数上限。読み込みには使わない</td></tr>
+						<tr><td><code>baseLayer</code></td><td>基準レイヤーの番号と、幅と高さ（マスの数）</td></tr>
+						<tr><td><code>layers</code></td><td>レイヤーの番号。0 が最も奥で、順に手前へ重ねる</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="layer-json">Layer_（番号）.json</h2>
+			<pre><code>{
+	"type": "TileMapLayer",
+	"formatVersion": 1,
+	"displayName": "地形",
+	"width": 128,
+	"height": 32,
+	"pivot": { "x": 0.5, "y": 0.5 },
+	"scroll": {
+		"mode": "Follow",
+		"offset": { "x": 0, "y": 0 },
+		"velocity": { "x": 0, "y": 0 },
+		"factor": { "x": 1, "y": 1 },
+		"repeat": { "x": false, "y": false }
+	},
+	"rows": [
+		{ "y": 30, "runs": [[0, 128, "grass"]] },
+		{ "y": 31, "runs": [[0, 60, "soil"], [64, 64, "soil"]] }
+	]
+}</code></pre>
+			<p><code>rows</code> が配置です。<code>y</code> は上から数えた行（0 始まり）、<code>runs</code> の 1 件は <code>[開始 X, 長さ, 属性 ID]</code> です。書かれていない行とマスは空です。</p>
+			<p>このファイルだけは、省略されている項目があります。<code>displayName</code> がなければ名前なし、<code>repeat</code> かその <code>x</code>、<code>y</code> がなければ、<code>mode</code> が <code>Auto</code> でその軸の速度が 0 でないときだけ繰り返します。</p>
+			<h3 id="position">表示する位置</h3>
+			<p>画面の大きさを <code>(Vw, Vh)</code>、レイヤーの大きさ（マスの数×チップ寸法）を <code>(Lw, Lh)</code>、カメラを <code>(Cx, Cy)</code>、時刻を <code>t</code> 秒とします。カメラは X が右、Y が上に正です。レイヤーの左上は、画面の左上を原点、Y を下向きとして次の位置です。</p>
+			<pre><code>Left = round( floor( Vw / 2 ) + offset.x + Mx - pivot.x * Lw )
+Top  = round( floor( Vh / 2 ) - offset.y - My - ( 1 - pivot.y ) * Lh )
+round( n ) = floor( n + 0.5 )</code></pre>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th><code>mode</code></th><th>画面</th><th><code>(Mx, My)</code></th></tr>
+					</thead>
+					<tbody>
+						<tr><td><code>Static</code></td><td>静止</td><td><code>(0, 0)</code></td></tr>
+						<tr><td><code>Auto</code></td><td>自動移動</td><td><code>(velocity.x * t, velocity.y * t)</code></td></tr>
+						<tr><td><code>Follow</code></td><td>操作追従</td><td><code>(-factor.x * Cx, -factor.y * Cy)</code></td></tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="note">基準レイヤーでは、<code>pivot</code> のほかの設定を使いません。<code>Follow</code>、<code>offset</code> は 0、<code>factor</code> は 1、繰り返しなしとして扱います。</div>
+			<p>繰り返す軸では、レイヤーを自身の大きさの間隔で、画面全体に並べます。</p>
+			<h2 id="attributes-json">Attributes.json</h2>
+			<pre><code>{
+	"type": "RuntimeAttributes",
+	"formatVersion": 1,
+	"attributes": [
+		{
+			"id": "grass",
+			"displayName": "草",
+			"chipImage": "grass",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 16, "height": 16 },
+			"strings": ["ground"]
+		}
+	]
+}</code></pre>
+			<p><code>collision</code> の座標は、マスの左上を原点、Y を下向きとした px です。絵の回転、反転、アニメーションの影響は受けません。</p>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th><code>shape</code></th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td><code>None</code></td><td>当たり判定なし</td></tr>
+						<tr><td><code>Rectangle</code></td><td>矩形。<code>x</code>、<code>y</code>、<code>width</code>、<code>height</code></td></tr>
+						<tr><td><code>Polygon</code></td><td>へこみのない多角形。<code>points</code> に 3〜8 個の <code>[x, y]</code> を、画面で見て時計回りに並べる</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="chips-json">ChipImages.json</h2>
+			<pre><code>{
+	"type": "RuntimeChipImages",
+	"formatVersion": 1,
+	"atlas": { "image": "ChipImages.png", "width": 40, "height": 24, "sizeMode": "MultipleOf8" },
+	"regions": [
+		{ "id": "grass/grass_0", "x": 1, "y": 1, "width": 16, "height": 16 },
+		{ "id": "grass/grass_1", "x": 19, "y": 1, "width": 16, "height": 16 }
+	],
+	"chipImages": [
+		{
+			"id": "grass",
+			"displayName": "草",
+			"region": "grass/grass_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3A7D44",
+			"animation": "wave"
+		}
+	]
+}</code></pre>
+			<ul>
+				<li><code>regions</code> の座標は、アトラスの左上を原点とした px です。絵の周りには、にじみを防ぐため、端の色を写した 1 px の外周があります。座標は外周を含みません。</li>
+				<li>アトラスは最近傍法（補間なし）で読み、ミップマップを使わないでください。</li>
+				<li>使う絵がなければ、<code>atlas</code> は <code>null</code>、<code>regions</code> と <code>chipImages</code> は空です。</li>
+				<li><code>pose</code> は、動かさないときの姿勢です。<code>visible</code> が <code>false</code> なら描きません。描くときは、反転、時計回りの回転、<code>color</code> の乗算の順に、チップの中心を基準に適用します。</li>
+				<li>色は <code>#AARRGGBB</code> です。</li>
+				<li><code>representativeColor</code> は、マップ全体を小さく示すときなどに使える代表色です。</li>
+				<li>アニメーションがなければ、<code>animation</code> は <code>null</code> です。</li>
+			</ul>
+			<h2 id="animations-json">Animations.json</h2>
+			<pre><code>{
+	"type": "RuntimeAnimations",
+	"formatVersion": 1,
+	"animations": [
+		{
+			"chipImage": "grass",
+			"id": "wave",
+			"displayName": "ゆれる",
+			"frameRate": 60,
+			"durationFrames": 40,
+			"tracks": {
+				"image": [
+					{ "frame": 0, "value": "grass/grass_0" },
+					{ "frame": 20, "value": "grass/grass_1" }
+				]
+			}
+		}
+	]
+}</code></pre>
+			<p><code>chipImage</code> と <code>id</code> の組で探します。違うチップ画像に、同じ <code>id</code> のアニメーションがあることもあります。</p>
+			<pre><code>フレーム = floor( 時刻（秒） * frameRate ) mod durationFrames</code></pre>
+			<ul>
+				<li><code>tracks</code> の項目は、<code>image</code>、<code>rotation</code>、<code>flipX</code>、<code>flipY</code>、<code>color</code>、<code>visible</code> です。<code>image</code> の値は <code>regions</code> の <code>id</code> です。</li>
+				<li>それぞれの項目で、今のフレーム以前にある最も新しいキーの値を使います。間の値は計算しません。</li>
+				<li>そのようなキーがない項目は、チップ画像の <code>region</code> と <code>pose</code> の値を使います。前の周回の値は引き継ぎません。</li>
+				<li>すべてのマスで、同じ時刻を使います。</li>
+			</ul>
+			<p>細かい計算の規則は、<a href="../documents/08-PreviewRendering.md">プレビューと描画の仕様</a>と<a href="../documents/09-Deployment.md">デプロイの仕様</a>にあります。</p>
+		</main>
+	</div>
+</body>
+</html>

@@ -12,6 +12,7 @@ from ..core.rendering import ZOOMS
 from .attributes import AttributeSettings, Catalog
 from .canvas import TOOLS, Canvas
 from .drawing import LABELS, PIXEL_TOOLS
+from .help import open_page
 from .home import Home
 from .layers import LayerList, LayerSettings
 from .preview import Preview, PreviewBar
@@ -230,7 +231,10 @@ class Frame(QMainWindow):
                 ("show_history", "保存履歴…", "", self.show_history),
                 ("show_recovery", "自動復旧…", "", lambda: self.show_recovery(False)),
                 None,
-                ("edit_settings", "個人設定…", "", self.edit_settings))))
+                ("edit_settings", "個人設定…", "", self.edit_settings))),
+            ("ヘルプ", (
+                ("manual", "マニュアル", "", lambda: open_page("index.html")),
+                ("trouble", "困ったとき", "", lambda: open_page("trouble.html")))))
         self.actions_ = {}
         modes = QActionGroup(self)
         for title, items in menus:

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>はじめてのマップ - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html">はじめに</a></li>
+				<li><a href="tutorial.html" aria-current="page">はじめてのマップ</a></li>
+				<li><a href="map.html">マップを組み立てる</a></li>
+				<li><a href="image.html">チップの絵と動きを作る</a></li>
+				<li><a href="export.html">確かめて出力する</a></li>
+				<li><a href="format.html">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html">AI と作る</a></li>
+				<li><a href="trouble.html">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>はじめてのマップ</h1>
+			<p>地面と山とコインのマップを、最初から出力まで作ります。完成した状態は、下の図のとおりです。</p>
+			<figure>
+				<img src="../Samples/Tutorial/Preview.png" alt="完成したマップ。地面の上にコインが並び、奥に山が見える">
+				<figcaption>完成したマップ</figcaption>
+			</figure>
+			<h2 id="create">1. プロジェクトとマップを作る</h2>
+			<ol>
+				<li>起動したときの画面で「新規にプロジェクトを作成する」を押し、作る場所を選びます。</li>
+				<li>プロジェクト名とプロジェクトフォルダ名を入力し、チップ寸法に「8 px」を選んで「プロジェクト作成」を押します。</li>
+				<li>マップの一覧の下の「新規作成」を押し、ID に <code>first_map</code>、幅 48、高さ 27、色数上限 16 色を指定します。</li>
+			</ol>
+			<p>ID には半角英数字、<code>_</code>、<code>-</code> を使います。日本語の名前は「表示名」に入力します。</p>
+			<h2 id="draw">2. 絵を描く</h2>
+			<ol>
+				<li><kbd>F2</kbd> で画像モードに切り替えます。</li>
+				<li>左の「チップ画像」の「作成」を押し、ID に <code>grass</code> と入力します。</li>
+				<li>右で色を選び、中央のキャンバスにドラッグで描きます。<kbd>B</kbd> がペン、<kbd>E</kbd> が消しゴム、<kbd>G</kbd> が塗りつぶしです。右クリックで色を拾えます。</li>
+				<li>同じように <code>soil</code>、<code>hill</code>、<code>coin</code> を作ります。</li>
+			</ol>
+			<p>「タイル表示」を選ぶと、絵を並べたときのつながりを確かめられます。</p>
+			<h2 id="animate">3. コインを動かす</h2>
+			<ol>
+				<li><code>coin</code> を選び、「要素画像」の「追加」で 2 枚目を作って、細いコインを描きます。</li>
+				<li>下のタイムラインの「作成」を押し、ID に <code>spin</code> と入力します。</li>
+				<li>「画像」の行のフレーム 30 をダブルクリックし、キーの画像に 2 枚目を選びます。</li>
+				<li>「ランタイムで使う」を選びます。選ばないと、ゲームとプレビューでは動きません。</li>
+			</ol>
+			<h2 id="place">4. 属性を作って置く</h2>
+			<ol>
+				<li><kbd>F1</kbd> でマップモードに戻り、右の「作成」を押して、ID とチップ画像を指定します。</li>
+				<li>下の設定で、コリジョンと文字列を入力します。例えば <code>grass</code> は、コリジョンを「矩形」、文字列を <code>ground</code> にします。文字列の意味はゲーム側で決めます。</li>
+				<li>一覧で属性を選び、キャンバスに置きます。</li>
+			</ol>
+			<h2 id="mountain">5. 山のレイヤーを加える</h2>
+			<ol>
+				<li>左の「追加」を押し、名称を「山」、幅 24、高さ 12、位置を「0 の位置」にします。</li>
+				<li><code>hill</code> を置いて、山の形を作ります。</li>
+				<li>設定の「係数」の X を 0.5、「繰り返し」の X を「する」にします。カメラが動くと地形の半分の速さで流れ、横に途切れず続きます。</li>
+				<li>地面との間に隙間があれば、「オフセット」の Y を -4 にします。</li>
+			</ol>
+			<h2 id="finish">6. 確かめて出力する</h2>
+			<ol>
+				<li><kbd>F3</kbd> でプレビューに切り替えます。右ドラッグでカメラを動かし、「再生」で動きを確かめます。</li>
+				<li><kbd>Ctrl</kbd>＋<kbd>S</kbd> で保存します。</li>
+				<li><kbd>Ctrl</kbd>＋<kbd>Shift</kbd>＋<kbd>D</kbd> でデプロイの画面を開き、件数と警告を確かめて「デプロイ」を押します。</li>
+				<li>プレビューの左上で「出力データ」を選び、ゲームで使うデータでも同じ見た目になることを確かめます。</li>
+			</ol>
+			<p>出力データは、プロジェクトフォルダの <code>Maps/first_map/Output/first_map</code> にできます。</p>
+		</main>
+	</div>
+</body>
+</html>

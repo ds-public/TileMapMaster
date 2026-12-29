@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>AI と作る - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html">はじめに</a></li>
+				<li><a href="tutorial.html">はじめてのマップ</a></li>
+				<li><a href="map.html">マップを組み立てる</a></li>
+				<li><a href="image.html">チップの絵と動きを作る</a></li>
+				<li><a href="export.html">確かめて出力する</a></li>
+				<li><a href="format.html">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html" aria-current="page">AI と作る</a></li>
+				<li><a href="trouble.html">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>AI と作る</h1>
+			<p>コマンドを実行できる AI に、マップの制作や手直しを頼めます。TileMapMaster 自体に AI は入っていません。</p>
+			<h2 id="ask">頼み方</h2>
+			<blockquote>「（このフォルダの場所）\tmm.bat」を使って、プロジェクトフォルダ「（プロジェクトフォルダの場所）」に、地面と足場のあるマップを作ってください。最初に「（このフォルダの場所）\documents\14-AiGuide.md」を読み、<code>help</code> と <code>capabilities</code> を実行して、使い方を調べてください。変更する作業は <code>work begin</code> と <code>work end</code> で囲んでください。終わったら <code>validate</code> で検査し、<code>render</code> で確認用の画像も出してください。</blockquote>
+			<ul>
+				<li>マップの大きさ、チップ寸法、色数、置きたいものを伝えると、意図に近くなります。</li>
+				<li>画面は開いたままで構いません。保存していない変更があると、AI が作業を始める前に、次の 3 つから選ぶ画面が出ます。90 秒の間に答えなければ、変更は残り、作業は始まりません。
+					<ul>
+						<li>「保存して始める」は、変更を保存してから始めさせます。</li>
+						<li>「保存せずに始める」は、変更を捨てて、最後に保存した内容から始めさせます。</li>
+						<li>「始めさせない」は、変更を残して AI の作業を断ります。</li>
+					</ul>
+				</li>
+				<li>AI の作業後は、画面で確かめ、必要なら直してください。</li>
+			</ul>
+			<h2 id="work">AI の作業中の画面</h2>
+			<figure>
+				<a href="images/work.png"><img src="images/work.png" alt="AI の作業中の画面。全体が暗くなり、中央に作業の内容、経過時間、強制解除のボタンがある"></a>
+				<figcaption>AI の作業中。画面は操作できない</figcaption>
+			</figure>
+			<p>AI が作業を始めると、画面が暗くなり、操作が止まります。終わると元に戻り、変わったマップを読み直します。読み直したマップは、作業の前へ「元に戻す」ことはできません。前の状態には、<a href="trouble.html#recover">保存履歴</a>から戻せます。</p>
+			<ul>
+				<li>すぐに操作したいときは「強制解除」を押します。AI は、作業を始め直すまで変更できません。途中まで進んだ作業は残る場合があります。</li>
+				<li>AI が途中で止まったときは、最後の操作から 5 分で自動的に戻ります。</li>
+				<li>作業中に画面を閉じても、AI の作業は続きます。</li>
+			</ul>
+			<h2 id="commands">よく使うコマンド</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>コマンド</th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td><code>list</code></td><td>マップの一覧</td></tr>
+						<tr><td><code>info</code></td><td>1 つのマップの概要</td></tr>
+						<tr><td><code>validate</code></td><td>壊れた参照などの検査</td></tr>
+						<tr><td><code>render</code></td><td>確認用の画像の出力</td></tr>
+						<tr><td><code>apply</code></td><td>JSON に書いた編集をまとめて適用</td></tr>
+						<tr><td><code>import</code></td><td>PNG とパレットの取り込み</td></tr>
+						<tr><td><code>undo</code></td><td>保存を 1 回分戻す</td></tr>
+						<tr><td><code>deploy</code></td><td>ゲーム用の出力</td></tr>
+						<tr><td><code>work</code></td><td>作業の開始と終了を画面に伝える。<code>work begin "内容"</code>、<code>work end</code></td></tr>
+						<tr><td><code>help</code></td><td>使い方。<code>help render</code> のように個別にも調べられる</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<pre><code>tmm.bat list --project ..\MyGame --json
+tmm.bat render forest_01 --project ..\MyGame --output ..\View.png</code></pre>
+			<p>全コマンドと編集操作は <a href="../documents/03-CliSpecification.md">CLI 仕様</a>、AI に読ませる手順は <a href="../documents/14-AiGuide.md">AI 向けの制作手順</a>にあります。</p>
+		</main>
+	</div>
+</body>
+</html>

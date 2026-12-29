@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>はじめに - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html" aria-current="page">はじめに</a></li>
+				<li><a href="tutorial.html">はじめてのマップ</a></li>
+				<li><a href="map.html">マップを組み立てる</a></li>
+				<li><a href="image.html">チップの絵と動きを作る</a></li>
+				<li><a href="export.html">確かめて出力する</a></li>
+				<li><a href="format.html">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html">AI と作る</a></li>
+				<li><a href="trouble.html">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>はじめに</h1>
+			<p>TileMapMaster は、レトロ風の横スクロールアクションなど、2D ゲームのマップを作るツールです。マップチップの絵を描き、動きを付け、レイヤーに並べて、ゲームで読み込める画像と JSON に出力します。画面での操作と AI 向けのコマンドは、同じ制作データを扱います。</p>
+			<figure>
+				<a href="images/window.png"><img src="images/window.png" alt="主画面。左にレイヤーの一覧と設定、中央にマップ、右に配置するものの一覧と設定が並ぶ"></a>
+				<figcaption>主画面。見本の Forest を開いたところ</figcaption>
+			</figure>
+			<p>ゲームの中でマップを読み込んで表示するプログラムは含みません。使うゲームエンジンに合わせて、別に用意してください。</p>
+			<h2 id="setup">導入</h2>
+			<p>必要なものは、Windows 11、Python 3.15 以上、インターネット接続です。</p>
+			<ol>
+				<li><a href="https://www.python.org/">Python</a> を導入し、PATH に登録します。</li>
+				<li>このツールのフォルダにある <code>setup.bat</code> をダブルクリックします。このフォルダの中だけに、必要なライブラリを導入します。</li>
+			</ol>
+			<p>フォルダを移動した場合と、Python を更新した場合は、<code>setup.bat</code> をもう一度実行してください。</p>
+			<h2 id="start">起動</h2>
+			<p><code>tmm-gui.bat</code> をダブルクリックし、プロジェクトを選びます。プロジェクトは、マップをまとめて入れるフォルダ（<strong>プロジェクトフォルダ</strong>）です。最近開いたものは、リストから選べます。</p>
+			<p>デスクトップなどから開きたいときは、<code>tmm-gui.bat</code> のショートカットを作ってください。ファイル自体は移動しないでください。</p>
+			<h3 id="new-project">新しく作る</h3>
+			<ol>
+				<li>「新規にプロジェクトを作成する」を押し、プロジェクトフォルダを作る場所を選びます。</li>
+				<li>プロジェクト名と、プロジェクトフォルダ名を入力します。プロジェクト名には日本語を使えます。プロジェクトフォルダ名に使えるのは、半角英数字、ハイフン、アンダースコアです。</li>
+				<li>チップ寸法を 8、16、24、32 px から選び、「プロジェクト作成」を押します。</li>
+			</ol>
+			<div class="note">チップ寸法は、作った後に変更できません。</div>
+			<h3 id="open-project">リストにないものを開く</h3>
+			<p>「リストに無い既存のプロジェクトフォルダを選ぶ」を押し、プロジェクトフォルダの中の <code>*.tmm.json</code> を選びます。以前の版で作ったプロジェクトは、<code>.TileMapMaster</code> の中の <code>Project.json</code> を選びます。</p>
+			<h3 id="project-list">リストのメニュー</h3>
+			<p>リストのプロジェクトを右クリックするか、右端の「⋯」を押すと、メニューが開きます。</p>
+			<ul>
+				<li><strong>エクスプローラーで表示</strong>：プロジェクトフォルダを開きます。</li>
+				<li><strong>プロジェクトの表示名を設定</strong>：プロジェクトの名前と説明を変えます。フォルダの名前は変わりません。</li>
+				<li><strong>リストからプロジェクトを削除</strong>：リストから除きます。フォルダとファイルは残ります。</li>
+			</ul>
+			<h3 id="auto-open">起動したら自動で開く</h3>
+			<p>「最後に開いたプロジェクトを自動で開く」にチェックを入れると、次の起動からは、選ぶ画面を出さずに前回のプロジェクトを開きます。やめるときは、「ファイル」の「プロジェクトを開く…」で同じ画面を開き、チェックを外します。</p>
+			<h3 id="sample">見本で試す</h3>
+			<p><code>Samples</code> の中の <code>Forest</code> フォルダを別の場所へコピーし、「リストに無い既存のプロジェクトフォルダを選ぶ」で、コピーの中の <code>Forest.tmm.json</code> を選びます。マップの一覧から <code>forest_01</code> を開いてください。</p>
+			<h2 id="words">用語</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>用語</th><th>意味</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>チップ画像</td><td>1 マス分の絵。複数の要素画像（PNG）とアニメーションを持てる。<a href="image.html">チップの絵と動きを作る</a></td></tr>
+						<tr><td>属性</td><td>マスに置くもの。チップ画像、コリジョン（当たり判定の形）、ゲームで使う文字列の組み合わせ。<a href="map.html#attributes">属性を作る</a></td></tr>
+						<tr><td>レイヤー</td><td>属性を並べた層。最大 8 枚で、番号が大きいほど手前。<a href="map.html#layers">レイヤーを重ねる</a></td></tr>
+						<tr><td>基準レイヤー</td><td>カメラの動きとスクロールの基準になるレイヤー</td></tr>
+						<tr><td>制作データ</td><td>編集して保存するデータ</td></tr>
+						<tr><td>出力データ</td><td>デプロイで作る、ゲームが読み込むデータ。<a href="export.html">確かめて出力する</a></td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p>同じ絵でも、コリジョンや文字列が違えば別の属性にします。絵は共有できます。</p>
+			<h2 id="flow">作業の流れ</h2>
+			<ol>
+				<li>プロジェクトを作り、マップを新規作成します。</li>
+				<li>画像モード（<kbd>F2</kbd>）で、チップの絵を描くか PNG を取り込みます。</li>
+				<li>マップモード（<kbd>F1</kbd>）で属性を作り、マスに置きます。</li>
+				<li>プレビュー（<kbd>F3</kbd>）で、スクロールと動きを確かめます。</li>
+				<li>保存し、デプロイでゲーム用に出力します。</li>
+			</ol>
+			<p>最初から順に試すには、<a href="tutorial.html">はじめてのマップ</a>へ進んでください。</p>
+		</main>
+	</div>
+</body>
+</html>

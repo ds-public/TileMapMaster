@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>チップの絵と動きを作る - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html">はじめに</a></li>
+				<li><a href="tutorial.html">はじめてのマップ</a></li>
+				<li><a href="map.html">マップを組み立てる</a></li>
+				<li><a href="image.html" aria-current="page">チップの絵と動きを作る</a></li>
+				<li><a href="export.html">確かめて出力する</a></li>
+				<li><a href="format.html">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html">AI と作る</a></li>
+				<li><a href="trouble.html">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>チップの絵と動きを作る</h1>
+			<p>画像モード（<kbd>F2</kbd>）では、チップの絵とアニメーションを作ります。マップモードの一覧で属性かチップ画像をダブルクリックしても開けます。</p>
+			<figure>
+				<a href="images/image.png"><img src="images/image.png" alt="画像モード。左にチップ画像と要素画像の一覧、中央に描く場所とタイムライン、右に色と設定が並ぶ"></a>
+				<figcaption>画像モード。見本のコインを開いたところ</figcaption>
+			</figure>
+			<h2 id="chips">チップ画像と要素画像</h2>
+			<p>チップ画像は、1 マスに表示する絵の単位です。実際の絵は、その中の<strong>要素画像</strong>（PNG）に描きます。動かすときは、要素画像を何枚か作って切り替えます。大きさは、いつもチップ寸法と同じです。</p>
+			<ul>
+				<li>左上の「作成」で、チップ画像を作ります。透明の要素画像が 1 枚できます。</li>
+				<li>左下の「追加」で、要素画像を増やします。</li>
+				<li>1 枚の要素画像を、複数のチップ画像で共有できます。共有している絵を描き変えると、すべてに反映されます。件数は一覧に出ます。</li>
+				<li>ほかのチップ画像から借りている絵を切り離すには、「独立化」を押します。</li>
+			</ul>
+			<h2 id="draw">絵を描く</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>ツール</th><th>キー</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>ペン</td><td><kbd>B</kbd></td></tr>
+						<tr><td>消しゴム</td><td><kbd>E</kbd></td></tr>
+						<tr><td>スポイト</td><td><kbd>I</kbd></td></tr>
+						<tr><td>塗りつぶし</td><td><kbd>G</kbd></td></tr>
+						<tr><td>直線</td><td><kbd>L</kbd></td></tr>
+						<tr><td>矩形</td><td><kbd>U</kbd></td></tr>
+						<tr><td>楕円</td><td><kbd>O</kbd></td></tr>
+						<tr><td>選択</td><td><kbd>M</kbd></td></tr>
+					</tbody>
+				</table>
+			</div>
+			<ul>
+				<li>右クリックか <kbd>Alt</kbd>＋クリックで、その場所の色を拾います。</li>
+				<li>矩形と楕円は、<kbd>Shift</kbd> を押すと縦横が同じ長さになり、<kbd>Alt</kbd> を押すと押した位置が中心になります。直線は、<kbd>Shift</kbd> を押すと縦、横、斜め 45 度に揃います。</li>
+				<li>「図形を塗りつぶす」で、矩形と楕円の中も塗ります。</li>
+				<li>「ブレンド」で、半透明の色を下の色と混ぜて描きます。</li>
+				<li>「タイル表示」で、絵を 3×3 に並べて示します。地面などのつながりを確かめられます。</li>
+				<li>選択した範囲は、ドラッグか矢印キーで動かせます。</li>
+				<li>反転、90 度の回転、「色の置換…」は、「画像」メニューにあります。範囲を選んでいなければ、反転と回転は画像全体が対象です。</li>
+			</ul>
+			<p>色は <code>#AARRGGBB</code> で表します。先頭の 2 桁が不透明度です。<code>#RRGGBB</code> と入力すると不透明になります。</p>
+			<h2 id="colors">色数とパレット</h2>
+			<p>右の「使用色」に、使っている色の数と、マップの色数上限を示します。完全な透明も 1 色に数えます。上限を超えても保存はできますが、デプロイはできません。「画像」の「減色…」で減らせます。</p>
+			<p>「パレット」の「管理…」では、マップの中で共有する色の一覧を作れます。チップ画像ごとに、使うパレットと、パレットにない色で描いたときの扱いを選びます。</p>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>扱い</th><th>動作</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>自由に描く</td><td>そのまま描く</td></tr>
+						<tr><td>パレット外の色を警告</td><td>描いたうえで警告する</td></tr>
+						<tr><td>最も近い登録色に変換</td><td>パレットの中の近い色に置き換えて描く</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p>パレットを変えても、描いた絵の色は変わりません。</p>
+			<h2 id="import">PNG を取り込む</h2>
+			<p>「PNG の取り込み…」を押し、ファイルを選びます。変換の前と後を見比べてから「取り込む」を押します。元のファイルは変わりません。</p>
+			<ul>
+				<li>取り込み先に、すでにある要素画像を指定すると、その絵を置き換えます。</li>
+				<li>大きさがチップ寸法と違うときは、余白を加えるか、切り落とすか、拡大・縮小するかを選びます。</li>
+				<li>色が多すぎるときは、「減色する」を選びます。</li>
+			</ul>
+			<h2 id="settings">チップ画像の設定</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>項目</th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>静止画像</td><td>動かさないときに表示する絵。「編集中の画像にする」で変える</td></tr>
+						<tr><td>回転、反転、表示する</td><td>絵を描き直さずに、向きや表示を変える</td></tr>
+						<tr><td>乗算色</td><td>絵に掛け合わせる色。<code>#FFFFFFFF</code> で元の色のまま。色違いを作れる</td></tr>
+						<tr><td>代表色</td><td>プレビューの<a href="export.html#preview">「1 ドット」</a>で使う色。「自動」では、最も多く使っている色になる</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="animation">アニメーションを作る</h2>
+			<p>タイムラインは、縦が項目、横がフレーム（コマ）です。値を切り替えたいフレームに、キー（ひし形の印）を置きます。間はなめらかに変わらず、次のキーまで同じ値が続きます。</p>
+			<ol>
+				<li>タイムラインの上の「作成」を押し、ID を付けます。</li>
+				<li>「長さ」と「毎秒」で、フレームの数と 1 秒あたりのフレーム数を決めます。</li>
+				<li>変えたい項目の行で、フレームのマスをダブルクリックしてキーを置き、値を選びます。</li>
+				<li>「再生」で動きを確かめます。</li>
+				<li>ゲームで使うものは、「ランタイムで使う」を選びます。チップ画像ごとに 1 件だけ選べます。</li>
+			</ol>
+			<ul>
+				<li>キーは、ドラッグで移動、<kbd>Ctrl</kbd>＋ドラッグで複製、<kbd>Delete</kbd> で削除します。</li>
+				<li>空のマスからドラッグすると、範囲の中のキーをまとめて選べます。</li>
+				<li><kbd>Space</kbd> で再生と一時停止、左右の矢印で 1 フレーム移動します。</li>
+				<li>再生は、いつも繰り返しです。先頭にキーのない項目は、繰り返すたびに「チップ画像の設定」の値へ戻ります。</li>
+				<li>同じチップ画像を使うマスは、すべて同時に動きます。</li>
+			</ul>
+		</main>
+	</div>
+</body>
+</html>

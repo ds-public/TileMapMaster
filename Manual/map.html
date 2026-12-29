@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>マップを組み立てる - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html">はじめに</a></li>
+				<li><a href="tutorial.html">はじめてのマップ</a></li>
+				<li><a href="map.html" aria-current="page">マップを組み立てる</a></li>
+				<li><a href="image.html">チップの絵と動きを作る</a></li>
+				<li><a href="export.html">確かめて出力する</a></li>
+				<li><a href="format.html">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html">AI と作る</a></li>
+				<li><a href="trouble.html">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>マップを組み立てる</h1>
+			<p>マップモード（<kbd>F1</kbd>）では、選んだレイヤーのマスに属性を置きます。</p>
+			<h2 id="maps">マップを作る、開く</h2>
+			<p>プロジェクトを開くと、マップの一覧が出ます。「新規作成」で、ID、幅と高さ（マスの数）、色数上限を指定します。色数上限は、1 枚の絵に使える色の数です。4、16、64、256 色から選び、後から「編集」の「マップの設定…」で変えられます。</p>
+			<p>複数のマップを、タブで同時に開けます。一覧に戻るには「マップ一覧」のタブを押します。</p>
+			<div class="note">マップの作成、複製、ID の変更、削除は、元に戻せません。保存していない変更がない間だけ実行できます。</div>
+			<h2 id="place">マスに置く</h2>
+			<p>右の「属性」の一覧で置くものを選び、中央のキャンバスを操作します。一覧の先頭の「空セル（消去）」を選ぶと、マスを空にできます。</p>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>ツール</th><th>キー</th><th>動作</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>配置</td><td><kbd>B</kbd></td><td>ドラッグした場所に置く</td></tr>
+						<tr><td>消去</td><td><kbd>E</kbd></td><td>ドラッグした場所を空にする</td></tr>
+						<tr><td>矩形塗り</td><td><kbd>U</kbd></td><td>ドラッグした四角の範囲に置く</td></tr>
+						<tr><td>塗りつぶし</td><td><kbd>G</kbd></td><td>同じ属性が上下左右につながる範囲を置き換える</td></tr>
+						<tr><td>選択</td><td><kbd>M</kbd></td><td>コピーや切り取りをする範囲を選ぶ</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<ul>
+				<li>右クリックで、その場所の属性を選びます。</li>
+				<li>右ドラッグ、中ボタンのドラッグ、<kbd>Space</kbd>＋左ドラッグで、表示する場所を動かします。</li>
+				<li>ホイールで拡大・縮小します。</li>
+				<li>「コリジョン」を選ぶと、当たり判定の形を重ねて示します。「他のレイヤー」を選ぶと、ほかのレイヤーを薄く示します。</li>
+			</ul>
+			<h3 id="copy">コピーと貼り付け</h3>
+			<p>範囲を選び、<kbd>Ctrl</kbd>＋<kbd>C</kbd> でコピー、<kbd>Ctrl</kbd>＋<kbd>X</kbd> で切り取り、<kbd>Ctrl</kbd>＋<kbd>V</kbd> で貼り付けます。<kbd>Delete</kbd> で範囲を空にします。</p>
+			<ul>
+				<li>貼り付けたものは、ドラッグか矢印キーで動かせます。<kbd>Enter</kbd> か範囲の外のクリックで確定し、<kbd>Esc</kbd> で取り消します。</li>
+				<li>「空セルを無視」を選ぶと、コピー元が空のマスでは、元の配置を残します。</li>
+				<li>別のマップへ貼り付けるには、使っている属性がすべて貼り付け先に必要です。</li>
+			</ul>
+			<h2 id="attributes">属性を作る</h2>
+			<p>右の「作成」を押し、ID とチップ画像を指定します。一覧で選ぶと、下の設定で内容を変えられます。変更は、その属性を置いたすべてのマスに反映されます。一部のマスだけを変えたいときは、「複製」した属性を置き直してください。</p>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>項目</th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>表示名</td><td>画面に表示する名前。日本語も使える</td></tr>
+						<tr><td>チップ画像</td><td>表示する絵。見えない壁には、全体が透明の絵を使う</td></tr>
+						<tr><td>コリジョン</td><td>当たり判定の形。「なし」「矩形」「多角形」から選ぶ。頂点をドラッグして形を変える</td></tr>
+						<tr><td>座標</td><td>コリジョンの形を数値で指定する。矩形は「X Y 幅 高さ」、多角形は「X,Y」を空白で区切って 3〜8 点</td></tr>
+						<tr><td>文字列</td><td>ゲームに渡す文字列。256 件まで。意味はゲーム側で決める</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p>多角形では、辺をダブルクリックすると頂点を追加し、頂点を右クリックすると削除します。へこみのある形は使えません。</p>
+			<p>使われている属性とチップ画像は削除できません。「管理」の「参照元を調べる…」で、使っている場所を確かめられます。</p>
+			<h2 id="layers">レイヤーを重ねる</h2>
+			<p>左の一覧の上が奥、下が手前です。行をクリックすると、編集するレイヤーが変わります。</p>
+			<ul>
+				<li>左端の丸で、基準レイヤーを選びます。基準レイヤーは、カメラと同じ速さで動きます。ふつうは、主人公が歩く地形のレイヤーを選びます。</li>
+				<li>目の印で、表示と非表示を切り替えます。出力には影響しません。</li>
+				<li>行をドラッグすると、前後の順番を変えます。</li>
+				<li>「リサイズ」は、左上を固定して、右と下のマスを増やすか減らします。置いたものが失われるときは、確認します。</li>
+			</ul>
+			<h3 id="scroll">スクロールの設定</h3>
+			<p>背景を遠くに見せたり、雲を流したりできます。基準レイヤーでは、名称とピボットのほかは変えられません。</p>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>項目</th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>ピボット</td><td>画面の中央に合わせる、レイヤーの中の位置。X は左が 0、右が 1。Y は下が 0、上が 1</td></tr>
+						<tr><td>スクロール</td><td>「静止」は動かない。「自動移動」は時間とともに流れる。「操作追従」はカメラに合わせて動く</td></tr>
+						<tr><td>オフセット px</td><td>位置のずれ。X は右、Y は上が正</td></tr>
+						<tr><td>速度 px/秒</td><td>「自動移動」で流れる速さ。X は右、Y は上が正</td></tr>
+						<tr><td>係数</td><td>「操作追従」で動く割合。1 で基準レイヤーと同じ速さ、0.5 で半分。小さいほど遠くに見える</td></tr>
+						<tr><td>繰り返し</td><td>同じ並びを途切れずに続ける。「既定」では、「自動移動」で速度が 0 でないときだけ続ける</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="save">保存と取り消し</h2>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>操作</th><th>キー</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>元に戻す、やり直す</td><td><kbd>Ctrl</kbd>＋<kbd>Z</kbd>、<kbd>Ctrl</kbd>＋<kbd>Y</kbd></td></tr>
+						<tr><td>保存、すべて保存</td><td><kbd>Ctrl</kbd>＋<kbd>S</kbd>、<kbd>Ctrl</kbd>＋<kbd>Alt</kbd>＋<kbd>S</kbd></td></tr>
+						<tr><td>プロジェクトを開く、マップを新規作成</td><td><kbd>Ctrl</kbd>＋<kbd>O</kbd>、<kbd>Ctrl</kbd>＋<kbd>N</kbd></td></tr>
+						<tr><td>タブを閉じる</td><td><kbd>Ctrl</kbd>＋<kbd>W</kbd></td></tr>
+						<tr><td>すべて選択、選択を解除</td><td><kbd>Ctrl</kbd>＋<kbd>A</kbd>、<kbd>Ctrl</kbd>＋<kbd>D</kbd></td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p>保存した後でも、マップを開いている間は「元に戻す」で戻せます。以前の保存に戻す方法は、<a href="trouble.html#recover">困ったとき</a>にあります。</p>
+		</main>
+	</div>
+</body>
+</html>

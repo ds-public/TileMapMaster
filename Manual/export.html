@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>確かめて出力する - TileMapMaster マニュアル</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<strong>TileMapMaster</strong>
+		<span>マニュアル</span>
+	</header>
+	<div class="page">
+		<nav aria-label="目次">
+			<ul>
+				<li><a href="index.html">はじめに</a></li>
+				<li><a href="tutorial.html">はじめてのマップ</a></li>
+				<li><a href="map.html">マップを組み立てる</a></li>
+				<li><a href="image.html">チップの絵と動きを作る</a></li>
+				<li><a href="export.html" aria-current="page">確かめて出力する</a></li>
+				<li><a href="format.html">ゲーム用データフォーマット</a></li>
+				<li><a href="ai.html">AI と作る</a></li>
+				<li><a href="trouble.html">困ったとき</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>確かめて出力する</h1>
+			<h2 id="preview">プレビューで確かめる</h2>
+			<p><kbd>F3</kbd> で、ゲームでの見え方を示します。右ドラッグでカメラを動かし、「再生」でアニメーションと自動移動を確かめます。</p>
+			<figure>
+				<a href="images/preview.png"><img src="images/preview.png" alt="プレビュー。すべてのレイヤーを重ねた見た目と、ゲーム画面の範囲を示す枠"></a>
+				<figcaption>プレビュー。黄色い枠がゲーム画面の範囲</figcaption>
+			</figure>
+			<div class="table">
+				<table>
+					<thead>
+						<tr><th>項目</th><th>内容</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>制作データ、出力データ</td><td>編集中の内容を見るか、前回のデプロイの結果を見るか</td></tr>
+						<tr><td>通常、1 ドット</td><td>「1 ドット」は、1 マスを 1 ドットで表す。マップ全体の配置を見渡せる</td></tr>
+						<tr><td>時刻を 0 に、原点へ戻る</td><td>動きの時刻と、カメラの位置を最初に戻す</td></tr>
+						<tr><td>画面の解像度</td><td>ゲーム画面の大きさ。一覧から選ぶか、数値で指定する。マップごとに保存する</td></tr>
+						<tr><td>画面外を隠す</td><td>ゲーム画面の外側を隠す</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<h2 id="deploy">デプロイする</h2>
+			<p>「デプロイ」か <kbd>Ctrl</kbd>＋<kbd>Shift</kbd>＋<kbd>D</kbd> で、開いているマップをゲーム用に出力します。出力するのは、保存した内容です。保存していない変更があれば、保存するかを尋ねます。</p>
+			<figure>
+				<a href="images/deploy.png"><img src="images/deploy.png" alt="デプロイの画面。出力対象の件数、アトラスの寸法、ファイルの変化、警告を示す"></a>
+				<figcaption>デプロイの画面</figcaption>
+			</figure>
+			<ul>
+				<li>「アトラスの寸法」は、絵をまとめた画像の縦横を、8 の倍数と 2 の累乗のどちらに揃えるかです。ゲームエンジンの都合に合わせて選びます。</li>
+				<li>「描き比べて確かめる」を選ぶと、出力の見た目が制作データと同じことを検査します。</li>
+				<li>マスに置いていない属性と、それだけが使う絵やアニメーションは出力しません。</li>
+				<li>出力先に覚えのないファイルか、手で書き換えたファイルがあれば、置き換える前に確認します。</li>
+			</ul>
+			<p>出力先は、プロジェクトフォルダの <code>Maps/（マップの ID）/Output/（マップの ID）</code> です。画面の右下に、出力が最新かどうかを示します。</p>
+			<h2 id="copy">ゲームへ渡す</h2>
+			<p>出力先のフォルダを、まるごとゲームのプロジェクトへコピーします。デプロイが終わってからコピーしてください。ファイルの読み方は、<a href="format.html">ゲーム用データフォーマット</a>にあります。</p>
+		</main>
+	</div>
+</body>
+</html>

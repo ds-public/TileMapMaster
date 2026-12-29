@@ -53,6 +53,7 @@ TileMapMaster/
 │  ├─ gui/              PySide6 の画面
 │  └─ schema/           JSON Schema
 ├─ tools/               環境の準備、Python が見つからないときの案内、AI の応答の終了時の処理
+├─ Manual/              利用者向けの説明書
 ├─ Samples/             見本のプロジェクトと操作列
 ├─ documents/           仕様書。records/ は段階ごとの記録
 └─ ai_temporary/        削除してもソフトウェアの動作に影響しない開発用のもの
