@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "手前の葉 2-4",
+	"memo": "画面の上の端にかかる暗い葉（左から 2、上から 4）",
+	"chipImage": "canopy_02_04"
+}

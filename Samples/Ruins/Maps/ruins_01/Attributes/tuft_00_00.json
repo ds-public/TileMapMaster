@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "草 0-0",
+	"memo": "床の上に置く飾り（左から 0、上から 0）",
+	"chipImage": "tuft_00_00"
+}

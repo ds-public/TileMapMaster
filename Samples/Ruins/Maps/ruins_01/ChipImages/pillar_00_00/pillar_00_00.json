@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "柱 0-0",
+	"memo": "床から天井まで届く石の柱（左から 0、上から 0）",
+	"image": { "element": "pillar_00_00_0" }
+}

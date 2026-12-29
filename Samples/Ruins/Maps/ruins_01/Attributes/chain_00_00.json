@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "鎖 0-0",
+	"memo": "天井から下げる。縦に 2 マスで繰り返す（左から 0、上から 0）",
+	"chipImage": "chain_00_00"
+}

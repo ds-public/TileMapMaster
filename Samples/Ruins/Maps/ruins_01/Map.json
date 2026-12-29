@@ -1,0 +1,9 @@
+{
+	"type": "TileMap",
+	"formatVersion": 1,
+	"displayName": "水没遺跡の回廊",
+	"chipSize": 8,
+	"maxColors": 16,
+	"baseLayer": { "number": 3, "width": 192, "height": 54 },
+	"layers": [0, 1, 2, 3, 4, 5]
+}

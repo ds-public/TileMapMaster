@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "つたの先 1-1",
+	"memo": "「つた」の下の端（左から 1、上から 1）",
+	"image": { "element": "ivy_end_01_01_0" }
+}

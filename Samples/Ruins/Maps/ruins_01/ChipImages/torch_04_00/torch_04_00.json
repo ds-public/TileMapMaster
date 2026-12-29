@@ -1,0 +1,8 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "たいまつ 4-0",
+	"memo": "柱に重ねて置く。まわりの光は半透明（左から 4、上から 0）",
+	"image": { "chipImage": "torch_00_00", "element": "torch_00_00_0" },
+	"pose": { "flipX": true }
+}

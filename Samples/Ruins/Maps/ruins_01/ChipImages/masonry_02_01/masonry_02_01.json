@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "石積み 2-1",
+	"memo": "床の下と壁に使う。4 マス四方で繰り返す（左から 2、上から 1）",
+	"image": { "element": "masonry_02_01_0" }
+}

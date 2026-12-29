@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "水道橋 0-1",
+	"memo": "遠くの橋。横に 4 マスで繰り返す（左から 0、上から 1）",
+	"chipImage": "aqueduct_00_01"
+}

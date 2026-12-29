@@ -1,0 +1,6 @@
+{
+	"type": "DeployRecord",
+	"formatVersion": 1,
+	"source": "sha256:7959a3b2a9dc6da98df6def95096badb7faa9b3ec9c2cb4b879d79d2604569c6",
+	"files": { "Animations.json": "1962a6c59d41a10a9848af2392ae7739dafb2119bfa69082a317dac188aba260", "Attributes.json": "4384032ad9c090ebb5331cd62a40a8fc3127675f29c3382eaa489ae4954d8c69", "ChipImages.json": "ba229bcc354abb91cd70262fb6733167730bda4f624ad97208d9ad4311c91399", "ChipImages.png": "e93495082c954657c1bd56823905b6434ca34afba28f48c5e283088cc2031e4e", "GridMaps/Layer_0.json": "9e296326d91e0dc814a88623012c15cf0e56604c3253c412672e746aede27160", "GridMaps/Layer_1.json": "2f6a196533149f73dc1afab1aa5206eb9dbc0daee823bae9cac35b29eb441ed9", "GridMaps/Layer_2.json": "48b764b5d62023b18689b957a0511164f9039847daa4e7758ddac99e04256fb4", "GridMaps/Layer_3.json": "5304b1667052fa2e86791cae0800a54d8fd5fb100a2976883acf7a7148526181", "GridMaps/Layer_4.json": "9a1fa0a4578d38c7082d9893f9e065c0ec5fdee33f6b16e779a102c1d4388792", "GridMaps/Layer_5.json": "e56da81a72ded73eec9cc33f4be98956ff732ae4a6aab2b5397cd232bdf76832", "Map.json": "c094890ef20cfa1ff5eb7979f3a281aa6c6184baf59e28ba1e15536c9213da85" }
+}

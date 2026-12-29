@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "遠い壁 1-27",
+	"memo": "最も奥の闇に並ぶ柱とアーチ。横に 8 マスで繰り返す（左から 1、上から 27）",
+	"chipImage": "void_01_27"
+}

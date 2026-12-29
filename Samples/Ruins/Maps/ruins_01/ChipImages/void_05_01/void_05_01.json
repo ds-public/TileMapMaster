@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "遠い壁 5-1",
+	"memo": "最も奥の闇に並ぶ柱とアーチ。横に 8 マスで繰り返す（左から 5、上から 1）",
+	"image": { "element": "void_05_01_0" }
+}

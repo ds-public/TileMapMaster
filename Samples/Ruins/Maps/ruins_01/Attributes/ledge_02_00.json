@@ -1,0 +1,9 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "つり足場 2-0",
+	"memo": "下から飛び乗れる足場。中の 2 マスは横に繰り返せる（左から 2、上から 0）",
+	"chipImage": "ledge_02_00",
+	"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 4 },
+	"strings": ["ground", "one_way"]
+}

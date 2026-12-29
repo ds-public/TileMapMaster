@@ -2,7 +2,7 @@
 
 レトロ風サイドビューアクション RPG などの 2D ゲームのマップを、人と AI が共同で作るツールです。マップチップの絵を描き、動きを付け、レイヤーに並べて、ゲームで読み込める画像と JSON に書き出します。
 
-![見本のマップ](Samples/Forest/Preview.png)
+![見本のマップ](Samples/Ruins/Preview.png)
 
 ゲームの中でマップを読み込んで表示するプログラムは含みません。使うゲームエンジンに合わせて、別に用意してください。
 
@@ -17,9 +17,9 @@ Python を更新した場合と、フォルダを移した場合は、`setup.bat
 
 ## 試す
 
-1. `Samples` の中の `Forest` フォルダを、別の場所へコピーします。
-2. `tmm-gui.bat` をダブルクリックし、「リストに無い既存のプロジェクトフォルダを選ぶ」で、コピーの中の `Forest.tmm.json` を選びます。
-3. マップ `forest_01` が開きます。
+1. `Samples` の中の `Ruins` フォルダを、別の場所へコピーします。
+2. `tmm-gui.bat` をダブルクリックし、「リストに無い既存のプロジェクトフォルダを選ぶ」で、コピーの中の `Ruins.tmm.json` を選びます。
+3. マップ `ruins_01` が開きます。<kbd>F3</kbd> のプレビューで、矢印キーを押すとスクロールします。
 
 図のある[マニュアル](https://ds-public.github.io/TileMapMaster/Manual/)と[更新履歴](https://ds-public.github.io/TileMapMaster/ReleaseNote/)は、ブラウザで読めます。画面の「ヘルプ」からも開けます。最初から作る手順は、[はじめてのマップ](https://ds-public.github.io/TileMapMaster/Manual/tutorial.html)にあります。
 

@@ -1,0 +1,16 @@
+{
+	"type": "ChipAnimation",
+	"formatVersion": 1,
+	"name": "くり返し",
+	"memo": "4 枚の絵を順に見せる",
+	"frameRate": 9,
+	"durationFrames": 4,
+	"tracks": {
+		"image": [
+			{ "frame": 0, "value": { "element": "torch_01_01_0" } },
+			{ "frame": 1, "value": { "element": "torch_01_01_1" } },
+			{ "frame": 2, "value": { "element": "torch_01_01_2" } },
+			{ "frame": 3, "value": { "element": "torch_01_01_3" } }
+		]
+	}
+}

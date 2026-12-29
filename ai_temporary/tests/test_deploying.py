@@ -312,11 +312,12 @@ def test_open_output_file_keeps_previous(sandbox):
     assert deploy(sandbox)["success"]
 
 
-def test_sample(tmp_path):
+@pytest.mark.parametrize("folder, name", [("Forest", "forest_01"), ("Ruins", "ruins_01")])
+def test_sample(tmp_path, folder, name):
     """リポジトリの見本が、現在のツールでも同じ出力になる。"""
-    root = tmp_path / "Forest"
-    shutil.copytree(ROOT / "Samples/Forest", root)
-    result = execute(["deploy", "forest_01", "--verify", "--strict", "--project", str(root)])
+    root = tmp_path / folder
+    shutil.copytree(ROOT / "Samples" / folder, root, ignore=shutil.ignore_patterns("History"))
+    result = execute(["deploy", name, "--verify", "--strict", "--project", str(root)])
     assert result["success"], result["errors"]
     assert result["data"]["changed"] is False
 

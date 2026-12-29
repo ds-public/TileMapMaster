@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "つり足場 0-0",
+	"memo": "下から飛び乗れる足場。中の 2 マスは横に繰り返せる（左から 0、上から 0）",
+	"image": { "element": "ledge_00_00_0" }
+}

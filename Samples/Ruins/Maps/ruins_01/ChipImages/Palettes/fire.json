@@ -1,0 +1,15 @@
+{
+	"type": "TilePalette",
+	"formatVersion": 1,
+	"name": "炎",
+	"memo": "この見本で使う色。暗い順",
+	"maxColors": 16,
+	"colors": [
+		{ "name": "Color000", "color": "#FF7A1808" },
+		{ "name": "Color001", "color": "#FFC83C0A" },
+		{ "name": "Color002", "color": "#FFF07C16" },
+		{ "name": "Color003", "color": "#FFFFBC34" },
+		{ "name": "Color004", "color": "#FFFFF0A0" },
+		{ "name": "Color005", "color": "#FFFFFFFF" }
+	]
+}

@@ -1,0 +1,3618 @@
+{
+	"type": "RuntimeAttributes",
+	"formatVersion": 1,
+	"attributes": [
+		{
+			"id": "aqueduct_00_00",
+			"name": "水道橋 0-0",
+			"chipImage": "aqueduct_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_00_01",
+			"name": "水道橋 0-1",
+			"chipImage": "aqueduct_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_00_02",
+			"name": "水道橋 0-2",
+			"chipImage": "aqueduct_00_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_00_03",
+			"name": "水道橋 0-3",
+			"chipImage": "aqueduct_00_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_00_04",
+			"name": "水道橋 0-4",
+			"chipImage": "aqueduct_00_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_01_00",
+			"name": "水道橋 1-0",
+			"chipImage": "aqueduct_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_01_01",
+			"name": "水道橋 1-1",
+			"chipImage": "aqueduct_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_02_00",
+			"name": "水道橋 2-0",
+			"chipImage": "aqueduct_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_02_01",
+			"name": "水道橋 2-1",
+			"chipImage": "aqueduct_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_03_00",
+			"name": "水道橋 3-0",
+			"chipImage": "aqueduct_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_03_01",
+			"name": "水道橋 3-1",
+			"chipImage": "aqueduct_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_03_02",
+			"name": "水道橋 3-2",
+			"chipImage": "aqueduct_03_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_03_03",
+			"name": "水道橋 3-3",
+			"chipImage": "aqueduct_03_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "aqueduct_03_04",
+			"name": "水道橋 3-4",
+			"chipImage": "aqueduct_03_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_00_00",
+			"name": "煉瓦のアーチ 0-0",
+			"chipImage": "arcade_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_00_01",
+			"name": "煉瓦のアーチ 0-1",
+			"chipImage": "arcade_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_00_02",
+			"name": "煉瓦のアーチ 0-2",
+			"chipImage": "arcade_00_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_00_03",
+			"name": "煉瓦のアーチ 0-3",
+			"chipImage": "arcade_00_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_00_22",
+			"name": "煉瓦のアーチ 0-22",
+			"chipImage": "arcade_00_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_00_23",
+			"name": "煉瓦のアーチ 0-23",
+			"chipImage": "arcade_00_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_01_00",
+			"name": "煉瓦のアーチ 1-0",
+			"chipImage": "arcade_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_01_01",
+			"name": "煉瓦のアーチ 1-1",
+			"chipImage": "arcade_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_01_02",
+			"name": "煉瓦のアーチ 1-2",
+			"chipImage": "arcade_01_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_01_03",
+			"name": "煉瓦のアーチ 1-3",
+			"chipImage": "arcade_01_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_01_22",
+			"name": "煉瓦のアーチ 1-22",
+			"chipImage": "arcade_01_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_01_23",
+			"name": "煉瓦のアーチ 1-23",
+			"chipImage": "arcade_01_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_00",
+			"name": "煉瓦のアーチ 2-0",
+			"chipImage": "arcade_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_01",
+			"name": "煉瓦のアーチ 2-1",
+			"chipImage": "arcade_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_02",
+			"name": "煉瓦のアーチ 2-2",
+			"chipImage": "arcade_02_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_03",
+			"name": "煉瓦のアーチ 2-3",
+			"chipImage": "arcade_02_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_05",
+			"name": "煉瓦のアーチ 2-5",
+			"chipImage": "arcade_02_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_06",
+			"name": "煉瓦のアーチ 2-6",
+			"chipImage": "arcade_02_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_07",
+			"name": "煉瓦のアーチ 2-7",
+			"chipImage": "arcade_02_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_08",
+			"name": "煉瓦のアーチ 2-8",
+			"chipImage": "arcade_02_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_09",
+			"name": "煉瓦のアーチ 2-9",
+			"chipImage": "arcade_02_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_10",
+			"name": "煉瓦のアーチ 2-10",
+			"chipImage": "arcade_02_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_11",
+			"name": "煉瓦のアーチ 2-11",
+			"chipImage": "arcade_02_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_12",
+			"name": "煉瓦のアーチ 2-12",
+			"chipImage": "arcade_02_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_22",
+			"name": "煉瓦のアーチ 2-22",
+			"chipImage": "arcade_02_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_02_23",
+			"name": "煉瓦のアーチ 2-23",
+			"chipImage": "arcade_02_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_00",
+			"name": "煉瓦のアーチ 3-0",
+			"chipImage": "arcade_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_01",
+			"name": "煉瓦のアーチ 3-1",
+			"chipImage": "arcade_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_02",
+			"name": "煉瓦のアーチ 3-2",
+			"chipImage": "arcade_03_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_03",
+			"name": "煉瓦のアーチ 3-3",
+			"chipImage": "arcade_03_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_04",
+			"name": "煉瓦のアーチ 3-4",
+			"chipImage": "arcade_03_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_05",
+			"name": "煉瓦のアーチ 3-5",
+			"chipImage": "arcade_03_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_06",
+			"name": "煉瓦のアーチ 3-6",
+			"chipImage": "arcade_03_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_07",
+			"name": "煉瓦のアーチ 3-7",
+			"chipImage": "arcade_03_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_08",
+			"name": "煉瓦のアーチ 3-8",
+			"chipImage": "arcade_03_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_09",
+			"name": "煉瓦のアーチ 3-9",
+			"chipImage": "arcade_03_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_10",
+			"name": "煉瓦のアーチ 3-10",
+			"chipImage": "arcade_03_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_11",
+			"name": "煉瓦のアーチ 3-11",
+			"chipImage": "arcade_03_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_12",
+			"name": "煉瓦のアーチ 3-12",
+			"chipImage": "arcade_03_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_22",
+			"name": "煉瓦のアーチ 3-22",
+			"chipImage": "arcade_03_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_03_23",
+			"name": "煉瓦のアーチ 3-23",
+			"chipImage": "arcade_03_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_04_03",
+			"name": "煉瓦のアーチ 4-3",
+			"chipImage": "arcade_04_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_04_04",
+			"name": "煉瓦のアーチ 4-4",
+			"chipImage": "arcade_04_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_04_05",
+			"name": "煉瓦のアーチ 4-5",
+			"chipImage": "arcade_04_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_04_22",
+			"name": "煉瓦のアーチ 4-22",
+			"chipImage": "arcade_04_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_04_23",
+			"name": "煉瓦のアーチ 4-23",
+			"chipImage": "arcade_04_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_05_03",
+			"name": "煉瓦のアーチ 5-3",
+			"chipImage": "arcade_05_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_05_04",
+			"name": "煉瓦のアーチ 5-4",
+			"chipImage": "arcade_05_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_05_22",
+			"name": "煉瓦のアーチ 5-22",
+			"chipImage": "arcade_05_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_05_23",
+			"name": "煉瓦のアーチ 5-23",
+			"chipImage": "arcade_05_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_06_02",
+			"name": "煉瓦のアーチ 6-2",
+			"chipImage": "arcade_06_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_06_03",
+			"name": "煉瓦のアーチ 6-3",
+			"chipImage": "arcade_06_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_06_04",
+			"name": "煉瓦のアーチ 6-4",
+			"chipImage": "arcade_06_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_06_22",
+			"name": "煉瓦のアーチ 6-22",
+			"chipImage": "arcade_06_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_06_23",
+			"name": "煉瓦のアーチ 6-23",
+			"chipImage": "arcade_06_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_07_02",
+			"name": "煉瓦のアーチ 7-2",
+			"chipImage": "arcade_07_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_07_03",
+			"name": "煉瓦のアーチ 7-3",
+			"chipImage": "arcade_07_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_07_04",
+			"name": "煉瓦のアーチ 7-4",
+			"chipImage": "arcade_07_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_07_22",
+			"name": "煉瓦のアーチ 7-22",
+			"chipImage": "arcade_07_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_07_23",
+			"name": "煉瓦のアーチ 7-23",
+			"chipImage": "arcade_07_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_08_02",
+			"name": "煉瓦のアーチ 8-2",
+			"chipImage": "arcade_08_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_08_03",
+			"name": "煉瓦のアーチ 8-3",
+			"chipImage": "arcade_08_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_08_04",
+			"name": "煉瓦のアーチ 8-4",
+			"chipImage": "arcade_08_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_08_22",
+			"name": "煉瓦のアーチ 8-22",
+			"chipImage": "arcade_08_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_08_23",
+			"name": "煉瓦のアーチ 8-23",
+			"chipImage": "arcade_08_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_09_03",
+			"name": "煉瓦のアーチ 9-3",
+			"chipImage": "arcade_09_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_09_04",
+			"name": "煉瓦のアーチ 9-4",
+			"chipImage": "arcade_09_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_09_22",
+			"name": "煉瓦のアーチ 9-22",
+			"chipImage": "arcade_09_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_09_23",
+			"name": "煉瓦のアーチ 9-23",
+			"chipImage": "arcade_09_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_10_03",
+			"name": "煉瓦のアーチ 10-3",
+			"chipImage": "arcade_10_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_10_04",
+			"name": "煉瓦のアーチ 10-4",
+			"chipImage": "arcade_10_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_10_05",
+			"name": "煉瓦のアーチ 10-5",
+			"chipImage": "arcade_10_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_10_22",
+			"name": "煉瓦のアーチ 10-22",
+			"chipImage": "arcade_10_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_10_23",
+			"name": "煉瓦のアーチ 10-23",
+			"chipImage": "arcade_10_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_04",
+			"name": "煉瓦のアーチ 11-4",
+			"chipImage": "arcade_11_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_05",
+			"name": "煉瓦のアーチ 11-5",
+			"chipImage": "arcade_11_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_06",
+			"name": "煉瓦のアーチ 11-6",
+			"chipImage": "arcade_11_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_07",
+			"name": "煉瓦のアーチ 11-7",
+			"chipImage": "arcade_11_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_08",
+			"name": "煉瓦のアーチ 11-8",
+			"chipImage": "arcade_11_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_09",
+			"name": "煉瓦のアーチ 11-9",
+			"chipImage": "arcade_11_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_10",
+			"name": "煉瓦のアーチ 11-10",
+			"chipImage": "arcade_11_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_11",
+			"name": "煉瓦のアーチ 11-11",
+			"chipImage": "arcade_11_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_12",
+			"name": "煉瓦のアーチ 11-12",
+			"chipImage": "arcade_11_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_22",
+			"name": "煉瓦のアーチ 11-22",
+			"chipImage": "arcade_11_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_11_23",
+			"name": "煉瓦のアーチ 11-23",
+			"chipImage": "arcade_11_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_05",
+			"name": "煉瓦のアーチ 12-5",
+			"chipImage": "arcade_12_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_06",
+			"name": "煉瓦のアーチ 12-6",
+			"chipImage": "arcade_12_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_07",
+			"name": "煉瓦のアーチ 12-7",
+			"chipImage": "arcade_12_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_08",
+			"name": "煉瓦のアーチ 12-8",
+			"chipImage": "arcade_12_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_09",
+			"name": "煉瓦のアーチ 12-9",
+			"chipImage": "arcade_12_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_10",
+			"name": "煉瓦のアーチ 12-10",
+			"chipImage": "arcade_12_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_11",
+			"name": "煉瓦のアーチ 12-11",
+			"chipImage": "arcade_12_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_12",
+			"name": "煉瓦のアーチ 12-12",
+			"chipImage": "arcade_12_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_22",
+			"name": "煉瓦のアーチ 12-22",
+			"chipImage": "arcade_12_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_12_23",
+			"name": "煉瓦のアーチ 12-23",
+			"chipImage": "arcade_12_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_13_22",
+			"name": "煉瓦のアーチ 13-22",
+			"chipImage": "arcade_13_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_13_23",
+			"name": "煉瓦のアーチ 13-23",
+			"chipImage": "arcade_13_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_14_22",
+			"name": "煉瓦のアーチ 14-22",
+			"chipImage": "arcade_14_22",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "arcade_14_23",
+			"name": "煉瓦のアーチ 14-23",
+			"chipImage": "arcade_14_23",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_00_00",
+			"name": "手前の葉 0-0",
+			"chipImage": "canopy_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_00_01",
+			"name": "手前の葉 0-1",
+			"chipImage": "canopy_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_01_00",
+			"name": "手前の葉 1-0",
+			"chipImage": "canopy_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_01_01",
+			"name": "手前の葉 1-1",
+			"chipImage": "canopy_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_01_02",
+			"name": "手前の葉 1-2",
+			"chipImage": "canopy_01_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_02_00",
+			"name": "手前の葉 2-0",
+			"chipImage": "canopy_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_02_01",
+			"name": "手前の葉 2-1",
+			"chipImage": "canopy_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_02_02",
+			"name": "手前の葉 2-2",
+			"chipImage": "canopy_02_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_02_03",
+			"name": "手前の葉 2-3",
+			"chipImage": "canopy_02_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_02_04",
+			"name": "手前の葉 2-4",
+			"chipImage": "canopy_02_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_03_00",
+			"name": "手前の葉 3-0",
+			"chipImage": "canopy_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_03_01",
+			"name": "手前の葉 3-1",
+			"chipImage": "canopy_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_03_02",
+			"name": "手前の葉 3-2",
+			"chipImage": "canopy_03_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_03_03",
+			"name": "手前の葉 3-3",
+			"chipImage": "canopy_03_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_04_00",
+			"name": "手前の葉 4-0",
+			"chipImage": "canopy_04_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_04_01",
+			"name": "手前の葉 4-1",
+			"chipImage": "canopy_04_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_04_02",
+			"name": "手前の葉 4-2",
+			"chipImage": "canopy_04_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_04_03",
+			"name": "手前の葉 4-3",
+			"chipImage": "canopy_04_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_05_00",
+			"name": "手前の葉 5-0",
+			"chipImage": "canopy_05_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_05_01",
+			"name": "手前の葉 5-1",
+			"chipImage": "canopy_05_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_05_02",
+			"name": "手前の葉 5-2",
+			"chipImage": "canopy_05_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_05_03",
+			"name": "手前の葉 5-3",
+			"chipImage": "canopy_05_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_05_04",
+			"name": "手前の葉 5-4",
+			"chipImage": "canopy_05_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_06_00",
+			"name": "手前の葉 6-0",
+			"chipImage": "canopy_06_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_06_01",
+			"name": "手前の葉 6-1",
+			"chipImage": "canopy_06_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_06_02",
+			"name": "手前の葉 6-2",
+			"chipImage": "canopy_06_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_06_03",
+			"name": "手前の葉 6-3",
+			"chipImage": "canopy_06_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_06_04",
+			"name": "手前の葉 6-4",
+			"chipImage": "canopy_06_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_07_00",
+			"name": "手前の葉 7-0",
+			"chipImage": "canopy_07_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_07_01",
+			"name": "手前の葉 7-1",
+			"chipImage": "canopy_07_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_07_02",
+			"name": "手前の葉 7-2",
+			"chipImage": "canopy_07_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_08_00",
+			"name": "手前の葉 8-0",
+			"chipImage": "canopy_08_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_08_01",
+			"name": "手前の葉 8-1",
+			"chipImage": "canopy_08_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_09_00",
+			"name": "手前の葉 9-0",
+			"chipImage": "canopy_09_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_09_01",
+			"name": "手前の葉 9-1",
+			"chipImage": "canopy_09_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_10_00",
+			"name": "手前の葉 10-0",
+			"chipImage": "canopy_10_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_11_00",
+			"name": "手前の葉 11-0",
+			"chipImage": "canopy_11_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_11_01",
+			"name": "手前の葉 11-1",
+			"chipImage": "canopy_11_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_11_02",
+			"name": "手前の葉 11-2",
+			"chipImage": "canopy_11_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_12_00",
+			"name": "手前の葉 12-0",
+			"chipImage": "canopy_12_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_12_01",
+			"name": "手前の葉 12-1",
+			"chipImage": "canopy_12_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_12_02",
+			"name": "手前の葉 12-2",
+			"chipImage": "canopy_12_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_12_03",
+			"name": "手前の葉 12-3",
+			"chipImage": "canopy_12_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_13_00",
+			"name": "手前の葉 13-0",
+			"chipImage": "canopy_13_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_13_01",
+			"name": "手前の葉 13-1",
+			"chipImage": "canopy_13_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_14_00",
+			"name": "手前の葉 14-0",
+			"chipImage": "canopy_14_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_14_01",
+			"name": "手前の葉 14-1",
+			"chipImage": "canopy_14_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "canopy_15_00",
+			"name": "手前の葉 15-0",
+			"chipImage": "canopy_15_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_00_08",
+			"name": "彫り込みのある柱 0-8",
+			"chipImage": "carved_00_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_00_09",
+			"name": "彫り込みのある柱 0-9",
+			"chipImage": "carved_00_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_00_10",
+			"name": "彫り込みのある柱 0-10",
+			"chipImage": "carved_00_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_00_11",
+			"name": "彫り込みのある柱 0-11",
+			"chipImage": "carved_00_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_00_12",
+			"name": "彫り込みのある柱 0-12",
+			"chipImage": "carved_00_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_00_13",
+			"name": "彫り込みのある柱 0-13",
+			"chipImage": "carved_00_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_01_08",
+			"name": "彫り込みのある柱 1-8",
+			"chipImage": "carved_01_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_01_09",
+			"name": "彫り込みのある柱 1-9",
+			"chipImage": "carved_01_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_01_10",
+			"name": "彫り込みのある柱 1-10",
+			"chipImage": "carved_01_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_01_11",
+			"name": "彫り込みのある柱 1-11",
+			"chipImage": "carved_01_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_01_12",
+			"name": "彫り込みのある柱 1-12",
+			"chipImage": "carved_01_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_01_13",
+			"name": "彫り込みのある柱 1-13",
+			"chipImage": "carved_01_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_02_08",
+			"name": "彫り込みのある柱 2-8",
+			"chipImage": "carved_02_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_02_09",
+			"name": "彫り込みのある柱 2-9",
+			"chipImage": "carved_02_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_02_10",
+			"name": "彫り込みのある柱 2-10",
+			"chipImage": "carved_02_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_02_11",
+			"name": "彫り込みのある柱 2-11",
+			"chipImage": "carved_02_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_02_12",
+			"name": "彫り込みのある柱 2-12",
+			"chipImage": "carved_02_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_02_13",
+			"name": "彫り込みのある柱 2-13",
+			"chipImage": "carved_02_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_03_08",
+			"name": "彫り込みのある柱 3-8",
+			"chipImage": "carved_03_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_03_09",
+			"name": "彫り込みのある柱 3-9",
+			"chipImage": "carved_03_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_03_10",
+			"name": "彫り込みのある柱 3-10",
+			"chipImage": "carved_03_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_03_11",
+			"name": "彫り込みのある柱 3-11",
+			"chipImage": "carved_03_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_03_12",
+			"name": "彫り込みのある柱 3-12",
+			"chipImage": "carved_03_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_03_13",
+			"name": "彫り込みのある柱 3-13",
+			"chipImage": "carved_03_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_04_08",
+			"name": "彫り込みのある柱 4-8",
+			"chipImage": "carved_04_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_04_09",
+			"name": "彫り込みのある柱 4-9",
+			"chipImage": "carved_04_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_04_10",
+			"name": "彫り込みのある柱 4-10",
+			"chipImage": "carved_04_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_04_11",
+			"name": "彫り込みのある柱 4-11",
+			"chipImage": "carved_04_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_04_12",
+			"name": "彫り込みのある柱 4-12",
+			"chipImage": "carved_04_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "carved_04_13",
+			"name": "彫り込みのある柱 4-13",
+			"chipImage": "carved_04_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "chain_00_00",
+			"name": "鎖 0-0",
+			"chipImage": "chain_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "chain_00_01",
+			"name": "鎖 0-1",
+			"chipImage": "chain_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "fall_00_00",
+			"name": "滝 0-0",
+			"chipImage": "fall_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "fall_01_00",
+			"name": "滝 1-0",
+			"chipImage": "fall_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "floor_00_00",
+			"name": "石の床 0-0",
+			"chipImage": "floor_00_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_00_01",
+			"name": "石の床 0-1",
+			"chipImage": "floor_00_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_01_00",
+			"name": "石の床 1-0",
+			"chipImage": "floor_01_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_01_01",
+			"name": "石の床 1-1",
+			"chipImage": "floor_01_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_02_00",
+			"name": "石の床 2-0",
+			"chipImage": "floor_02_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_02_01",
+			"name": "石の床 2-1",
+			"chipImage": "floor_02_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_03_00",
+			"name": "石の床 3-0",
+			"chipImage": "floor_03_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_03_01",
+			"name": "石の床 3-1",
+			"chipImage": "floor_03_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_04_00",
+			"name": "石の床 4-0",
+			"chipImage": "floor_04_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_04_01",
+			"name": "石の床 4-1",
+			"chipImage": "floor_04_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_05_00",
+			"name": "石の床 5-0",
+			"chipImage": "floor_05_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_05_01",
+			"name": "石の床 5-1",
+			"chipImage": "floor_05_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_06_00",
+			"name": "石の床 6-0",
+			"chipImage": "floor_06_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_06_01",
+			"name": "石の床 6-1",
+			"chipImage": "floor_06_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_07_00",
+			"name": "石の床 7-0",
+			"chipImage": "floor_07_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "floor_07_01",
+			"name": "石の床 7-1",
+			"chipImage": "floor_07_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "hanging_00_07",
+			"name": "折れた柱の上 0-7",
+			"chipImage": "hanging_00_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "hanging_01_07",
+			"name": "折れた柱の上 1-7",
+			"chipImage": "hanging_01_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "hanging_01_08",
+			"name": "折れた柱の上 1-8",
+			"chipImage": "hanging_01_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "hanging_02_08",
+			"name": "折れた柱の上 2-8",
+			"chipImage": "hanging_02_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "hanging_03_08",
+			"name": "折れた柱の上 3-8",
+			"chipImage": "hanging_03_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "hanging_04_07",
+			"name": "折れた柱の上 4-7",
+			"chipImage": "hanging_04_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "hanging_04_08",
+			"name": "折れた柱の上 4-8",
+			"chipImage": "hanging_04_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_00_00",
+			"name": "つた 0-0",
+			"chipImage": "ivy_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_00_01",
+			"name": "つた 0-1",
+			"chipImage": "ivy_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_00_02",
+			"name": "つた 0-2",
+			"chipImage": "ivy_00_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_00_03",
+			"name": "つた 0-3",
+			"chipImage": "ivy_00_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_01_00",
+			"name": "つた 1-0",
+			"chipImage": "ivy_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_01_01",
+			"name": "つた 1-1",
+			"chipImage": "ivy_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_01_02",
+			"name": "つた 1-2",
+			"chipImage": "ivy_01_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_01_03",
+			"name": "つた 1-3",
+			"chipImage": "ivy_01_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_end_00_00",
+			"name": "つたの先 0-0",
+			"chipImage": "ivy_end_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_end_01_00",
+			"name": "つたの先 1-0",
+			"chipImage": "ivy_end_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ivy_end_01_01",
+			"name": "つたの先 1-1",
+			"chipImage": "ivy_end_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ledge_00_00",
+			"name": "つり足場 0-0",
+			"chipImage": "ledge_00_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 4 },
+			"strings": ["ground", "one_way"]
+		},
+		{
+			"id": "ledge_00_01",
+			"name": "つり足場 0-1",
+			"chipImage": "ledge_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ledge_01_00",
+			"name": "つり足場 1-0",
+			"chipImage": "ledge_01_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 4 },
+			"strings": ["ground", "one_way"]
+		},
+		{
+			"id": "ledge_01_01",
+			"name": "つり足場 1-1",
+			"chipImage": "ledge_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ledge_02_00",
+			"name": "つり足場 2-0",
+			"chipImage": "ledge_02_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 4 },
+			"strings": ["ground", "one_way"]
+		},
+		{
+			"id": "ledge_02_01",
+			"name": "つり足場 2-1",
+			"chipImage": "ledge_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "ledge_03_00",
+			"name": "つり足場 3-0",
+			"chipImage": "ledge_03_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 4 },
+			"strings": ["ground", "one_way"]
+		},
+		{
+			"id": "ledge_03_01",
+			"name": "つり足場 3-1",
+			"chipImage": "ledge_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "masonry_00_00",
+			"name": "石積み 0-0",
+			"chipImage": "masonry_00_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_00_01",
+			"name": "石積み 0-1",
+			"chipImage": "masonry_00_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_00_02",
+			"name": "石積み 0-2",
+			"chipImage": "masonry_00_02",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_00_03",
+			"name": "石積み 0-3",
+			"chipImage": "masonry_00_03",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_01_00",
+			"name": "石積み 1-0",
+			"chipImage": "masonry_01_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_01_01",
+			"name": "石積み 1-1",
+			"chipImage": "masonry_01_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_01_02",
+			"name": "石積み 1-2",
+			"chipImage": "masonry_01_02",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_01_03",
+			"name": "石積み 1-3",
+			"chipImage": "masonry_01_03",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_02_00",
+			"name": "石積み 2-0",
+			"chipImage": "masonry_02_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_02_01",
+			"name": "石積み 2-1",
+			"chipImage": "masonry_02_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_02_02",
+			"name": "石積み 2-2",
+			"chipImage": "masonry_02_02",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_02_03",
+			"name": "石積み 2-3",
+			"chipImage": "masonry_02_03",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_03_00",
+			"name": "石積み 3-0",
+			"chipImage": "masonry_03_00",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_03_01",
+			"name": "石積み 3-1",
+			"chipImage": "masonry_03_01",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_03_02",
+			"name": "石積み 3-2",
+			"chipImage": "masonry_03_02",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "masonry_03_03",
+			"name": "石積み 3-3",
+			"chipImage": "masonry_03_03",
+			"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+			"strings": ["ground"]
+		},
+		{
+			"id": "pillar_00_00",
+			"name": "柱 0-0",
+			"chipImage": "pillar_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_01",
+			"name": "柱 0-1",
+			"chipImage": "pillar_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_02",
+			"name": "柱 0-2",
+			"chipImage": "pillar_00_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_03",
+			"name": "柱 0-3",
+			"chipImage": "pillar_00_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_04",
+			"name": "柱 0-4",
+			"chipImage": "pillar_00_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_05",
+			"name": "柱 0-5",
+			"chipImage": "pillar_00_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_06",
+			"name": "柱 0-6",
+			"chipImage": "pillar_00_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_07",
+			"name": "柱 0-7",
+			"chipImage": "pillar_00_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_08",
+			"name": "柱 0-8",
+			"chipImage": "pillar_00_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_09",
+			"name": "柱 0-9",
+			"chipImage": "pillar_00_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_10",
+			"name": "柱 0-10",
+			"chipImage": "pillar_00_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_11",
+			"name": "柱 0-11",
+			"chipImage": "pillar_00_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_12",
+			"name": "柱 0-12",
+			"chipImage": "pillar_00_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_13",
+			"name": "柱 0-13",
+			"chipImage": "pillar_00_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_14",
+			"name": "柱 0-14",
+			"chipImage": "pillar_00_14",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_15",
+			"name": "柱 0-15",
+			"chipImage": "pillar_00_15",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_16",
+			"name": "柱 0-16",
+			"chipImage": "pillar_00_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_17",
+			"name": "柱 0-17",
+			"chipImage": "pillar_00_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_18",
+			"name": "柱 0-18",
+			"chipImage": "pillar_00_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_19",
+			"name": "柱 0-19",
+			"chipImage": "pillar_00_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_00_20",
+			"name": "柱 0-20",
+			"chipImage": "pillar_00_20",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_00",
+			"name": "柱 1-0",
+			"chipImage": "pillar_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_01",
+			"name": "柱 1-1",
+			"chipImage": "pillar_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_02",
+			"name": "柱 1-2",
+			"chipImage": "pillar_01_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_03",
+			"name": "柱 1-3",
+			"chipImage": "pillar_01_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_04",
+			"name": "柱 1-4",
+			"chipImage": "pillar_01_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_05",
+			"name": "柱 1-5",
+			"chipImage": "pillar_01_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_06",
+			"name": "柱 1-6",
+			"chipImage": "pillar_01_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_07",
+			"name": "柱 1-7",
+			"chipImage": "pillar_01_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_08",
+			"name": "柱 1-8",
+			"chipImage": "pillar_01_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_09",
+			"name": "柱 1-9",
+			"chipImage": "pillar_01_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_10",
+			"name": "柱 1-10",
+			"chipImage": "pillar_01_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_11",
+			"name": "柱 1-11",
+			"chipImage": "pillar_01_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_12",
+			"name": "柱 1-12",
+			"chipImage": "pillar_01_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_13",
+			"name": "柱 1-13",
+			"chipImage": "pillar_01_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_14",
+			"name": "柱 1-14",
+			"chipImage": "pillar_01_14",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_15",
+			"name": "柱 1-15",
+			"chipImage": "pillar_01_15",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_16",
+			"name": "柱 1-16",
+			"chipImage": "pillar_01_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_17",
+			"name": "柱 1-17",
+			"chipImage": "pillar_01_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_18",
+			"name": "柱 1-18",
+			"chipImage": "pillar_01_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_19",
+			"name": "柱 1-19",
+			"chipImage": "pillar_01_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_01_20",
+			"name": "柱 1-20",
+			"chipImage": "pillar_01_20",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_00",
+			"name": "柱 2-0",
+			"chipImage": "pillar_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_01",
+			"name": "柱 2-1",
+			"chipImage": "pillar_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_02",
+			"name": "柱 2-2",
+			"chipImage": "pillar_02_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_03",
+			"name": "柱 2-3",
+			"chipImage": "pillar_02_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_04",
+			"name": "柱 2-4",
+			"chipImage": "pillar_02_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_05",
+			"name": "柱 2-5",
+			"chipImage": "pillar_02_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_06",
+			"name": "柱 2-6",
+			"chipImage": "pillar_02_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_07",
+			"name": "柱 2-7",
+			"chipImage": "pillar_02_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_08",
+			"name": "柱 2-8",
+			"chipImage": "pillar_02_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_09",
+			"name": "柱 2-9",
+			"chipImage": "pillar_02_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_10",
+			"name": "柱 2-10",
+			"chipImage": "pillar_02_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_11",
+			"name": "柱 2-11",
+			"chipImage": "pillar_02_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_12",
+			"name": "柱 2-12",
+			"chipImage": "pillar_02_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_13",
+			"name": "柱 2-13",
+			"chipImage": "pillar_02_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_14",
+			"name": "柱 2-14",
+			"chipImage": "pillar_02_14",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_15",
+			"name": "柱 2-15",
+			"chipImage": "pillar_02_15",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_16",
+			"name": "柱 2-16",
+			"chipImage": "pillar_02_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_17",
+			"name": "柱 2-17",
+			"chipImage": "pillar_02_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_18",
+			"name": "柱 2-18",
+			"chipImage": "pillar_02_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_19",
+			"name": "柱 2-19",
+			"chipImage": "pillar_02_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_02_20",
+			"name": "柱 2-20",
+			"chipImage": "pillar_02_20",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_00",
+			"name": "柱 3-0",
+			"chipImage": "pillar_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_01",
+			"name": "柱 3-1",
+			"chipImage": "pillar_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_02",
+			"name": "柱 3-2",
+			"chipImage": "pillar_03_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_03",
+			"name": "柱 3-3",
+			"chipImage": "pillar_03_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_04",
+			"name": "柱 3-4",
+			"chipImage": "pillar_03_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_05",
+			"name": "柱 3-5",
+			"chipImage": "pillar_03_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_06",
+			"name": "柱 3-6",
+			"chipImage": "pillar_03_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_07",
+			"name": "柱 3-7",
+			"chipImage": "pillar_03_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_08",
+			"name": "柱 3-8",
+			"chipImage": "pillar_03_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_09",
+			"name": "柱 3-9",
+			"chipImage": "pillar_03_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_10",
+			"name": "柱 3-10",
+			"chipImage": "pillar_03_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_11",
+			"name": "柱 3-11",
+			"chipImage": "pillar_03_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_12",
+			"name": "柱 3-12",
+			"chipImage": "pillar_03_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_13",
+			"name": "柱 3-13",
+			"chipImage": "pillar_03_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_14",
+			"name": "柱 3-14",
+			"chipImage": "pillar_03_14",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_15",
+			"name": "柱 3-15",
+			"chipImage": "pillar_03_15",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_16",
+			"name": "柱 3-16",
+			"chipImage": "pillar_03_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_17",
+			"name": "柱 3-17",
+			"chipImage": "pillar_03_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_18",
+			"name": "柱 3-18",
+			"chipImage": "pillar_03_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_19",
+			"name": "柱 3-19",
+			"chipImage": "pillar_03_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_03_20",
+			"name": "柱 3-20",
+			"chipImage": "pillar_03_20",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_00",
+			"name": "柱 4-0",
+			"chipImage": "pillar_04_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_01",
+			"name": "柱 4-1",
+			"chipImage": "pillar_04_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_02",
+			"name": "柱 4-2",
+			"chipImage": "pillar_04_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_03",
+			"name": "柱 4-3",
+			"chipImage": "pillar_04_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_04",
+			"name": "柱 4-4",
+			"chipImage": "pillar_04_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_05",
+			"name": "柱 4-5",
+			"chipImage": "pillar_04_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_06",
+			"name": "柱 4-6",
+			"chipImage": "pillar_04_06",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_07",
+			"name": "柱 4-7",
+			"chipImage": "pillar_04_07",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_08",
+			"name": "柱 4-8",
+			"chipImage": "pillar_04_08",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_09",
+			"name": "柱 4-9",
+			"chipImage": "pillar_04_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_10",
+			"name": "柱 4-10",
+			"chipImage": "pillar_04_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_11",
+			"name": "柱 4-11",
+			"chipImage": "pillar_04_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_12",
+			"name": "柱 4-12",
+			"chipImage": "pillar_04_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_13",
+			"name": "柱 4-13",
+			"chipImage": "pillar_04_13",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_14",
+			"name": "柱 4-14",
+			"chipImage": "pillar_04_14",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_15",
+			"name": "柱 4-15",
+			"chipImage": "pillar_04_15",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_16",
+			"name": "柱 4-16",
+			"chipImage": "pillar_04_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_17",
+			"name": "柱 4-17",
+			"chipImage": "pillar_04_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_18",
+			"name": "柱 4-18",
+			"chipImage": "pillar_04_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_19",
+			"name": "柱 4-19",
+			"chipImage": "pillar_04_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "pillar_04_20",
+			"name": "柱 4-20",
+			"chipImage": "pillar_04_20",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_00_00",
+			"name": "置き物 0-0",
+			"chipImage": "prop_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_00_01",
+			"name": "置き物 0-1",
+			"chipImage": "prop_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_01_00",
+			"name": "置き物 1-0",
+			"chipImage": "prop_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_01_01",
+			"name": "置き物 1-1",
+			"chipImage": "prop_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_02_00",
+			"name": "置き物 2-0",
+			"chipImage": "prop_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_02_01",
+			"name": "置き物 2-1",
+			"chipImage": "prop_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_03_00",
+			"name": "置き物 3-0",
+			"chipImage": "prop_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_03_01",
+			"name": "置き物 3-1",
+			"chipImage": "prop_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_04_00",
+			"name": "置き物 4-0",
+			"chipImage": "prop_04_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_04_01",
+			"name": "置き物 4-1",
+			"chipImage": "prop_04_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_05_00",
+			"name": "置き物 5-0",
+			"chipImage": "prop_05_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_05_01",
+			"name": "置き物 5-1",
+			"chipImage": "prop_05_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_06_00",
+			"name": "置き物 6-0",
+			"chipImage": "prop_06_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_06_01",
+			"name": "置き物 6-1",
+			"chipImage": "prop_06_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_07_00",
+			"name": "置き物 7-0",
+			"chipImage": "prop_07_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "prop_07_01",
+			"name": "置き物 7-1",
+			"chipImage": "prop_07_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_00_00",
+			"name": "岩棚 0-0",
+			"chipImage": "shelf_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_00_01",
+			"name": "岩棚 0-1",
+			"chipImage": "shelf_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_01_00",
+			"name": "岩棚 1-0",
+			"chipImage": "shelf_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_01_01",
+			"name": "岩棚 1-1",
+			"chipImage": "shelf_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_02_00",
+			"name": "岩棚 2-0",
+			"chipImage": "shelf_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_02_01",
+			"name": "岩棚 2-1",
+			"chipImage": "shelf_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_02_02",
+			"name": "岩棚 2-2",
+			"chipImage": "shelf_02_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_03_00",
+			"name": "岩棚 3-0",
+			"chipImage": "shelf_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_03_01",
+			"name": "岩棚 3-1",
+			"chipImage": "shelf_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_03_02",
+			"name": "岩棚 3-2",
+			"chipImage": "shelf_03_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_04_00",
+			"name": "岩棚 4-0",
+			"chipImage": "shelf_04_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_04_01",
+			"name": "岩棚 4-1",
+			"chipImage": "shelf_04_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_04_02",
+			"name": "岩棚 4-2",
+			"chipImage": "shelf_04_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_05_00",
+			"name": "岩棚 5-0",
+			"chipImage": "shelf_05_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "shelf_05_01",
+			"name": "岩棚 5-1",
+			"chipImage": "shelf_05_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "splash_00_00",
+			"name": "滝のしぶき 0-0",
+			"chipImage": "splash_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "splash_01_00",
+			"name": "滝のしぶき 1-0",
+			"chipImage": "splash_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "splash_02_00",
+			"name": "滝のしぶき 2-0",
+			"chipImage": "splash_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "splash_03_00",
+			"name": "滝のしぶき 3-0",
+			"chipImage": "splash_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "stump_00_00",
+			"name": "折れた柱の下 0-0",
+			"chipImage": "stump_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "stump_01_00",
+			"name": "折れた柱の下 1-0",
+			"chipImage": "stump_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "stump_01_01",
+			"name": "折れた柱の下 1-1",
+			"chipImage": "stump_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "stump_02_01",
+			"name": "折れた柱の下 2-1",
+			"chipImage": "stump_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "stump_03_00",
+			"name": "折れた柱の下 3-0",
+			"chipImage": "stump_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "stump_03_01",
+			"name": "折れた柱の下 3-1",
+			"chipImage": "stump_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "stump_04_00",
+			"name": "折れた柱の下 4-0",
+			"chipImage": "stump_04_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_00_00",
+			"name": "たいまつ 0-0",
+			"chipImage": "torch_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_00_01",
+			"name": "たいまつ 0-1",
+			"chipImage": "torch_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_00_02",
+			"name": "たいまつ 0-2",
+			"chipImage": "torch_00_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_00_03",
+			"name": "たいまつ 0-3",
+			"chipImage": "torch_00_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_00_04",
+			"name": "たいまつ 0-4",
+			"chipImage": "torch_00_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_01_00",
+			"name": "たいまつ 1-0",
+			"chipImage": "torch_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_01_01",
+			"name": "たいまつ 1-1",
+			"chipImage": "torch_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_01_02",
+			"name": "たいまつ 1-2",
+			"chipImage": "torch_01_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_01_03",
+			"name": "たいまつ 1-3",
+			"chipImage": "torch_01_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_01_04",
+			"name": "たいまつ 1-4",
+			"chipImage": "torch_01_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_02_00",
+			"name": "たいまつ 2-0",
+			"chipImage": "torch_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_02_01",
+			"name": "たいまつ 2-1",
+			"chipImage": "torch_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_02_02",
+			"name": "たいまつ 2-2",
+			"chipImage": "torch_02_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_02_03",
+			"name": "たいまつ 2-3",
+			"chipImage": "torch_02_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_02_04",
+			"name": "たいまつ 2-4",
+			"chipImage": "torch_02_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_03_00",
+			"name": "たいまつ 3-0",
+			"chipImage": "torch_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_03_01",
+			"name": "たいまつ 3-1",
+			"chipImage": "torch_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_03_02",
+			"name": "たいまつ 3-2",
+			"chipImage": "torch_03_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_03_03",
+			"name": "たいまつ 3-3",
+			"chipImage": "torch_03_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_03_04",
+			"name": "たいまつ 3-4",
+			"chipImage": "torch_03_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_04_00",
+			"name": "たいまつ 4-0",
+			"chipImage": "torch_04_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_04_01",
+			"name": "たいまつ 4-1",
+			"chipImage": "torch_04_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_04_02",
+			"name": "たいまつ 4-2",
+			"chipImage": "torch_04_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_04_03",
+			"name": "たいまつ 4-3",
+			"chipImage": "torch_04_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "torch_04_04",
+			"name": "たいまつ 4-4",
+			"chipImage": "torch_04_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "tuft_00_00",
+			"name": "草 0-0",
+			"chipImage": "tuft_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "tuft_01_00",
+			"name": "草 1-0",
+			"chipImage": "tuft_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "tuft_02_00",
+			"name": "草 2-0",
+			"chipImage": "tuft_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_00_00",
+			"name": "遠い壁 0-0",
+			"chipImage": "void_00_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_00_01",
+			"name": "遠い壁 0-1",
+			"chipImage": "void_00_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_00_02",
+			"name": "遠い壁 0-2",
+			"chipImage": "void_00_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_00_16",
+			"name": "遠い壁 0-16",
+			"chipImage": "void_00_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_00_17",
+			"name": "遠い壁 0-17",
+			"chipImage": "void_00_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_00_18",
+			"name": "遠い壁 0-18",
+			"chipImage": "void_00_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_00_19",
+			"name": "遠い壁 0-19",
+			"chipImage": "void_00_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_00",
+			"name": "遠い壁 1-0",
+			"chipImage": "void_01_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_01",
+			"name": "遠い壁 1-1",
+			"chipImage": "void_01_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_02",
+			"name": "遠い壁 1-2",
+			"chipImage": "void_01_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_03",
+			"name": "遠い壁 1-3",
+			"chipImage": "void_01_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_04",
+			"name": "遠い壁 1-4",
+			"chipImage": "void_01_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_09",
+			"name": "遠い壁 1-9",
+			"chipImage": "void_01_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_10",
+			"name": "遠い壁 1-10",
+			"chipImage": "void_01_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_11",
+			"name": "遠い壁 1-11",
+			"chipImage": "void_01_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_16",
+			"name": "遠い壁 1-16",
+			"chipImage": "void_01_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_17",
+			"name": "遠い壁 1-17",
+			"chipImage": "void_01_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_18",
+			"name": "遠い壁 1-18",
+			"chipImage": "void_01_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_19",
+			"name": "遠い壁 1-19",
+			"chipImage": "void_01_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_20",
+			"name": "遠い壁 1-20",
+			"chipImage": "void_01_20",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_26",
+			"name": "遠い壁 1-26",
+			"chipImage": "void_01_26",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_27",
+			"name": "遠い壁 1-27",
+			"chipImage": "void_01_27",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_28",
+			"name": "遠い壁 1-28",
+			"chipImage": "void_01_28",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_01_29",
+			"name": "遠い壁 1-29",
+			"chipImage": "void_01_29",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_00",
+			"name": "遠い壁 2-0",
+			"chipImage": "void_02_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_01",
+			"name": "遠い壁 2-1",
+			"chipImage": "void_02_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_02",
+			"name": "遠い壁 2-2",
+			"chipImage": "void_02_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_09",
+			"name": "遠い壁 2-9",
+			"chipImage": "void_02_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_10",
+			"name": "遠い壁 2-10",
+			"chipImage": "void_02_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_11",
+			"name": "遠い壁 2-11",
+			"chipImage": "void_02_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_16",
+			"name": "遠い壁 2-16",
+			"chipImage": "void_02_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_17",
+			"name": "遠い壁 2-17",
+			"chipImage": "void_02_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_18",
+			"name": "遠い壁 2-18",
+			"chipImage": "void_02_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_26",
+			"name": "遠い壁 2-26",
+			"chipImage": "void_02_26",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_27",
+			"name": "遠い壁 2-27",
+			"chipImage": "void_02_27",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_02_29",
+			"name": "遠い壁 2-29",
+			"chipImage": "void_02_29",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_00",
+			"name": "遠い壁 3-0",
+			"chipImage": "void_03_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_01",
+			"name": "遠い壁 3-1",
+			"chipImage": "void_03_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_02",
+			"name": "遠い壁 3-2",
+			"chipImage": "void_03_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_10",
+			"name": "遠い壁 3-10",
+			"chipImage": "void_03_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_11",
+			"name": "遠い壁 3-11",
+			"chipImage": "void_03_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_17",
+			"name": "遠い壁 3-17",
+			"chipImage": "void_03_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_18",
+			"name": "遠い壁 3-18",
+			"chipImage": "void_03_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_26",
+			"name": "遠い壁 3-26",
+			"chipImage": "void_03_26",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_27",
+			"name": "遠い壁 3-27",
+			"chipImage": "void_03_27",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_03_29",
+			"name": "遠い壁 3-29",
+			"chipImage": "void_03_29",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_04_00",
+			"name": "遠い壁 4-0",
+			"chipImage": "void_04_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_04_01",
+			"name": "遠い壁 4-1",
+			"chipImage": "void_04_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_04_17",
+			"name": "遠い壁 4-17",
+			"chipImage": "void_04_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_04_18",
+			"name": "遠い壁 4-18",
+			"chipImage": "void_04_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_05_01",
+			"name": "遠い壁 5-1",
+			"chipImage": "void_05_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_05_02",
+			"name": "遠い壁 5-2",
+			"chipImage": "void_05_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_05_18",
+			"name": "遠い壁 5-18",
+			"chipImage": "void_05_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_00",
+			"name": "遠い壁 6-0",
+			"chipImage": "void_06_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_01",
+			"name": "遠い壁 6-1",
+			"chipImage": "void_06_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_02",
+			"name": "遠い壁 6-2",
+			"chipImage": "void_06_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_03",
+			"name": "遠い壁 6-3",
+			"chipImage": "void_06_03",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_04",
+			"name": "遠い壁 6-4",
+			"chipImage": "void_06_04",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_05",
+			"name": "遠い壁 6-5",
+			"chipImage": "void_06_05",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_09",
+			"name": "遠い壁 6-9",
+			"chipImage": "void_06_09",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_10",
+			"name": "遠い壁 6-10",
+			"chipImage": "void_06_10",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_11",
+			"name": "遠い壁 6-11",
+			"chipImage": "void_06_11",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_12",
+			"name": "遠い壁 6-12",
+			"chipImage": "void_06_12",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_16",
+			"name": "遠い壁 6-16",
+			"chipImage": "void_06_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_17",
+			"name": "遠い壁 6-17",
+			"chipImage": "void_06_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_18",
+			"name": "遠い壁 6-18",
+			"chipImage": "void_06_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_19",
+			"name": "遠い壁 6-19",
+			"chipImage": "void_06_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_20",
+			"name": "遠い壁 6-20",
+			"chipImage": "void_06_20",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_21",
+			"name": "遠い壁 6-21",
+			"chipImage": "void_06_21",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_26",
+			"name": "遠い壁 6-26",
+			"chipImage": "void_06_26",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_27",
+			"name": "遠い壁 6-27",
+			"chipImage": "void_06_27",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_28",
+			"name": "遠い壁 6-28",
+			"chipImage": "void_06_28",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_06_29",
+			"name": "遠い壁 6-29",
+			"chipImage": "void_06_29",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_07_00",
+			"name": "遠い壁 7-0",
+			"chipImage": "void_07_00",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_07_01",
+			"name": "遠い壁 7-1",
+			"chipImage": "void_07_01",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_07_02",
+			"name": "遠い壁 7-2",
+			"chipImage": "void_07_02",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_07_16",
+			"name": "遠い壁 7-16",
+			"chipImage": "void_07_16",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_07_17",
+			"name": "遠い壁 7-17",
+			"chipImage": "void_07_17",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_07_18",
+			"name": "遠い壁 7-18",
+			"chipImage": "void_07_18",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "void_07_19",
+			"name": "遠い壁 7-19",
+			"chipImage": "void_07_19",
+			"collision": { "shape": "None" },
+			"strings": []
+		},
+		{
+			"id": "water_00_00",
+			"name": "水面 0-0",
+			"chipImage": "water_00_00",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		},
+		{
+			"id": "water_00_01",
+			"name": "水面 0-1",
+			"chipImage": "water_00_01",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		},
+		{
+			"id": "water_01_00",
+			"name": "水面 1-0",
+			"chipImage": "water_01_00",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		},
+		{
+			"id": "water_01_01",
+			"name": "水面 1-1",
+			"chipImage": "water_01_01",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		},
+		{
+			"id": "water_02_00",
+			"name": "水面 2-0",
+			"chipImage": "water_02_00",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		},
+		{
+			"id": "water_02_01",
+			"name": "水面 2-1",
+			"chipImage": "water_02_01",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		},
+		{
+			"id": "water_03_00",
+			"name": "水面 3-0",
+			"chipImage": "water_03_00",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		},
+		{
+			"id": "water_03_01",
+			"name": "水面 3-1",
+			"chipImage": "water_03_01",
+			"collision": { "shape": "None" },
+			"strings": ["water"]
+		}
+	]
+}

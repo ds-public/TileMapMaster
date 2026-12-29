@@ -1,0 +1,15 @@
+{
+	"type": "TilePalette",
+	"formatVersion": 1,
+	"name": "つた",
+	"memo": "この見本で使う色。暗い順",
+	"maxColors": 16,
+	"colors": [
+		{ "name": "Color000", "color": "#FF0C1C08" },
+		{ "name": "Color001", "color": "#FF1C3C0C" },
+		{ "name": "Color002", "color": "#FF34660F" },
+		{ "name": "Color003", "color": "#FF58941A" },
+		{ "name": "Color004", "color": "#FF86C82A" },
+		{ "name": "Color005", "color": "#FFC4F052" }
+	]
+}

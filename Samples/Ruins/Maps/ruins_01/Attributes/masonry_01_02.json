@@ -1,0 +1,9 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "石積み 1-2",
+	"memo": "床の下と壁に使う。4 マス四方で繰り返す（左から 1、上から 2）",
+	"chipImage": "masonry_01_02",
+	"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+	"strings": ["ground"]
+}

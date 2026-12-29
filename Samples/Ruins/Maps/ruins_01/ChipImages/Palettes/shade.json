@@ -1,0 +1,13 @@
+{
+	"type": "TilePalette",
+	"formatVersion": 1,
+	"name": "手前の影",
+	"memo": "この見本で使う色。暗い順",
+	"maxColors": 16,
+	"colors": [
+		{ "name": "Color000", "color": "#FF010302" },
+		{ "name": "Color001", "color": "#FF030806" },
+		{ "name": "Color002", "color": "#FF07120C" },
+		{ "name": "Color003", "color": "#FF0E2114" }
+	]
+}

@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "岩棚 4-0",
+	"memo": "滝を受ける棚。中の 4 マスは横に繰り返せる（左から 4、上から 0）",
+	"image": { "element": "shelf_04_00_0" }
+}

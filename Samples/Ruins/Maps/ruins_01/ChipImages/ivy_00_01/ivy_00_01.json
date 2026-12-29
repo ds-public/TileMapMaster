@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "つた 0-1",
+	"memo": "天井から下げる。縦に 4 マスで繰り返し、下に「つたの先」を置く（左から 0、上から 1）",
+	"image": { "element": "ivy_00_01_0" }
+}

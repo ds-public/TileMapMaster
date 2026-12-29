@@ -1,0 +1,8 @@
+{
+	"type": "TileMapProject",
+	"formatVersion": 1,
+	"displayName": "水没遺跡",
+	"memo": "緑の石の遺跡。384×216 px の画面で、奥から手前まで 5 段階の速さでスクロールする見本",
+	"savedAt": "2026-12-29T06:52:01Z",
+	"chipSize": 8
+}

@@ -38,7 +38,7 @@ $env:TILEMAPMASTER_PROJECT = "D:\Game\First"
 .\tmm.bat apply first_map --input Samples\Tutorial\Operations.json --message 最初の版 --json
 ```
 
-[見本の操作列](../Samples/Tutorial/Operations.json) は、絵、アニメーション、属性、レイヤー、配置をすべて含みます。新しいマップを作るときの雛形に使えます。操作は次の順に並べます。
+[見本の操作列](../Samples/Tutorial/Operations.json) は、絵、アニメーション、属性、レイヤー、配置をすべて含みます。新しいマップを作るときの雛形に使えます。大きな絵をチップに切り分けて並べる例は、見本 `Samples/Ruins` を作る `ai_temporary/tools/make_ruins.py` にあります。操作は次の順に並べます。
 
 1. `CreateChipImage` と `SetPixelMap` で絵を作る。必要なら `CreateElement` と `CreateAnimation` で動きを付ける。
 2. `SetChipImage` の `deployAnimation` で、ゲームで使うアニメーションを選ぶ。
@@ -104,6 +104,7 @@ $env:TILEMAPMASTER_PROJECT = "D:\Game\First"
 - 座標は左上が `(0, 0)`、Y は下向き。画面は 384×216 px が標準で、8 px のチップなら 48×27 マスにあたる。
 - 広い面は `FillRect`、形のある部分は `SetGrid` で書くと、意図を読み取りやすく、短くなる。
 - 遠景は `mode` を `Follow`、`factor` を 1 未満にする。雲などは `Auto` と `velocity` で流す。横に続けるには `repeat` の `x` を `true` にする。
+- 縦にもスクロールするマップでは、背景のレイヤーの高さを「画面の高さ＋縦に動く量×係数」以上にする。足りないと、端で途切れる。
 - 行き止まりや当たり判定だけの場所には、透明のチップ画像を使う属性を置く。
 
 ## 5. 失敗したとき

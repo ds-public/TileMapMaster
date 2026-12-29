@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "岩棚 2-1",
+	"memo": "滝を受ける棚。中の 4 マスは横に繰り返せる（左から 2、上から 1）",
+	"chipImage": "shelf_02_01"
+}

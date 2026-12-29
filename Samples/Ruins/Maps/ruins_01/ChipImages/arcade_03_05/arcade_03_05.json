@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "煉瓦のアーチ 3-5",
+	"memo": "開口の奥が見える壁。上下 2 段で、横に 15 マスで繰り返す（左から 3、上から 5）",
+	"image": { "element": "arcade_03_05_0" }
+}

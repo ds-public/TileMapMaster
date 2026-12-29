@@ -1,0 +1,15 @@
+{
+	"type": "TilePalette",
+	"formatVersion": 1,
+	"name": "滝",
+	"memo": "この見本で使う色。暗い順",
+	"maxColors": 16,
+	"colors": [
+		{ "name": "Color000", "color": "#FF0A2A2C" },
+		{ "name": "Color001", "color": "#FF114246" },
+		{ "name": "Color002", "color": "#FF1C6264" },
+		{ "name": "Color003", "color": "#FF2F8A86" },
+		{ "name": "Color004", "color": "#FF5DB8AE" },
+		{ "name": "Color005", "color": "#FFA8E6DA" }
+	]
+}

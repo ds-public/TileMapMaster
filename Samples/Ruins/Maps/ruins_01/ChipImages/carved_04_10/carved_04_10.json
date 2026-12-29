@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "彫り込みのある柱 4-10",
+	"memo": "「柱」と同じ大きさで、中ほどだけが違う（左から 4、上から 10）",
+	"image": { "element": "carved_04_10_0" }
+}

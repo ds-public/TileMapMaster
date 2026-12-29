@@ -1,0 +1,16 @@
+{
+	"type": "TilePalette",
+	"formatVersion": 1,
+	"name": "遠い遺跡",
+	"memo": "この見本で使う色。暗い順",
+	"maxColors": 16,
+	"colors": [
+		{ "name": "Color000", "color": "#FF050B0A" },
+		{ "name": "Color001", "color": "#FF08130F" },
+		{ "name": "Color002", "color": "#FF0D1F16" },
+		{ "name": "Color003", "color": "#FF14301F" },
+		{ "name": "Color004", "color": "#FF1D432A" },
+		{ "name": "Color005", "color": "#FF295A38" },
+		{ "name": "Color006", "color": "#FF3B7348" }
+	]
+}

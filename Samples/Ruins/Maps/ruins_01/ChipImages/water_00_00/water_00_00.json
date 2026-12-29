@@ -1,0 +1,8 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "水面 0-0",
+	"memo": "画面の下の端の水。横に 4 マスで繰り返す（左から 0、上から 0）",
+	"image": { "element": "water_00_00_0" },
+	"deployAnimation": "loop"
+}

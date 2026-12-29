@@ -1,0 +1,9 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "石の床 3-0",
+	"memo": "歩ける床の表面。横に 8 マスで繰り返し、下に「石積み」を置く（左から 3、上から 0）",
+	"chipImage": "floor_03_00",
+	"collision": { "shape": "Rectangle", "x": 0, "y": 0, "width": 8, "height": 8 },
+	"strings": ["ground"]
+}

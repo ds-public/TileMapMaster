@@ -1,0 +1,8 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "水面 1-0",
+	"memo": "画面の下の端の水。横に 4 マスで繰り返す（左から 1、上から 0）",
+	"chipImage": "water_01_00",
+	"strings": ["water"]
+}

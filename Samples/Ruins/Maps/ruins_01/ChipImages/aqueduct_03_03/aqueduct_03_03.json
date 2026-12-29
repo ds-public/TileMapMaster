@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "水道橋 3-3",
+	"memo": "遠くの橋。横に 4 マスで繰り返す（左から 3、上から 3）",
+	"image": { "element": "aqueduct_03_03_0" }
+}

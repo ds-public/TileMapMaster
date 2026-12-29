@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "折れた柱の上 0-7",
+	"memo": "天井から下がる側。下の端が折れている（左から 0、上から 7）",
+	"chipImage": "hanging_00_07"
+}

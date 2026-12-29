@@ -1,0 +1,4704 @@
+{
+	"type": "RuntimeChipImages",
+	"formatVersion": 1,
+	"atlas": { "image": "ChipImages.png", "width": 240, "height": 240, "sizeMode": "MultipleOf8" },
+	"regions": [
+		{ "id": "aqueduct_00_00/aqueduct_00_00_0", "x": 1, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_00_01/aqueduct_00_01_0", "x": 11, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_00_02/aqueduct_00_02_0", "x": 21, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_00_03/aqueduct_00_03_0", "x": 31, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_00_04/aqueduct_00_04_0", "x": 41, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_01_00/aqueduct_01_00_0", "x": 51, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_01_01/aqueduct_01_01_0", "x": 61, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_02_00/aqueduct_02_00_0", "x": 71, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_02_01/aqueduct_02_01_0", "x": 81, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_03_00/aqueduct_03_00_0", "x": 91, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_03_01/aqueduct_03_01_0", "x": 101, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_03_02/aqueduct_03_02_0", "x": 111, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_03_03/aqueduct_03_03_0", "x": 121, "y": 1, "width": 8, "height": 8 },
+		{ "id": "aqueduct_03_04/aqueduct_03_04_0", "x": 131, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_00_00/arcade_00_00_0", "x": 141, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_00_01/arcade_00_01_0", "x": 151, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_00_02/arcade_00_02_0", "x": 161, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_00_03/arcade_00_03_0", "x": 171, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_00_22/arcade_00_22_0", "x": 181, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_00_23/arcade_00_23_0", "x": 191, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_01_00/arcade_01_00_0", "x": 201, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_01_01/arcade_01_01_0", "x": 211, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_01_02/arcade_01_02_0", "x": 221, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_01_03/arcade_01_03_0", "x": 231, "y": 1, "width": 8, "height": 8 },
+		{ "id": "arcade_01_22/arcade_01_22_0", "x": 1, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_01_23/arcade_01_23_0", "x": 11, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_00/arcade_02_00_0", "x": 21, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_01/arcade_02_01_0", "x": 31, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_02/arcade_02_02_0", "x": 41, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_03/arcade_02_03_0", "x": 51, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_05/arcade_02_05_0", "x": 61, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_06/arcade_02_06_0", "x": 71, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_07/arcade_02_07_0", "x": 81, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_08/arcade_02_08_0", "x": 91, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_09/arcade_02_09_0", "x": 101, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_10/arcade_02_10_0", "x": 111, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_11/arcade_02_11_0", "x": 121, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_12/arcade_02_12_0", "x": 131, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_22/arcade_02_22_0", "x": 141, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_02_23/arcade_02_23_0", "x": 151, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_00/arcade_03_00_0", "x": 161, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_01/arcade_03_01_0", "x": 171, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_02/arcade_03_02_0", "x": 181, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_03/arcade_03_03_0", "x": 191, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_04/arcade_03_04_0", "x": 201, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_05/arcade_03_05_0", "x": 211, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_06/arcade_03_06_0", "x": 221, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_07/arcade_03_07_0", "x": 231, "y": 11, "width": 8, "height": 8 },
+		{ "id": "arcade_03_08/arcade_03_08_0", "x": 1, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_03_09/arcade_03_09_0", "x": 11, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_03_10/arcade_03_10_0", "x": 21, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_03_11/arcade_03_11_0", "x": 31, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_03_12/arcade_03_12_0", "x": 41, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_03_22/arcade_03_22_0", "x": 51, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_03_23/arcade_03_23_0", "x": 61, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_04_03/arcade_04_03_0", "x": 71, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_04_04/arcade_04_04_0", "x": 81, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_04_05/arcade_04_05_0", "x": 91, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_04_22/arcade_04_22_0", "x": 101, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_04_23/arcade_04_23_0", "x": 111, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_05_03/arcade_05_03_0", "x": 121, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_05_04/arcade_05_04_0", "x": 131, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_05_22/arcade_05_22_0", "x": 141, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_05_23/arcade_05_23_0", "x": 151, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_06_02/arcade_06_02_0", "x": 161, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_06_03/arcade_06_03_0", "x": 171, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_06_04/arcade_06_04_0", "x": 181, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_06_22/arcade_06_22_0", "x": 191, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_06_23/arcade_06_23_0", "x": 201, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_07_02/arcade_07_02_0", "x": 211, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_07_03/arcade_07_03_0", "x": 221, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_07_04/arcade_07_04_0", "x": 231, "y": 21, "width": 8, "height": 8 },
+		{ "id": "arcade_07_22/arcade_07_22_0", "x": 1, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_07_23/arcade_07_23_0", "x": 11, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_08_02/arcade_08_02_0", "x": 21, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_08_03/arcade_08_03_0", "x": 31, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_08_04/arcade_08_04_0", "x": 41, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_08_22/arcade_08_22_0", "x": 51, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_08_23/arcade_08_23_0", "x": 61, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_09_03/arcade_09_03_0", "x": 71, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_09_04/arcade_09_04_0", "x": 81, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_09_22/arcade_09_22_0", "x": 91, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_09_23/arcade_09_23_0", "x": 101, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_10_03/arcade_10_03_0", "x": 111, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_10_04/arcade_10_04_0", "x": 121, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_10_05/arcade_10_05_0", "x": 131, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_10_22/arcade_10_22_0", "x": 141, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_10_23/arcade_10_23_0", "x": 151, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_04/arcade_11_04_0", "x": 161, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_05/arcade_11_05_0", "x": 171, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_06/arcade_11_06_0", "x": 181, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_07/arcade_11_07_0", "x": 191, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_08/arcade_11_08_0", "x": 201, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_09/arcade_11_09_0", "x": 211, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_10/arcade_11_10_0", "x": 221, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_11/arcade_11_11_0", "x": 231, "y": 31, "width": 8, "height": 8 },
+		{ "id": "arcade_11_12/arcade_11_12_0", "x": 1, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_11_22/arcade_11_22_0", "x": 11, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_11_23/arcade_11_23_0", "x": 21, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_05/arcade_12_05_0", "x": 31, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_06/arcade_12_06_0", "x": 41, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_07/arcade_12_07_0", "x": 51, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_08/arcade_12_08_0", "x": 61, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_09/arcade_12_09_0", "x": 71, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_10/arcade_12_10_0", "x": 81, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_11/arcade_12_11_0", "x": 91, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_12/arcade_12_12_0", "x": 101, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_22/arcade_12_22_0", "x": 111, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_12_23/arcade_12_23_0", "x": 121, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_13_22/arcade_13_22_0", "x": 131, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_13_23/arcade_13_23_0", "x": 141, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_14_22/arcade_14_22_0", "x": 151, "y": 41, "width": 8, "height": 8 },
+		{ "id": "arcade_14_23/arcade_14_23_0", "x": 161, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_00_00/canopy_00_00_0", "x": 171, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_00_01/canopy_00_01_0", "x": 181, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_01_00/canopy_01_00_0", "x": 191, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_01_01/canopy_01_01_0", "x": 201, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_01_02/canopy_01_02_0", "x": 211, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_02_00/canopy_02_00_0", "x": 221, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_02_01/canopy_02_01_0", "x": 231, "y": 41, "width": 8, "height": 8 },
+		{ "id": "canopy_02_02/canopy_02_02_0", "x": 1, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_02_03/canopy_02_03_0", "x": 11, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_02_04/canopy_02_04_0", "x": 21, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_03_00/canopy_03_00_0", "x": 31, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_03_01/canopy_03_01_0", "x": 41, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_03_02/canopy_03_02_0", "x": 51, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_03_03/canopy_03_03_0", "x": 61, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_04_00/canopy_04_00_0", "x": 71, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_04_01/canopy_04_01_0", "x": 81, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_04_02/canopy_04_02_0", "x": 91, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_04_03/canopy_04_03_0", "x": 101, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_05_00/canopy_05_00_0", "x": 111, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_05_01/canopy_05_01_0", "x": 121, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_05_02/canopy_05_02_0", "x": 131, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_05_03/canopy_05_03_0", "x": 141, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_05_04/canopy_05_04_0", "x": 151, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_06_00/canopy_06_00_0", "x": 161, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_06_01/canopy_06_01_0", "x": 171, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_06_02/canopy_06_02_0", "x": 181, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_06_03/canopy_06_03_0", "x": 191, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_06_04/canopy_06_04_0", "x": 201, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_07_00/canopy_07_00_0", "x": 211, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_07_01/canopy_07_01_0", "x": 221, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_07_02/canopy_07_02_0", "x": 231, "y": 51, "width": 8, "height": 8 },
+		{ "id": "canopy_08_00/canopy_08_00_0", "x": 1, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_08_01/canopy_08_01_0", "x": 11, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_09_00/canopy_09_00_0", "x": 21, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_09_01/canopy_09_01_0", "x": 31, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_10_00/canopy_10_00_0", "x": 41, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_11_00/canopy_11_00_0", "x": 51, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_11_01/canopy_11_01_0", "x": 61, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_11_02/canopy_11_02_0", "x": 71, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_12_00/canopy_12_00_0", "x": 81, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_12_01/canopy_12_01_0", "x": 91, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_12_02/canopy_12_02_0", "x": 101, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_12_03/canopy_12_03_0", "x": 111, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_13_00/canopy_13_00_0", "x": 121, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_13_01/canopy_13_01_0", "x": 131, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_14_00/canopy_14_00_0", "x": 141, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_14_01/canopy_14_01_0", "x": 151, "y": 61, "width": 8, "height": 8 },
+		{ "id": "canopy_15_00/canopy_15_00_0", "x": 161, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_00_08/carved_00_08_0", "x": 171, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_00_09/carved_00_09_0", "x": 181, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_00_10/carved_00_10_0", "x": 191, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_00_11/carved_00_11_0", "x": 201, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_00_12/carved_00_12_0", "x": 211, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_00_13/carved_00_13_0", "x": 221, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_01_08/carved_01_08_0", "x": 231, "y": 61, "width": 8, "height": 8 },
+		{ "id": "carved_01_09/carved_01_09_0", "x": 1, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_01_10/carved_01_10_0", "x": 11, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_01_11/carved_01_11_0", "x": 21, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_01_12/carved_01_12_0", "x": 31, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_01_13/carved_01_13_0", "x": 41, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_02_08/carved_02_08_0", "x": 51, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_02_09/carved_02_09_0", "x": 61, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_02_10/carved_02_10_0", "x": 71, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_02_11/carved_02_11_0", "x": 81, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_02_12/carved_02_12_0", "x": 91, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_02_13/carved_02_13_0", "x": 101, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_03_08/carved_03_08_0", "x": 111, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_03_09/carved_03_09_0", "x": 121, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_03_10/carved_03_10_0", "x": 131, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_03_11/carved_03_11_0", "x": 141, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_03_12/carved_03_12_0", "x": 151, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_03_13/carved_03_13_0", "x": 161, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_04_08/carved_04_08_0", "x": 171, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_04_09/carved_04_09_0", "x": 181, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_04_10/carved_04_10_0", "x": 191, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_04_11/carved_04_11_0", "x": 201, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_04_12/carved_04_12_0", "x": 211, "y": 71, "width": 8, "height": 8 },
+		{ "id": "carved_04_13/carved_04_13_0", "x": 221, "y": 71, "width": 8, "height": 8 },
+		{ "id": "chain_00_00/chain_00_00_0", "x": 231, "y": 71, "width": 8, "height": 8 },
+		{ "id": "chain_00_01/chain_00_01_0", "x": 1, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_00_00/fall_00_00_0", "x": 11, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_00_00/fall_00_00_1", "x": 21, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_00_00/fall_00_00_2", "x": 31, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_00_00/fall_00_00_3", "x": 41, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_01_00/fall_01_00_0", "x": 51, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_01_00/fall_01_00_1", "x": 61, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_01_00/fall_01_00_2", "x": 71, "y": 81, "width": 8, "height": 8 },
+		{ "id": "fall_01_00/fall_01_00_3", "x": 81, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_00_00/floor_00_00_0", "x": 91, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_00_01/floor_00_01_0", "x": 101, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_01_00/floor_01_00_0", "x": 111, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_01_01/floor_01_01_0", "x": 121, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_02_00/floor_02_00_0", "x": 131, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_02_01/floor_02_01_0", "x": 141, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_03_00/floor_03_00_0", "x": 151, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_03_01/floor_03_01_0", "x": 161, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_04_00/floor_04_00_0", "x": 171, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_04_01/floor_04_01_0", "x": 181, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_05_00/floor_05_00_0", "x": 191, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_05_01/floor_05_01_0", "x": 201, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_06_00/floor_06_00_0", "x": 211, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_06_01/floor_06_01_0", "x": 221, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_07_00/floor_07_00_0", "x": 231, "y": 81, "width": 8, "height": 8 },
+		{ "id": "floor_07_01/floor_07_01_0", "x": 1, "y": 91, "width": 8, "height": 8 },
+		{ "id": "hanging_00_07/hanging_00_07_0", "x": 11, "y": 91, "width": 8, "height": 8 },
+		{ "id": "hanging_01_07/hanging_01_07_0", "x": 21, "y": 91, "width": 8, "height": 8 },
+		{ "id": "hanging_01_08/hanging_01_08_0", "x": 31, "y": 91, "width": 8, "height": 8 },
+		{ "id": "hanging_02_08/hanging_02_08_0", "x": 41, "y": 91, "width": 8, "height": 8 },
+		{ "id": "hanging_03_08/hanging_03_08_0", "x": 51, "y": 91, "width": 8, "height": 8 },
+		{ "id": "hanging_04_07/hanging_04_07_0", "x": 61, "y": 91, "width": 8, "height": 8 },
+		{ "id": "hanging_04_08/hanging_04_08_0", "x": 71, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_00_00/ivy_00_00_0", "x": 81, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_00_01/ivy_00_01_0", "x": 91, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_00_02/ivy_00_02_0", "x": 101, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_00_03/ivy_00_03_0", "x": 111, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_01_00/ivy_01_00_0", "x": 121, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_01_01/ivy_01_01_0", "x": 131, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_01_02/ivy_01_02_0", "x": 141, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_01_03/ivy_01_03_0", "x": 151, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_end_00_00/ivy_end_00_00_0", "x": 161, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_end_01_00/ivy_end_01_00_0", "x": 171, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ivy_end_01_01/ivy_end_01_01_0", "x": 181, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ledge_00_00/ledge_00_00_0", "x": 191, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ledge_00_01/ledge_00_01_0", "x": 201, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ledge_01_00/ledge_01_00_0", "x": 211, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ledge_01_01/ledge_01_01_0", "x": 221, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ledge_02_00/ledge_02_00_0", "x": 231, "y": 91, "width": 8, "height": 8 },
+		{ "id": "ledge_02_01/ledge_02_01_0", "x": 1, "y": 101, "width": 8, "height": 8 },
+		{ "id": "ledge_03_00/ledge_03_00_0", "x": 11, "y": 101, "width": 8, "height": 8 },
+		{ "id": "ledge_03_01/ledge_03_01_0", "x": 21, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_00_00/masonry_00_00_0", "x": 31, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_00_01/masonry_00_01_0", "x": 41, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_00_02/masonry_00_02_0", "x": 51, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_00_03/masonry_00_03_0", "x": 61, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_01_00/masonry_01_00_0", "x": 71, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_01_01/masonry_01_01_0", "x": 81, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_01_02/masonry_01_02_0", "x": 91, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_01_03/masonry_01_03_0", "x": 101, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_02_00/masonry_02_00_0", "x": 111, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_02_01/masonry_02_01_0", "x": 121, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_02_02/masonry_02_02_0", "x": 131, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_02_03/masonry_02_03_0", "x": 141, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_03_00/masonry_03_00_0", "x": 151, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_03_01/masonry_03_01_0", "x": 161, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_03_02/masonry_03_02_0", "x": 171, "y": 101, "width": 8, "height": 8 },
+		{ "id": "masonry_03_03/masonry_03_03_0", "x": 181, "y": 101, "width": 8, "height": 8 },
+		{ "id": "pillar_00_00/pillar_00_00_0", "x": 191, "y": 101, "width": 8, "height": 8 },
+		{ "id": "pillar_00_01/pillar_00_01_0", "x": 201, "y": 101, "width": 8, "height": 8 },
+		{ "id": "pillar_00_02/pillar_00_02_0", "x": 211, "y": 101, "width": 8, "height": 8 },
+		{ "id": "pillar_00_03/pillar_00_03_0", "x": 221, "y": 101, "width": 8, "height": 8 },
+		{ "id": "pillar_00_04/pillar_00_04_0", "x": 231, "y": 101, "width": 8, "height": 8 },
+		{ "id": "pillar_00_05/pillar_00_05_0", "x": 1, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_06/pillar_00_06_0", "x": 11, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_07/pillar_00_07_0", "x": 21, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_08/pillar_00_08_0", "x": 31, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_09/pillar_00_09_0", "x": 41, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_10/pillar_00_10_0", "x": 51, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_11/pillar_00_11_0", "x": 61, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_12/pillar_00_12_0", "x": 71, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_13/pillar_00_13_0", "x": 81, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_14/pillar_00_14_0", "x": 91, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_15/pillar_00_15_0", "x": 101, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_16/pillar_00_16_0", "x": 111, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_17/pillar_00_17_0", "x": 121, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_18/pillar_00_18_0", "x": 131, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_19/pillar_00_19_0", "x": 141, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_00_20/pillar_00_20_0", "x": 151, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_00/pillar_01_00_0", "x": 161, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_01/pillar_01_01_0", "x": 171, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_02/pillar_01_02_0", "x": 181, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_03/pillar_01_03_0", "x": 191, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_04/pillar_01_04_0", "x": 201, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_05/pillar_01_05_0", "x": 211, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_06/pillar_01_06_0", "x": 221, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_07/pillar_01_07_0", "x": 231, "y": 111, "width": 8, "height": 8 },
+		{ "id": "pillar_01_08/pillar_01_08_0", "x": 1, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_09/pillar_01_09_0", "x": 11, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_10/pillar_01_10_0", "x": 21, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_11/pillar_01_11_0", "x": 31, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_12/pillar_01_12_0", "x": 41, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_13/pillar_01_13_0", "x": 51, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_14/pillar_01_14_0", "x": 61, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_15/pillar_01_15_0", "x": 71, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_16/pillar_01_16_0", "x": 81, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_17/pillar_01_17_0", "x": 91, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_18/pillar_01_18_0", "x": 101, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_19/pillar_01_19_0", "x": 111, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_01_20/pillar_01_20_0", "x": 121, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_00/pillar_02_00_0", "x": 131, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_01/pillar_02_01_0", "x": 141, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_02/pillar_02_02_0", "x": 151, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_03/pillar_02_03_0", "x": 161, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_04/pillar_02_04_0", "x": 171, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_05/pillar_02_05_0", "x": 181, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_06/pillar_02_06_0", "x": 191, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_07/pillar_02_07_0", "x": 201, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_08/pillar_02_08_0", "x": 211, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_09/pillar_02_09_0", "x": 221, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_10/pillar_02_10_0", "x": 231, "y": 121, "width": 8, "height": 8 },
+		{ "id": "pillar_02_11/pillar_02_11_0", "x": 1, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_12/pillar_02_12_0", "x": 11, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_13/pillar_02_13_0", "x": 21, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_14/pillar_02_14_0", "x": 31, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_15/pillar_02_15_0", "x": 41, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_16/pillar_02_16_0", "x": 51, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_17/pillar_02_17_0", "x": 61, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_18/pillar_02_18_0", "x": 71, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_19/pillar_02_19_0", "x": 81, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_02_20/pillar_02_20_0", "x": 91, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_00/pillar_03_00_0", "x": 101, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_01/pillar_03_01_0", "x": 111, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_02/pillar_03_02_0", "x": 121, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_03/pillar_03_03_0", "x": 131, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_04/pillar_03_04_0", "x": 141, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_05/pillar_03_05_0", "x": 151, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_06/pillar_03_06_0", "x": 161, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_07/pillar_03_07_0", "x": 171, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_08/pillar_03_08_0", "x": 181, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_09/pillar_03_09_0", "x": 191, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_10/pillar_03_10_0", "x": 201, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_11/pillar_03_11_0", "x": 211, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_12/pillar_03_12_0", "x": 221, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_13/pillar_03_13_0", "x": 231, "y": 131, "width": 8, "height": 8 },
+		{ "id": "pillar_03_14/pillar_03_14_0", "x": 1, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_03_15/pillar_03_15_0", "x": 11, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_03_16/pillar_03_16_0", "x": 21, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_03_17/pillar_03_17_0", "x": 31, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_03_18/pillar_03_18_0", "x": 41, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_03_19/pillar_03_19_0", "x": 51, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_03_20/pillar_03_20_0", "x": 61, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_00/pillar_04_00_0", "x": 71, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_01/pillar_04_01_0", "x": 81, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_02/pillar_04_02_0", "x": 91, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_03/pillar_04_03_0", "x": 101, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_04/pillar_04_04_0", "x": 111, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_05/pillar_04_05_0", "x": 121, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_06/pillar_04_06_0", "x": 131, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_07/pillar_04_07_0", "x": 141, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_08/pillar_04_08_0", "x": 151, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_09/pillar_04_09_0", "x": 161, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_10/pillar_04_10_0", "x": 171, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_11/pillar_04_11_0", "x": 181, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_12/pillar_04_12_0", "x": 191, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_13/pillar_04_13_0", "x": 201, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_14/pillar_04_14_0", "x": 211, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_15/pillar_04_15_0", "x": 221, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_16/pillar_04_16_0", "x": 231, "y": 141, "width": 8, "height": 8 },
+		{ "id": "pillar_04_17/pillar_04_17_0", "x": 1, "y": 151, "width": 8, "height": 8 },
+		{ "id": "pillar_04_18/pillar_04_18_0", "x": 11, "y": 151, "width": 8, "height": 8 },
+		{ "id": "pillar_04_19/pillar_04_19_0", "x": 21, "y": 151, "width": 8, "height": 8 },
+		{ "id": "pillar_04_20/pillar_04_20_0", "x": 31, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_00_00/prop_00_00_0", "x": 41, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_00_01/prop_00_01_0", "x": 51, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_01_00/prop_01_00_0", "x": 61, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_01_01/prop_01_01_0", "x": 71, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_02_00/prop_02_00_0", "x": 81, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_02_01/prop_02_01_0", "x": 91, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_03_00/prop_03_00_0", "x": 101, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_03_01/prop_03_01_0", "x": 111, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_04_00/prop_04_00_0", "x": 121, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_04_01/prop_04_01_0", "x": 131, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_05_00/prop_05_00_0", "x": 141, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_05_01/prop_05_01_0", "x": 151, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_06_00/prop_06_00_0", "x": 161, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_06_01/prop_06_01_0", "x": 171, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_07_00/prop_07_00_0", "x": 181, "y": 151, "width": 8, "height": 8 },
+		{ "id": "prop_07_01/prop_07_01_0", "x": 191, "y": 151, "width": 8, "height": 8 },
+		{ "id": "shelf_00_00/shelf_00_00_0", "x": 201, "y": 151, "width": 8, "height": 8 },
+		{ "id": "shelf_00_01/shelf_00_01_0", "x": 211, "y": 151, "width": 8, "height": 8 },
+		{ "id": "shelf_01_00/shelf_01_00_0", "x": 221, "y": 151, "width": 8, "height": 8 },
+		{ "id": "shelf_01_01/shelf_01_01_0", "x": 231, "y": 151, "width": 8, "height": 8 },
+		{ "id": "shelf_02_00/shelf_02_00_0", "x": 1, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_02_01/shelf_02_01_0", "x": 11, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_02_02/shelf_02_02_0", "x": 21, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_03_00/shelf_03_00_0", "x": 31, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_03_01/shelf_03_01_0", "x": 41, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_03_02/shelf_03_02_0", "x": 51, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_04_00/shelf_04_00_0", "x": 61, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_04_01/shelf_04_01_0", "x": 71, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_04_02/shelf_04_02_0", "x": 81, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_05_00/shelf_05_00_0", "x": 91, "y": 161, "width": 8, "height": 8 },
+		{ "id": "shelf_05_01/shelf_05_01_0", "x": 101, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_00_00/splash_00_00_0", "x": 111, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_00_00/splash_00_00_1", "x": 121, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_00_00/splash_00_00_2", "x": 131, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_00_00/splash_00_00_3", "x": 141, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_01_00/splash_01_00_0", "x": 151, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_01_00/splash_01_00_1", "x": 161, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_01_00/splash_01_00_2", "x": 171, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_01_00/splash_01_00_3", "x": 181, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_02_00/splash_02_00_0", "x": 191, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_02_00/splash_02_00_1", "x": 201, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_02_00/splash_02_00_2", "x": 211, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_02_00/splash_02_00_3", "x": 221, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_03_00/splash_03_00_0", "x": 231, "y": 161, "width": 8, "height": 8 },
+		{ "id": "splash_03_00/splash_03_00_1", "x": 1, "y": 171, "width": 8, "height": 8 },
+		{ "id": "splash_03_00/splash_03_00_2", "x": 11, "y": 171, "width": 8, "height": 8 },
+		{ "id": "splash_03_00/splash_03_00_3", "x": 21, "y": 171, "width": 8, "height": 8 },
+		{ "id": "stump_00_00/stump_00_00_0", "x": 31, "y": 171, "width": 8, "height": 8 },
+		{ "id": "stump_01_00/stump_01_00_0", "x": 41, "y": 171, "width": 8, "height": 8 },
+		{ "id": "stump_01_01/stump_01_01_0", "x": 51, "y": 171, "width": 8, "height": 8 },
+		{ "id": "stump_02_01/stump_02_01_0", "x": 61, "y": 171, "width": 8, "height": 8 },
+		{ "id": "stump_03_00/stump_03_00_0", "x": 71, "y": 171, "width": 8, "height": 8 },
+		{ "id": "stump_03_01/stump_03_01_0", "x": 81, "y": 171, "width": 8, "height": 8 },
+		{ "id": "stump_04_00/stump_04_00_0", "x": 91, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_00_00/torch_00_00_0", "x": 101, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_00_01/torch_00_01_0", "x": 111, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_00_02/torch_00_02_0", "x": 121, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_00_03/torch_00_03_0", "x": 131, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_00_04/torch_00_04_0", "x": 141, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_00/torch_01_00_0", "x": 151, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_00/torch_01_00_1", "x": 161, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_00/torch_01_00_2", "x": 171, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_00/torch_01_00_3", "x": 181, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_01/torch_01_01_0", "x": 191, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_01/torch_01_01_1", "x": 201, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_01/torch_01_01_2", "x": 211, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_01/torch_01_01_3", "x": 221, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_02/torch_01_02_0", "x": 231, "y": 171, "width": 8, "height": 8 },
+		{ "id": "torch_01_02/torch_01_02_1", "x": 1, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_01_02/torch_01_02_2", "x": 11, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_01_02/torch_01_02_3", "x": 21, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_01_03/torch_01_03_0", "x": 31, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_01_04/torch_01_04_0", "x": 41, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_00/torch_02_00_0", "x": 51, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_00/torch_02_00_1", "x": 61, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_00/torch_02_00_2", "x": 71, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_00/torch_02_00_3", "x": 81, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_01/torch_02_01_0", "x": 91, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_01/torch_02_01_1", "x": 101, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_01/torch_02_01_2", "x": 111, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_01/torch_02_01_3", "x": 121, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_02/torch_02_02_0", "x": 131, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_02/torch_02_02_1", "x": 141, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_02/torch_02_02_2", "x": 151, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_02/torch_02_02_3", "x": 161, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_03/torch_02_03_0", "x": 171, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_03/torch_02_03_1", "x": 181, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_03/torch_02_03_2", "x": 191, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_03/torch_02_03_3", "x": 201, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_02_04/torch_02_04_0", "x": 211, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_03_00/torch_03_00_0", "x": 221, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_03_01/torch_03_01_0", "x": 231, "y": 181, "width": 8, "height": 8 },
+		{ "id": "torch_03_01/torch_03_01_1", "x": 1, "y": 191, "width": 8, "height": 8 },
+		{ "id": "torch_03_01/torch_03_01_2", "x": 11, "y": 191, "width": 8, "height": 8 },
+		{ "id": "torch_03_01/torch_03_01_3", "x": 21, "y": 191, "width": 8, "height": 8 },
+		{ "id": "torch_03_02/torch_03_02_0", "x": 31, "y": 191, "width": 8, "height": 8 },
+		{ "id": "torch_03_02/torch_03_02_1", "x": 41, "y": 191, "width": 8, "height": 8 },
+		{ "id": "torch_03_02/torch_03_02_2", "x": 51, "y": 191, "width": 8, "height": 8 },
+		{ "id": "torch_03_02/torch_03_02_3", "x": 61, "y": 191, "width": 8, "height": 8 },
+		{ "id": "tuft_00_00/tuft_00_00_0", "x": 71, "y": 191, "width": 8, "height": 8 },
+		{ "id": "tuft_01_00/tuft_01_00_0", "x": 81, "y": 191, "width": 8, "height": 8 },
+		{ "id": "tuft_02_00/tuft_02_00_0", "x": 91, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_00_00/void_00_00_0", "x": 101, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_00_01/void_00_01_0", "x": 111, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_00_02/void_00_02_0", "x": 121, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_00_16/void_00_16_0", "x": 131, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_00_17/void_00_17_0", "x": 141, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_00_18/void_00_18_0", "x": 151, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_00_19/void_00_19_0", "x": 161, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_00/void_01_00_0", "x": 171, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_01/void_01_01_0", "x": 181, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_02/void_01_02_0", "x": 191, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_03/void_01_03_0", "x": 201, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_04/void_01_04_0", "x": 211, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_09/void_01_09_0", "x": 221, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_10/void_01_10_0", "x": 231, "y": 191, "width": 8, "height": 8 },
+		{ "id": "void_01_11/void_01_11_0", "x": 1, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_16/void_01_16_0", "x": 11, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_17/void_01_17_0", "x": 21, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_18/void_01_18_0", "x": 31, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_19/void_01_19_0", "x": 41, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_20/void_01_20_0", "x": 51, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_26/void_01_26_0", "x": 61, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_27/void_01_27_0", "x": 71, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_28/void_01_28_0", "x": 81, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_01_29/void_01_29_0", "x": 91, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_00/void_02_00_0", "x": 101, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_01/void_02_01_0", "x": 111, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_02/void_02_02_0", "x": 121, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_09/void_02_09_0", "x": 131, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_10/void_02_10_0", "x": 141, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_11/void_02_11_0", "x": 151, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_16/void_02_16_0", "x": 161, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_17/void_02_17_0", "x": 171, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_18/void_02_18_0", "x": 181, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_26/void_02_26_0", "x": 191, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_27/void_02_27_0", "x": 201, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_02_29/void_02_29_0", "x": 211, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_03_00/void_03_00_0", "x": 221, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_03_01/void_03_01_0", "x": 231, "y": 201, "width": 8, "height": 8 },
+		{ "id": "void_03_02/void_03_02_0", "x": 1, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_03_17/void_03_17_0", "x": 11, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_03_18/void_03_18_0", "x": 21, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_04_00/void_04_00_0", "x": 31, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_04_01/void_04_01_0", "x": 41, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_04_17/void_04_17_0", "x": 51, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_05_01/void_05_01_0", "x": 61, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_05_18/void_05_18_0", "x": 71, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_00/void_06_00_0", "x": 81, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_01/void_06_01_0", "x": 91, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_02/void_06_02_0", "x": 101, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_03/void_06_03_0", "x": 111, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_05/void_06_05_0", "x": 121, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_09/void_06_09_0", "x": 131, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_11/void_06_11_0", "x": 141, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_17/void_06_17_0", "x": 151, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_18/void_06_18_0", "x": 161, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_19/void_06_19_0", "x": 171, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_20/void_06_20_0", "x": 181, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_21/void_06_21_0", "x": 191, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_26/void_06_26_0", "x": 201, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_27/void_06_27_0", "x": 211, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_28/void_06_28_0", "x": 221, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_06_29/void_06_29_0", "x": 231, "y": 211, "width": 8, "height": 8 },
+		{ "id": "void_07_00/void_07_00_0", "x": 1, "y": 221, "width": 8, "height": 8 },
+		{ "id": "void_07_01/void_07_01_0", "x": 11, "y": 221, "width": 8, "height": 8 },
+		{ "id": "void_07_02/void_07_02_0", "x": 21, "y": 221, "width": 8, "height": 8 },
+		{ "id": "void_07_16/void_07_16_0", "x": 31, "y": 221, "width": 8, "height": 8 },
+		{ "id": "void_07_17/void_07_17_0", "x": 41, "y": 221, "width": 8, "height": 8 },
+		{ "id": "void_07_18/void_07_18_0", "x": 51, "y": 221, "width": 8, "height": 8 },
+		{ "id": "void_07_19/void_07_19_0", "x": 61, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_00/water_00_00_0", "x": 71, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_00/water_00_00_1", "x": 81, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_00/water_00_00_2", "x": 91, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_00/water_00_00_3", "x": 101, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_01/water_00_01_0", "x": 111, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_01/water_00_01_1", "x": 121, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_01/water_00_01_2", "x": 131, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_00_01/water_00_01_3", "x": 141, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_00/water_01_00_0", "x": 151, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_00/water_01_00_1", "x": 161, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_00/water_01_00_2", "x": 171, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_00/water_01_00_3", "x": 181, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_01/water_01_01_0", "x": 191, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_01/water_01_01_1", "x": 201, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_01/water_01_01_2", "x": 211, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_01_01/water_01_01_3", "x": 221, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_02_00/water_02_00_0", "x": 231, "y": 221, "width": 8, "height": 8 },
+		{ "id": "water_02_00/water_02_00_1", "x": 1, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_02_00/water_02_00_2", "x": 11, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_02_00/water_02_00_3", "x": 21, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_02_01/water_02_01_0", "x": 31, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_02_01/water_02_01_1", "x": 41, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_02_01/water_02_01_2", "x": 51, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_02_01/water_02_01_3", "x": 61, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_00/water_03_00_0", "x": 71, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_00/water_03_00_1", "x": 81, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_00/water_03_00_2", "x": 91, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_00/water_03_00_3", "x": 101, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_01/water_03_01_0", "x": 111, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_01/water_03_01_1", "x": 121, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_01/water_03_01_2", "x": 131, "y": 231, "width": 8, "height": 8 },
+		{ "id": "water_03_01/water_03_01_3", "x": 141, "y": 231, "width": 8, "height": 8 }
+	],
+	"chipImages": [
+		{
+			"id": "aqueduct_00_00",
+			"name": "水道橋 0-0",
+			"region": "aqueduct_00_00/aqueduct_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_00_01",
+			"name": "水道橋 0-1",
+			"region": "aqueduct_00_01/aqueduct_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_00_02",
+			"name": "水道橋 0-2",
+			"region": "aqueduct_00_02/aqueduct_00_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_00_03",
+			"name": "水道橋 0-3",
+			"region": "aqueduct_00_03/aqueduct_00_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_00_04",
+			"name": "水道橋 0-4",
+			"region": "aqueduct_00_04/aqueduct_00_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_01_00",
+			"name": "水道橋 1-0",
+			"region": "aqueduct_01_00/aqueduct_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_01_01",
+			"name": "水道橋 1-1",
+			"region": "aqueduct_01_01/aqueduct_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF295A38",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_02_00",
+			"name": "水道橋 2-0",
+			"region": "aqueduct_02_00/aqueduct_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_02_01",
+			"name": "水道橋 2-1",
+			"region": "aqueduct_02_01/aqueduct_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1D432A",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_03_00",
+			"name": "水道橋 3-0",
+			"region": "aqueduct_03_00/aqueduct_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_03_01",
+			"name": "水道橋 3-1",
+			"region": "aqueduct_03_01/aqueduct_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_03_02",
+			"name": "水道橋 3-2",
+			"region": "aqueduct_03_02/aqueduct_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_03_03",
+			"name": "水道橋 3-3",
+			"region": "aqueduct_03_03/aqueduct_03_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "aqueduct_03_04",
+			"name": "水道橋 3-4",
+			"region": "aqueduct_03_04/aqueduct_03_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF14301F",
+			"animation": null
+		},
+		{
+			"id": "arcade_00_00",
+			"name": "煉瓦のアーチ 0-0",
+			"region": "arcade_00_00/arcade_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_00_01",
+			"name": "煉瓦のアーチ 0-1",
+			"region": "arcade_00_01/arcade_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_00_02",
+			"name": "煉瓦のアーチ 0-2",
+			"region": "arcade_00_02/arcade_00_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_00_03",
+			"name": "煉瓦のアーチ 0-3",
+			"region": "arcade_00_03/arcade_00_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_00_22",
+			"name": "煉瓦のアーチ 0-22",
+			"region": "arcade_00_22/arcade_00_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_00_23",
+			"name": "煉瓦のアーチ 0-23",
+			"region": "arcade_00_23/arcade_00_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_01_00",
+			"name": "煉瓦のアーチ 1-0",
+			"region": "arcade_01_00/arcade_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_01_01",
+			"name": "煉瓦のアーチ 1-1",
+			"region": "arcade_01_01/arcade_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_01_02",
+			"name": "煉瓦のアーチ 1-2",
+			"region": "arcade_01_02/arcade_01_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_01_03",
+			"name": "煉瓦のアーチ 1-3",
+			"region": "arcade_01_03/arcade_01_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_01_22",
+			"name": "煉瓦のアーチ 1-22",
+			"region": "arcade_01_22/arcade_01_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_01_23",
+			"name": "煉瓦のアーチ 1-23",
+			"region": "arcade_01_23/arcade_01_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF070B06",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_00",
+			"name": "煉瓦のアーチ 2-0",
+			"region": "arcade_02_00/arcade_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_01",
+			"name": "煉瓦のアーチ 2-1",
+			"region": "arcade_02_01/arcade_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_02",
+			"name": "煉瓦のアーチ 2-2",
+			"region": "arcade_02_02/arcade_02_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_03",
+			"name": "煉瓦のアーチ 2-3",
+			"region": "arcade_02_03/arcade_02_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_05",
+			"name": "煉瓦のアーチ 2-5",
+			"region": "arcade_02_05/arcade_02_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_06",
+			"name": "煉瓦のアーチ 2-6",
+			"region": "arcade_02_06/arcade_02_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_07",
+			"name": "煉瓦のアーチ 2-7",
+			"region": "arcade_02_07/arcade_02_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_08",
+			"name": "煉瓦のアーチ 2-8",
+			"region": "arcade_02_08/arcade_02_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_09",
+			"name": "煉瓦のアーチ 2-9",
+			"region": "arcade_02_09/arcade_02_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_10",
+			"name": "煉瓦のアーチ 2-10",
+			"region": "arcade_02_10/arcade_02_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_11",
+			"name": "煉瓦のアーチ 2-11",
+			"region": "arcade_02_11/arcade_02_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_12",
+			"name": "煉瓦のアーチ 2-12",
+			"region": "arcade_02_12/arcade_02_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_22",
+			"name": "煉瓦のアーチ 2-22",
+			"region": "arcade_02_22/arcade_02_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_02_23",
+			"name": "煉瓦のアーチ 2-23",
+			"region": "arcade_02_23/arcade_02_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_00",
+			"name": "煉瓦のアーチ 3-0",
+			"region": "arcade_03_00/arcade_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_01",
+			"name": "煉瓦のアーチ 3-1",
+			"region": "arcade_03_01/arcade_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_02",
+			"name": "煉瓦のアーチ 3-2",
+			"region": "arcade_03_02/arcade_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_03",
+			"name": "煉瓦のアーチ 3-3",
+			"region": "arcade_03_03/arcade_03_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_04",
+			"name": "煉瓦のアーチ 3-4",
+			"region": "arcade_03_04/arcade_03_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_05",
+			"name": "煉瓦のアーチ 3-5",
+			"region": "arcade_03_05/arcade_03_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_06",
+			"name": "煉瓦のアーチ 3-6",
+			"region": "arcade_03_06/arcade_03_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_07",
+			"name": "煉瓦のアーチ 3-7",
+			"region": "arcade_03_07/arcade_03_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_08",
+			"name": "煉瓦のアーチ 3-8",
+			"region": "arcade_03_08/arcade_03_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_09",
+			"name": "煉瓦のアーチ 3-9",
+			"region": "arcade_03_09/arcade_03_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_10",
+			"name": "煉瓦のアーチ 3-10",
+			"region": "arcade_03_10/arcade_03_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_11",
+			"name": "煉瓦のアーチ 3-11",
+			"region": "arcade_03_11/arcade_03_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_12",
+			"name": "煉瓦のアーチ 3-12",
+			"region": "arcade_03_12/arcade_03_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_22",
+			"name": "煉瓦のアーチ 3-22",
+			"region": "arcade_03_22/arcade_03_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_03_23",
+			"name": "煉瓦のアーチ 3-23",
+			"region": "arcade_03_23/arcade_03_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF070B06",
+			"animation": null
+		},
+		{
+			"id": "arcade_04_03",
+			"name": "煉瓦のアーチ 4-3",
+			"region": "arcade_04_03/arcade_04_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_04_04",
+			"name": "煉瓦のアーチ 4-4",
+			"region": "arcade_04_04/arcade_04_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_04_05",
+			"name": "煉瓦のアーチ 4-5",
+			"region": "arcade_04_05/arcade_04_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_04_22",
+			"name": "煉瓦のアーチ 4-22",
+			"region": "arcade_04_22/arcade_04_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_04_23",
+			"name": "煉瓦のアーチ 4-23",
+			"region": "arcade_04_23/arcade_04_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_05_03",
+			"name": "煉瓦のアーチ 5-3",
+			"region": "arcade_05_03/arcade_05_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_05_04",
+			"name": "煉瓦のアーチ 5-4",
+			"region": "arcade_05_04/arcade_05_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_05_22",
+			"name": "煉瓦のアーチ 5-22",
+			"region": "arcade_05_22/arcade_05_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_05_23",
+			"name": "煉瓦のアーチ 5-23",
+			"region": "arcade_05_23/arcade_05_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF070B06",
+			"animation": null
+		},
+		{
+			"id": "arcade_06_02",
+			"name": "煉瓦のアーチ 6-2",
+			"region": "arcade_06_02/arcade_06_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_06_03",
+			"name": "煉瓦のアーチ 6-3",
+			"region": "arcade_06_03/arcade_06_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_06_04",
+			"name": "煉瓦のアーチ 6-4",
+			"region": "arcade_06_04/arcade_06_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_06_22",
+			"name": "煉瓦のアーチ 6-22",
+			"region": "arcade_06_22/arcade_06_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_06_23",
+			"name": "煉瓦のアーチ 6-23",
+			"region": "arcade_06_23/arcade_06_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_07_02",
+			"name": "煉瓦のアーチ 7-2",
+			"region": "arcade_07_02/arcade_07_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_07_03",
+			"name": "煉瓦のアーチ 7-3",
+			"region": "arcade_07_03/arcade_07_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_07_04",
+			"name": "煉瓦のアーチ 7-4",
+			"region": "arcade_07_04/arcade_07_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_07_22",
+			"name": "煉瓦のアーチ 7-22",
+			"region": "arcade_07_22/arcade_07_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_07_23",
+			"name": "煉瓦のアーチ 7-23",
+			"region": "arcade_07_23/arcade_07_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_08_02",
+			"name": "煉瓦のアーチ 8-2",
+			"region": "arcade_08_02/arcade_08_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_08_03",
+			"name": "煉瓦のアーチ 8-3",
+			"region": "arcade_08_03/arcade_08_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_08_04",
+			"name": "煉瓦のアーチ 8-4",
+			"region": "arcade_08_04/arcade_08_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_08_22",
+			"name": "煉瓦のアーチ 8-22",
+			"region": "arcade_08_22/arcade_08_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_08_23",
+			"name": "煉瓦のアーチ 8-23",
+			"region": "arcade_08_23/arcade_08_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_09_03",
+			"name": "煉瓦のアーチ 9-3",
+			"region": "arcade_09_03/arcade_09_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_09_04",
+			"name": "煉瓦のアーチ 9-4",
+			"region": "arcade_09_04/arcade_09_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_09_22",
+			"name": "煉瓦のアーチ 9-22",
+			"region": "arcade_09_22/arcade_09_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF070B06",
+			"animation": null
+		},
+		{
+			"id": "arcade_09_23",
+			"name": "煉瓦のアーチ 9-23",
+			"region": "arcade_09_23/arcade_09_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_10_03",
+			"name": "煉瓦のアーチ 10-3",
+			"region": "arcade_10_03/arcade_10_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_10_04",
+			"name": "煉瓦のアーチ 10-4",
+			"region": "arcade_10_04/arcade_10_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_10_05",
+			"name": "煉瓦のアーチ 10-5",
+			"region": "arcade_10_05/arcade_10_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_10_22",
+			"name": "煉瓦のアーチ 10-22",
+			"region": "arcade_10_22/arcade_10_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4A5220",
+			"animation": null
+		},
+		{
+			"id": "arcade_10_23",
+			"name": "煉瓦のアーチ 10-23",
+			"region": "arcade_10_23/arcade_10_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_04",
+			"name": "煉瓦のアーチ 11-4",
+			"region": "arcade_11_04/arcade_11_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_05",
+			"name": "煉瓦のアーチ 11-5",
+			"region": "arcade_11_05/arcade_11_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_06",
+			"name": "煉瓦のアーチ 11-6",
+			"region": "arcade_11_06/arcade_11_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_07",
+			"name": "煉瓦のアーチ 11-7",
+			"region": "arcade_11_07/arcade_11_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_08",
+			"name": "煉瓦のアーチ 11-8",
+			"region": "arcade_11_08/arcade_11_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_09",
+			"name": "煉瓦のアーチ 11-9",
+			"region": "arcade_11_09/arcade_11_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_10",
+			"name": "煉瓦のアーチ 11-10",
+			"region": "arcade_11_10/arcade_11_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_11",
+			"name": "煉瓦のアーチ 11-11",
+			"region": "arcade_11_11/arcade_11_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_12",
+			"name": "煉瓦のアーチ 11-12",
+			"region": "arcade_11_12/arcade_11_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_22",
+			"name": "煉瓦のアーチ 11-22",
+			"region": "arcade_11_22/arcade_11_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_11_23",
+			"name": "煉瓦のアーチ 11-23",
+			"region": "arcade_11_23/arcade_11_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF070B06",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_05",
+			"name": "煉瓦のアーチ 12-5",
+			"region": "arcade_12_05/arcade_12_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_06",
+			"name": "煉瓦のアーチ 12-6",
+			"region": "arcade_12_06/arcade_12_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_07",
+			"name": "煉瓦のアーチ 12-7",
+			"region": "arcade_12_07/arcade_12_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_08",
+			"name": "煉瓦のアーチ 12-8",
+			"region": "arcade_12_08/arcade_12_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_09",
+			"name": "煉瓦のアーチ 12-9",
+			"region": "arcade_12_09/arcade_12_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_10",
+			"name": "煉瓦のアーチ 12-10",
+			"region": "arcade_12_10/arcade_12_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_11",
+			"name": "煉瓦のアーチ 12-11",
+			"region": "arcade_12_11/arcade_12_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_12",
+			"name": "煉瓦のアーチ 12-12",
+			"region": "arcade_12_12/arcade_12_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_22",
+			"name": "煉瓦のアーチ 12-22",
+			"region": "arcade_12_22/arcade_12_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF384019",
+			"animation": null
+		},
+		{
+			"id": "arcade_12_23",
+			"name": "煉瓦のアーチ 12-23",
+			"region": "arcade_12_23/arcade_12_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_13_22",
+			"name": "煉瓦のアーチ 13-22",
+			"region": "arcade_13_22/arcade_13_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF283015",
+			"animation": null
+		},
+		{
+			"id": "arcade_13_23",
+			"name": "煉瓦のアーチ 13-23",
+			"region": "arcade_13_23/arcade_13_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF070B06",
+			"animation": null
+		},
+		{
+			"id": "arcade_14_22",
+			"name": "煉瓦のアーチ 14-22",
+			"region": "arcade_14_22/arcade_14_22_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1B2210",
+			"animation": null
+		},
+		{
+			"id": "arcade_14_23",
+			"name": "煉瓦のアーチ 14-23",
+			"region": "arcade_14_23/arcade_14_23_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF070B06",
+			"animation": null
+		},
+		{
+			"id": "canopy_00_00",
+			"name": "手前の葉 0-0",
+			"region": "canopy_00_00/canopy_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_00_01",
+			"name": "手前の葉 0-1",
+			"region": "canopy_00_01/canopy_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_01_00",
+			"name": "手前の葉 1-0",
+			"region": "canopy_01_00/canopy_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_01_01",
+			"name": "手前の葉 1-1",
+			"region": "canopy_01_01/canopy_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_01_02",
+			"name": "手前の葉 1-2",
+			"region": "canopy_01_02/canopy_01_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_02_00",
+			"name": "手前の葉 2-0",
+			"region": "canopy_02_00/canopy_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_02_01",
+			"name": "手前の葉 2-1",
+			"region": "canopy_02_01/canopy_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_02_02",
+			"name": "手前の葉 2-2",
+			"region": "canopy_02_02/canopy_02_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_02_03",
+			"name": "手前の葉 2-3",
+			"region": "canopy_02_03/canopy_02_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_02_04",
+			"name": "手前の葉 2-4",
+			"region": "canopy_02_04/canopy_02_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_03_00",
+			"name": "手前の葉 3-0",
+			"region": "canopy_03_00/canopy_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_03_01",
+			"name": "手前の葉 3-1",
+			"region": "canopy_03_01/canopy_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_03_02",
+			"name": "手前の葉 3-2",
+			"region": "canopy_03_02/canopy_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_03_03",
+			"name": "手前の葉 3-3",
+			"region": "canopy_03_03/canopy_03_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_04_00",
+			"name": "手前の葉 4-0",
+			"region": "canopy_04_00/canopy_04_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_04_01",
+			"name": "手前の葉 4-1",
+			"region": "canopy_04_01/canopy_04_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_04_02",
+			"name": "手前の葉 4-2",
+			"region": "canopy_04_02/canopy_04_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_04_03",
+			"name": "手前の葉 4-3",
+			"region": "canopy_04_03/canopy_04_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_05_00",
+			"name": "手前の葉 5-0",
+			"region": "canopy_05_00/canopy_05_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_05_01",
+			"name": "手前の葉 5-1",
+			"region": "canopy_05_01/canopy_05_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_05_02",
+			"name": "手前の葉 5-2",
+			"region": "canopy_05_02/canopy_05_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_05_03",
+			"name": "手前の葉 5-3",
+			"region": "canopy_05_03/canopy_05_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_05_04",
+			"name": "手前の葉 5-4",
+			"region": "canopy_05_04/canopy_05_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_06_00",
+			"name": "手前の葉 6-0",
+			"region": "canopy_06_00/canopy_06_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_06_01",
+			"name": "手前の葉 6-1",
+			"region": "canopy_06_01/canopy_06_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_06_02",
+			"name": "手前の葉 6-2",
+			"region": "canopy_06_02/canopy_06_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_06_03",
+			"name": "手前の葉 6-3",
+			"region": "canopy_06_03/canopy_06_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_06_04",
+			"name": "手前の葉 6-4",
+			"region": "canopy_06_04/canopy_06_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_07_00",
+			"name": "手前の葉 7-0",
+			"region": "canopy_07_00/canopy_07_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_07_01",
+			"name": "手前の葉 7-1",
+			"region": "canopy_07_01/canopy_07_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_07_02",
+			"name": "手前の葉 7-2",
+			"region": "canopy_07_02/canopy_07_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_08_00",
+			"name": "手前の葉 8-0",
+			"region": "canopy_08_00/canopy_08_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_08_01",
+			"name": "手前の葉 8-1",
+			"region": "canopy_08_01/canopy_08_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_09_00",
+			"name": "手前の葉 9-0",
+			"region": "canopy_09_00/canopy_09_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_09_01",
+			"name": "手前の葉 9-1",
+			"region": "canopy_09_01/canopy_09_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_10_00",
+			"name": "手前の葉 10-0",
+			"region": "canopy_10_00/canopy_10_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_11_00",
+			"name": "手前の葉 11-0",
+			"region": "canopy_11_00/canopy_11_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_11_01",
+			"name": "手前の葉 11-1",
+			"region": "canopy_11_01/canopy_11_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_11_02",
+			"name": "手前の葉 11-2",
+			"region": "canopy_11_02/canopy_11_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_12_00",
+			"name": "手前の葉 12-0",
+			"region": "canopy_12_00/canopy_12_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_12_01",
+			"name": "手前の葉 12-1",
+			"region": "canopy_12_01/canopy_12_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_12_02",
+			"name": "手前の葉 12-2",
+			"region": "canopy_12_02/canopy_12_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_12_03",
+			"name": "手前の葉 12-3",
+			"region": "canopy_12_03/canopy_12_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_13_00",
+			"name": "手前の葉 13-0",
+			"region": "canopy_13_00/canopy_13_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_13_01",
+			"name": "手前の葉 13-1",
+			"region": "canopy_13_01/canopy_13_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "canopy_14_00",
+			"name": "手前の葉 14-0",
+			"region": "canopy_14_00/canopy_14_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_14_01",
+			"name": "手前の葉 14-1",
+			"region": "canopy_14_01/canopy_14_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF030806",
+			"animation": null
+		},
+		{
+			"id": "canopy_15_00",
+			"name": "手前の葉 15-0",
+			"region": "canopy_15_00/canopy_15_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF07120C",
+			"animation": null
+		},
+		{
+			"id": "carved_00_08",
+			"name": "彫り込みのある柱 0-8",
+			"region": "carved_00_08/carved_00_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "carved_00_09",
+			"name": "彫り込みのある柱 0-9",
+			"region": "carved_00_09/carved_00_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "carved_00_10",
+			"name": "彫り込みのある柱 0-10",
+			"region": "carved_00_10/carved_00_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "carved_00_11",
+			"name": "彫り込みのある柱 0-11",
+			"region": "carved_00_11/carved_00_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "carved_00_12",
+			"name": "彫り込みのある柱 0-12",
+			"region": "carved_00_12/carved_00_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "carved_00_13",
+			"name": "彫り込みのある柱 0-13",
+			"region": "carved_00_13/carved_00_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "carved_01_08",
+			"name": "彫り込みのある柱 1-8",
+			"region": "carved_01_08/carved_01_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "carved_01_09",
+			"name": "彫り込みのある柱 1-9",
+			"region": "carved_01_09/carved_01_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "carved_01_10",
+			"name": "彫り込みのある柱 1-10",
+			"region": "carved_01_10/carved_01_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "carved_01_11",
+			"name": "彫り込みのある柱 1-11",
+			"region": "carved_01_11/carved_01_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "carved_01_12",
+			"name": "彫り込みのある柱 1-12",
+			"region": "carved_01_12/carved_01_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "carved_01_13",
+			"name": "彫り込みのある柱 1-13",
+			"region": "carved_01_13/carved_01_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "carved_02_08",
+			"name": "彫り込みのある柱 2-8",
+			"region": "carved_02_08/carved_02_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "carved_02_09",
+			"name": "彫り込みのある柱 2-9",
+			"region": "carved_02_09/carved_02_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "carved_02_10",
+			"name": "彫り込みのある柱 2-10",
+			"region": "carved_02_10/carved_02_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "carved_02_11",
+			"name": "彫り込みのある柱 2-11",
+			"region": "carved_02_11/carved_02_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "carved_02_12",
+			"name": "彫り込みのある柱 2-12",
+			"region": "carved_02_12/carved_02_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "carved_02_13",
+			"name": "彫り込みのある柱 2-13",
+			"region": "carved_02_13/carved_02_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "carved_03_08",
+			"name": "彫り込みのある柱 3-8",
+			"region": "carved_03_08/carved_03_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "carved_03_09",
+			"name": "彫り込みのある柱 3-9",
+			"region": "carved_03_09/carved_03_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "carved_03_10",
+			"name": "彫り込みのある柱 3-10",
+			"region": "carved_03_10/carved_03_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "carved_03_11",
+			"name": "彫り込みのある柱 3-11",
+			"region": "carved_03_11/carved_03_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "carved_03_12",
+			"name": "彫り込みのある柱 3-12",
+			"region": "carved_03_12/carved_03_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "carved_03_13",
+			"name": "彫り込みのある柱 3-13",
+			"region": "carved_03_13/carved_03_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "carved_04_08",
+			"name": "彫り込みのある柱 4-8",
+			"region": "carved_04_08/carved_04_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "carved_04_09",
+			"name": "彫り込みのある柱 4-9",
+			"region": "carved_04_09/carved_04_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "carved_04_10",
+			"name": "彫り込みのある柱 4-10",
+			"region": "carved_04_10/carved_04_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "carved_04_11",
+			"name": "彫り込みのある柱 4-11",
+			"region": "carved_04_11/carved_04_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "carved_04_12",
+			"name": "彫り込みのある柱 4-12",
+			"region": "carved_04_12/carved_04_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "carved_04_13",
+			"name": "彫り込みのある柱 4-13",
+			"region": "carved_04_13/carved_04_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "chain_00_00",
+			"name": "鎖 0-0",
+			"region": "chain_00_00/chain_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF8E6C38",
+			"animation": null
+		},
+		{
+			"id": "chain_00_01",
+			"name": "鎖 0-1",
+			"region": "chain_00_01/chain_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF2E1E10",
+			"animation": null
+		},
+		{
+			"id": "fall_00_00",
+			"name": "滝 0-0",
+			"region": "fall_00_00/fall_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1C6264",
+			"animation": "loop"
+		},
+		{
+			"id": "fall_01_00",
+			"name": "滝 1-0",
+			"region": "fall_01_00/fall_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1C6264",
+			"animation": "loop"
+		},
+		{
+			"id": "floor_00_00",
+			"name": "石の床 0-0",
+			"region": "floor_00_00/floor_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "floor_00_01",
+			"name": "石の床 0-1",
+			"region": "floor_00_01/floor_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "floor_01_00",
+			"name": "石の床 1-0",
+			"region": "floor_01_00/floor_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "floor_01_01",
+			"name": "石の床 1-1",
+			"region": "floor_01_01/floor_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "floor_02_00",
+			"name": "石の床 2-0",
+			"region": "floor_02_00/floor_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "floor_02_01",
+			"name": "石の床 2-1",
+			"region": "floor_02_01/floor_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "floor_03_00",
+			"name": "石の床 3-0",
+			"region": "floor_03_00/floor_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF6DB44A",
+			"animation": null
+		},
+		{
+			"id": "floor_03_01",
+			"name": "石の床 3-1",
+			"region": "floor_03_01/floor_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "floor_04_00",
+			"name": "石の床 4-0",
+			"region": "floor_04_00/floor_04_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "floor_04_01",
+			"name": "石の床 4-1",
+			"region": "floor_04_01/floor_04_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "floor_05_00",
+			"name": "石の床 5-0",
+			"region": "floor_05_00/floor_05_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "floor_05_01",
+			"name": "石の床 5-1",
+			"region": "floor_05_01/floor_05_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "floor_06_00",
+			"name": "石の床 6-0",
+			"region": "floor_06_00/floor_06_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "floor_06_01",
+			"name": "石の床 6-1",
+			"region": "floor_06_01/floor_06_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "floor_07_00",
+			"name": "石の床 7-0",
+			"region": "floor_07_00/floor_07_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF6DB44A",
+			"animation": null
+		},
+		{
+			"id": "floor_07_01",
+			"name": "石の床 7-1",
+			"region": "floor_07_01/floor_07_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "hanging_00_07",
+			"name": "折れた柱の上 0-7",
+			"region": "hanging_00_07/hanging_00_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "hanging_01_07",
+			"name": "折れた柱の上 1-7",
+			"region": "hanging_01_07/hanging_01_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "hanging_01_08",
+			"name": "折れた柱の上 1-8",
+			"region": "hanging_01_08/hanging_01_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "hanging_02_08",
+			"name": "折れた柱の上 2-8",
+			"region": "hanging_02_08/hanging_02_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "hanging_03_08",
+			"name": "折れた柱の上 3-8",
+			"region": "hanging_03_08/hanging_03_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "hanging_04_07",
+			"name": "折れた柱の上 4-7",
+			"region": "hanging_04_07/hanging_04_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "hanging_04_08",
+			"name": "折れた柱の上 4-8",
+			"region": "hanging_04_08/hanging_04_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "ivy_00_00",
+			"name": "つた 0-0",
+			"region": "ivy_00_00/ivy_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "ivy_00_01",
+			"name": "つた 0-1",
+			"region": "ivy_00_01/ivy_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "ivy_00_02",
+			"name": "つた 0-2",
+			"region": "ivy_00_02/ivy_00_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF34660F",
+			"animation": null
+		},
+		{
+			"id": "ivy_00_03",
+			"name": "つた 0-3",
+			"region": "ivy_00_03/ivy_00_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF34660F",
+			"animation": null
+		},
+		{
+			"id": "ivy_01_00",
+			"name": "つた 1-0",
+			"region": "ivy_01_00/ivy_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF34660F",
+			"animation": null
+		},
+		{
+			"id": "ivy_01_01",
+			"name": "つた 1-1",
+			"region": "ivy_01_01/ivy_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF34660F",
+			"animation": null
+		},
+		{
+			"id": "ivy_01_02",
+			"name": "つた 1-2",
+			"region": "ivy_01_02/ivy_01_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "ivy_01_03",
+			"name": "つた 1-3",
+			"region": "ivy_01_03/ivy_01_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "ivy_end_00_00",
+			"name": "つたの先 0-0",
+			"region": "ivy_end_00_00/ivy_end_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "ivy_end_01_00",
+			"name": "つたの先 1-0",
+			"region": "ivy_end_01_00/ivy_end_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF34660F",
+			"animation": null
+		},
+		{
+			"id": "ivy_end_01_01",
+			"name": "つたの先 1-1",
+			"region": "ivy_end_01_01/ivy_end_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF34660F",
+			"animation": null
+		},
+		{
+			"id": "ledge_00_00",
+			"name": "つり足場 0-0",
+			"region": "ledge_00_00/ledge_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "ledge_00_01",
+			"name": "つり足場 0-1",
+			"region": "ledge_00_01/ledge_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "ledge_01_00",
+			"name": "つり足場 1-0",
+			"region": "ledge_01_00/ledge_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "ledge_01_01",
+			"name": "つり足場 1-1",
+			"region": "ledge_01_01/ledge_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "ledge_02_00",
+			"name": "つり足場 2-0",
+			"region": "ledge_02_00/ledge_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "ledge_02_01",
+			"name": "つり足場 2-1",
+			"region": "ledge_02_01/ledge_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "ledge_03_00",
+			"name": "つり足場 3-0",
+			"region": "ledge_03_00/ledge_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "ledge_03_01",
+			"name": "つり足場 3-1",
+			"region": "ledge_03_01/ledge_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "masonry_00_00",
+			"name": "石積み 0-0",
+			"region": "masonry_00_00/masonry_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "masonry_00_01",
+			"name": "石積み 0-1",
+			"region": "masonry_00_01/masonry_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_00_02",
+			"name": "石積み 0-2",
+			"region": "masonry_00_02/masonry_00_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_00_03",
+			"name": "石積み 0-3",
+			"region": "masonry_00_03/masonry_00_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_01_00",
+			"name": "石積み 1-0",
+			"region": "masonry_01_00/masonry_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "masonry_01_01",
+			"name": "石積み 1-1",
+			"region": "masonry_01_01/masonry_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "masonry_01_02",
+			"name": "石積み 1-2",
+			"region": "masonry_01_02/masonry_01_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_01_03",
+			"name": "石積み 1-3",
+			"region": "masonry_01_03/masonry_01_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_02_00",
+			"name": "石積み 2-0",
+			"region": "masonry_02_00/masonry_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_02_01",
+			"name": "石積み 2-1",
+			"region": "masonry_02_01/masonry_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "masonry_02_02",
+			"name": "石積み 2-2",
+			"region": "masonry_02_02/masonry_02_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_02_03",
+			"name": "石積み 2-3",
+			"region": "masonry_02_03/masonry_02_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "masonry_03_00",
+			"name": "石積み 3-0",
+			"region": "masonry_03_00/masonry_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "masonry_03_01",
+			"name": "石積み 3-1",
+			"region": "masonry_03_01/masonry_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_03_02",
+			"name": "石積み 3-2",
+			"region": "masonry_03_02/masonry_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "masonry_03_03",
+			"name": "石積み 3-3",
+			"region": "masonry_03_03/masonry_03_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_00",
+			"name": "柱 0-0",
+			"region": "pillar_00_00/pillar_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_01",
+			"name": "柱 0-1",
+			"region": "pillar_00_01/pillar_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_02",
+			"name": "柱 0-2",
+			"region": "pillar_00_02/pillar_00_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_03",
+			"name": "柱 0-3",
+			"region": "pillar_00_03/pillar_00_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_04",
+			"name": "柱 0-4",
+			"region": "pillar_00_04/pillar_00_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_05",
+			"name": "柱 0-5",
+			"region": "pillar_00_05/pillar_00_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_06",
+			"name": "柱 0-6",
+			"region": "pillar_00_06/pillar_00_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_07",
+			"name": "柱 0-7",
+			"region": "pillar_00_07/pillar_00_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_08",
+			"name": "柱 0-8",
+			"region": "pillar_00_08/pillar_00_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_09",
+			"name": "柱 0-9",
+			"region": "pillar_00_09/pillar_00_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_10",
+			"name": "柱 0-10",
+			"region": "pillar_00_10/pillar_00_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_11",
+			"name": "柱 0-11",
+			"region": "pillar_00_11/pillar_00_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_12",
+			"name": "柱 0-12",
+			"region": "pillar_00_12/pillar_00_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_13",
+			"name": "柱 0-13",
+			"region": "pillar_00_13/pillar_00_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_14",
+			"name": "柱 0-14",
+			"region": "pillar_00_14/pillar_00_14_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_15",
+			"name": "柱 0-15",
+			"region": "pillar_00_15/pillar_00_15_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_16",
+			"name": "柱 0-16",
+			"region": "pillar_00_16/pillar_00_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_17",
+			"name": "柱 0-17",
+			"region": "pillar_00_17/pillar_00_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_18",
+			"name": "柱 0-18",
+			"region": "pillar_00_18/pillar_00_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_19",
+			"name": "柱 0-19",
+			"region": "pillar_00_19/pillar_00_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_00_20",
+			"name": "柱 0-20",
+			"region": "pillar_00_20/pillar_00_20_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_00",
+			"name": "柱 1-0",
+			"region": "pillar_01_00/pillar_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_01",
+			"name": "柱 1-1",
+			"region": "pillar_01_01/pillar_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_02",
+			"name": "柱 1-2",
+			"region": "pillar_01_02/pillar_01_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_03",
+			"name": "柱 1-3",
+			"region": "pillar_01_03/pillar_01_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_04",
+			"name": "柱 1-4",
+			"region": "pillar_01_04/pillar_01_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_05",
+			"name": "柱 1-5",
+			"region": "pillar_01_05/pillar_01_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_06",
+			"name": "柱 1-6",
+			"region": "pillar_01_06/pillar_01_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_07",
+			"name": "柱 1-7",
+			"region": "pillar_01_07/pillar_01_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_08",
+			"name": "柱 1-8",
+			"region": "pillar_01_08/pillar_01_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_09",
+			"name": "柱 1-9",
+			"region": "pillar_01_09/pillar_01_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_10",
+			"name": "柱 1-10",
+			"region": "pillar_01_10/pillar_01_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_11",
+			"name": "柱 1-11",
+			"region": "pillar_01_11/pillar_01_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_12",
+			"name": "柱 1-12",
+			"region": "pillar_01_12/pillar_01_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_13",
+			"name": "柱 1-13",
+			"region": "pillar_01_13/pillar_01_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_14",
+			"name": "柱 1-14",
+			"region": "pillar_01_14/pillar_01_14_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_15",
+			"name": "柱 1-15",
+			"region": "pillar_01_15/pillar_01_15_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_16",
+			"name": "柱 1-16",
+			"region": "pillar_01_16/pillar_01_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_17",
+			"name": "柱 1-17",
+			"region": "pillar_01_17/pillar_01_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_18",
+			"name": "柱 1-18",
+			"region": "pillar_01_18/pillar_01_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_19",
+			"name": "柱 1-19",
+			"region": "pillar_01_19/pillar_01_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_01_20",
+			"name": "柱 1-20",
+			"region": "pillar_01_20/pillar_01_20_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_00",
+			"name": "柱 2-0",
+			"region": "pillar_02_00/pillar_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_01",
+			"name": "柱 2-1",
+			"region": "pillar_02_01/pillar_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_02",
+			"name": "柱 2-2",
+			"region": "pillar_02_02/pillar_02_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_03",
+			"name": "柱 2-3",
+			"region": "pillar_02_03/pillar_02_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_04",
+			"name": "柱 2-4",
+			"region": "pillar_02_04/pillar_02_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_05",
+			"name": "柱 2-5",
+			"region": "pillar_02_05/pillar_02_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_06",
+			"name": "柱 2-6",
+			"region": "pillar_02_06/pillar_02_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_07",
+			"name": "柱 2-7",
+			"region": "pillar_02_07/pillar_02_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_08",
+			"name": "柱 2-8",
+			"region": "pillar_02_08/pillar_02_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_09",
+			"name": "柱 2-9",
+			"region": "pillar_02_09/pillar_02_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_10",
+			"name": "柱 2-10",
+			"region": "pillar_02_10/pillar_02_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_11",
+			"name": "柱 2-11",
+			"region": "pillar_02_11/pillar_02_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_12",
+			"name": "柱 2-12",
+			"region": "pillar_02_12/pillar_02_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_13",
+			"name": "柱 2-13",
+			"region": "pillar_02_13/pillar_02_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_14",
+			"name": "柱 2-14",
+			"region": "pillar_02_14/pillar_02_14_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_15",
+			"name": "柱 2-15",
+			"region": "pillar_02_15/pillar_02_15_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_16",
+			"name": "柱 2-16",
+			"region": "pillar_02_16/pillar_02_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_17",
+			"name": "柱 2-17",
+			"region": "pillar_02_17/pillar_02_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_18",
+			"name": "柱 2-18",
+			"region": "pillar_02_18/pillar_02_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_19",
+			"name": "柱 2-19",
+			"region": "pillar_02_19/pillar_02_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_02_20",
+			"name": "柱 2-20",
+			"region": "pillar_02_20/pillar_02_20_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_00",
+			"name": "柱 3-0",
+			"region": "pillar_03_00/pillar_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_01",
+			"name": "柱 3-1",
+			"region": "pillar_03_01/pillar_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_02",
+			"name": "柱 3-2",
+			"region": "pillar_03_02/pillar_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_03",
+			"name": "柱 3-3",
+			"region": "pillar_03_03/pillar_03_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_04",
+			"name": "柱 3-4",
+			"region": "pillar_03_04/pillar_03_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_05",
+			"name": "柱 3-5",
+			"region": "pillar_03_05/pillar_03_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_06",
+			"name": "柱 3-6",
+			"region": "pillar_03_06/pillar_03_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_07",
+			"name": "柱 3-7",
+			"region": "pillar_03_07/pillar_03_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_08",
+			"name": "柱 3-8",
+			"region": "pillar_03_08/pillar_03_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_09",
+			"name": "柱 3-9",
+			"region": "pillar_03_09/pillar_03_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_10",
+			"name": "柱 3-10",
+			"region": "pillar_03_10/pillar_03_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_11",
+			"name": "柱 3-11",
+			"region": "pillar_03_11/pillar_03_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_12",
+			"name": "柱 3-12",
+			"region": "pillar_03_12/pillar_03_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_13",
+			"name": "柱 3-13",
+			"region": "pillar_03_13/pillar_03_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_14",
+			"name": "柱 3-14",
+			"region": "pillar_03_14/pillar_03_14_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_15",
+			"name": "柱 3-15",
+			"region": "pillar_03_15/pillar_03_15_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_16",
+			"name": "柱 3-16",
+			"region": "pillar_03_16/pillar_03_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF12301A",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_17",
+			"name": "柱 3-17",
+			"region": "pillar_03_17/pillar_03_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_18",
+			"name": "柱 3-18",
+			"region": "pillar_03_18/pillar_03_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_19",
+			"name": "柱 3-19",
+			"region": "pillar_03_19/pillar_03_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF1A4622",
+			"animation": null
+		},
+		{
+			"id": "pillar_03_20",
+			"name": "柱 3-20",
+			"region": "pillar_03_20/pillar_03_20_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_00",
+			"name": "柱 4-0",
+			"region": "pillar_04_00/pillar_04_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_01",
+			"name": "柱 4-1",
+			"region": "pillar_04_01/pillar_04_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_02",
+			"name": "柱 4-2",
+			"region": "pillar_04_02/pillar_04_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_03",
+			"name": "柱 4-3",
+			"region": "pillar_04_03/pillar_04_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_04",
+			"name": "柱 4-4",
+			"region": "pillar_04_04/pillar_04_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_05",
+			"name": "柱 4-5",
+			"region": "pillar_04_05/pillar_04_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_06",
+			"name": "柱 4-6",
+			"region": "pillar_04_06/pillar_04_06_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_07",
+			"name": "柱 4-7",
+			"region": "pillar_04_07/pillar_04_07_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_08",
+			"name": "柱 4-8",
+			"region": "pillar_04_08/pillar_04_08_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_09",
+			"name": "柱 4-9",
+			"region": "pillar_04_09/pillar_04_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_10",
+			"name": "柱 4-10",
+			"region": "pillar_04_10/pillar_04_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_11",
+			"name": "柱 4-11",
+			"region": "pillar_04_11/pillar_04_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_12",
+			"name": "柱 4-12",
+			"region": "pillar_04_12/pillar_04_12_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_13",
+			"name": "柱 4-13",
+			"region": "pillar_04_13/pillar_04_13_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_14",
+			"name": "柱 4-14",
+			"region": "pillar_04_14/pillar_04_14_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_15",
+			"name": "柱 4-15",
+			"region": "pillar_04_15/pillar_04_15_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_16",
+			"name": "柱 4-16",
+			"region": "pillar_04_16/pillar_04_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_17",
+			"name": "柱 4-17",
+			"region": "pillar_04_17/pillar_04_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_18",
+			"name": "柱 4-18",
+			"region": "pillar_04_18/pillar_04_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_19",
+			"name": "柱 4-19",
+			"region": "pillar_04_19/pillar_04_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "pillar_04_20",
+			"name": "柱 4-20",
+			"region": "pillar_04_20/pillar_04_20_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "prop_00_00",
+			"name": "置き物 0-0",
+			"region": "prop_00_00/prop_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_00_01",
+			"name": "置き物 0-1",
+			"region": "prop_00_01/prop_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF8E6C38",
+			"animation": null
+		},
+		{
+			"id": "prop_01_00",
+			"name": "置き物 1-0",
+			"region": "prop_01_00/prop_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_01_01",
+			"name": "置き物 1-1",
+			"region": "prop_01_01/prop_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_02_00",
+			"name": "置き物 2-0",
+			"region": "prop_02_00/prop_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_02_01",
+			"name": "置き物 2-1",
+			"region": "prop_02_01/prop_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_03_00",
+			"name": "置き物 3-0",
+			"region": "prop_03_00/prop_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_03_01",
+			"name": "置き物 3-1",
+			"region": "prop_03_01/prop_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_04_00",
+			"name": "置き物 4-0",
+			"region": "prop_04_00/prop_04_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_04_01",
+			"name": "置き物 4-1",
+			"region": "prop_04_01/prop_04_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFF4DCA0",
+			"animation": null
+		},
+		{
+			"id": "prop_05_00",
+			"name": "置き物 5-0",
+			"region": "prop_05_00/prop_05_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_05_01",
+			"name": "置き物 5-1",
+			"region": "prop_05_01/prop_05_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "prop_06_00",
+			"name": "置き物 6-0",
+			"region": "prop_06_00/prop_06_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF3B7C30",
+			"animation": null
+		},
+		{
+			"id": "prop_06_01",
+			"name": "置き物 6-1",
+			"region": "prop_06_01/prop_06_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "prop_07_00",
+			"name": "置き物 7-0",
+			"region": "prop_07_00/prop_07_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "prop_07_01",
+			"name": "置き物 7-1",
+			"region": "prop_07_01/prop_07_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "shelf_00_00",
+			"name": "岩棚 0-0",
+			"region": "shelf_00_00/shelf_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_00_01",
+			"name": "岩棚 0-1",
+			"region": "shelf_00_01/shelf_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_01_00",
+			"name": "岩棚 1-0",
+			"region": "shelf_01_00/shelf_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_01_01",
+			"name": "岩棚 1-1",
+			"region": "shelf_01_01/shelf_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_02_00",
+			"name": "岩棚 2-0",
+			"region": "shelf_02_00/shelf_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_02_01",
+			"name": "岩棚 2-1",
+			"region": "shelf_02_01/shelf_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_02_02",
+			"name": "岩棚 2-2",
+			"region": "shelf_02_02/shelf_02_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08130F",
+			"animation": null
+		},
+		{
+			"id": "shelf_03_00",
+			"name": "岩棚 3-0",
+			"region": "shelf_03_00/shelf_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_03_01",
+			"name": "岩棚 3-1",
+			"region": "shelf_03_01/shelf_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_03_02",
+			"name": "岩棚 3-2",
+			"region": "shelf_03_02/shelf_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08130F",
+			"animation": null
+		},
+		{
+			"id": "shelf_04_00",
+			"name": "岩棚 4-0",
+			"region": "shelf_04_00/shelf_04_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_04_01",
+			"name": "岩棚 4-1",
+			"region": "shelf_04_01/shelf_04_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_04_02",
+			"name": "岩棚 4-2",
+			"region": "shelf_04_02/shelf_04_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08130F",
+			"animation": null
+		},
+		{
+			"id": "shelf_05_00",
+			"name": "岩棚 5-0",
+			"region": "shelf_05_00/shelf_05_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "shelf_05_01",
+			"name": "岩棚 5-1",
+			"region": "shelf_05_01/shelf_05_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0D1F16",
+			"animation": null
+		},
+		{
+			"id": "splash_00_00",
+			"name": "滝のしぶき 0-0",
+			"region": "splash_00_00/splash_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF5DB8AE",
+			"animation": "loop"
+		},
+		{
+			"id": "splash_01_00",
+			"name": "滝のしぶき 1-0",
+			"region": "splash_01_00/splash_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF2F8A86",
+			"animation": "loop"
+		},
+		{
+			"id": "splash_02_00",
+			"name": "滝のしぶき 2-0",
+			"region": "splash_02_00/splash_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF2F8A86",
+			"animation": "loop"
+		},
+		{
+			"id": "splash_03_00",
+			"name": "滝のしぶき 3-0",
+			"region": "splash_03_00/splash_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF5DB8AE",
+			"animation": "loop"
+		},
+		{
+			"id": "stump_00_00",
+			"name": "折れた柱の下 0-0",
+			"region": "stump_00_00/stump_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "stump_01_00",
+			"name": "折れた柱の下 1-0",
+			"region": "stump_01_00/stump_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "stump_01_01",
+			"name": "折れた柱の下 1-1",
+			"region": "stump_01_01/stump_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0A1A10",
+			"animation": null
+		},
+		{
+			"id": "stump_02_01",
+			"name": "折れた柱の下 2-1",
+			"region": "stump_02_01/stump_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF296429",
+			"animation": null
+		},
+		{
+			"id": "stump_03_00",
+			"name": "折れた柱の下 3-0",
+			"region": "stump_03_00/stump_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "stump_03_01",
+			"name": "折れた柱の下 3-1",
+			"region": "stump_03_01/stump_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF040A08",
+			"animation": null
+		},
+		{
+			"id": "stump_04_00",
+			"name": "折れた柱の下 4-0",
+			"region": "stump_04_00/stump_04_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF4E963A",
+			"animation": null
+		},
+		{
+			"id": "torch_00_00",
+			"name": "たいまつ 0-0",
+			"region": "torch_00_00/torch_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_00_01",
+			"name": "たいまつ 0-1",
+			"region": "torch_00_01/torch_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_00_02",
+			"name": "たいまつ 0-2",
+			"region": "torch_00_02/torch_00_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_00_03",
+			"name": "たいまつ 0-3",
+			"region": "torch_00_03/torch_00_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_00_04",
+			"name": "たいまつ 0-4",
+			"region": "torch_00_04/torch_00_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_01_00",
+			"name": "たいまつ 1-0",
+			"region": "torch_01_00/torch_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_01_01",
+			"name": "たいまつ 1-1",
+			"region": "torch_01_01/torch_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_01_02",
+			"name": "たいまつ 1-2",
+			"region": "torch_01_02/torch_01_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_01_03",
+			"name": "たいまつ 1-3",
+			"region": "torch_01_03/torch_01_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_01_04",
+			"name": "たいまつ 1-4",
+			"region": "torch_01_04/torch_01_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_02_00",
+			"name": "たいまつ 2-0",
+			"region": "torch_02_00/torch_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_02_01",
+			"name": "たいまつ 2-1",
+			"region": "torch_02_01/torch_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_02_02",
+			"name": "たいまつ 2-2",
+			"region": "torch_02_02/torch_02_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFFBC34",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_02_03",
+			"name": "たいまつ 2-3",
+			"region": "torch_02_03/torch_02_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFFF0A0",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_02_04",
+			"name": "たいまつ 2-4",
+			"region": "torch_02_04/torch_02_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF140C08",
+			"animation": null
+		},
+		{
+			"id": "torch_03_00",
+			"name": "たいまつ 3-0",
+			"region": "torch_03_00/torch_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_03_01",
+			"name": "たいまつ 3-1",
+			"region": "torch_03_01/torch_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_03_02",
+			"name": "たいまつ 3-2",
+			"region": "torch_03_02/torch_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": "loop"
+		},
+		{
+			"id": "torch_03_03",
+			"name": "たいまつ 3-3",
+			"region": "torch_01_03/torch_01_03_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_03_04",
+			"name": "たいまつ 3-4",
+			"region": "torch_01_04/torch_01_04_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_04_00",
+			"name": "たいまつ 4-0",
+			"region": "torch_00_00/torch_00_00_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_04_01",
+			"name": "たいまつ 4-1",
+			"region": "torch_00_01/torch_00_01_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_04_02",
+			"name": "たいまつ 4-2",
+			"region": "torch_00_02/torch_00_02_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_04_03",
+			"name": "たいまつ 4-3",
+			"region": "torch_00_03/torch_00_03_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "torch_04_04",
+			"name": "たいまつ 4-4",
+			"region": "torch_00_04/torch_00_04_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FFFF9628",
+			"animation": null
+		},
+		{
+			"id": "tuft_00_00",
+			"name": "草 0-0",
+			"region": "tuft_00_00/tuft_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "tuft_01_00",
+			"name": "草 1-0",
+			"region": "tuft_01_00/tuft_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "tuft_02_00",
+			"name": "草 2-0",
+			"region": "tuft_02_00/tuft_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF58941A",
+			"animation": null
+		},
+		{
+			"id": "void_00_00",
+			"name": "遠い壁 0-0",
+			"region": "void_00_00/void_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_00_01",
+			"name": "遠い壁 0-1",
+			"region": "void_00_01/void_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_00_02",
+			"name": "遠い壁 0-2",
+			"region": "void_00_02/void_00_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_00_16",
+			"name": "遠い壁 0-16",
+			"region": "void_00_16/void_00_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_00_17",
+			"name": "遠い壁 0-17",
+			"region": "void_00_17/void_00_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_00_18",
+			"name": "遠い壁 0-18",
+			"region": "void_00_18/void_00_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_00_19",
+			"name": "遠い壁 0-19",
+			"region": "void_00_19/void_00_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_01_00",
+			"name": "遠い壁 1-0",
+			"region": "void_01_00/void_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_01",
+			"name": "遠い壁 1-1",
+			"region": "void_01_01/void_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_02",
+			"name": "遠い壁 1-2",
+			"region": "void_01_02/void_01_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_03",
+			"name": "遠い壁 1-3",
+			"region": "void_01_03/void_01_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_01_04",
+			"name": "遠い壁 1-4",
+			"region": "void_01_04/void_01_04_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_01_09",
+			"name": "遠い壁 1-9",
+			"region": "void_01_09/void_01_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_10",
+			"name": "遠い壁 1-10",
+			"region": "void_01_10/void_01_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_01_11",
+			"name": "遠い壁 1-11",
+			"region": "void_01_11/void_01_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_01_16",
+			"name": "遠い壁 1-16",
+			"region": "void_01_16/void_01_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_17",
+			"name": "遠い壁 1-17",
+			"region": "void_01_17/void_01_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_18",
+			"name": "遠い壁 1-18",
+			"region": "void_01_18/void_01_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_19",
+			"name": "遠い壁 1-19",
+			"region": "void_01_19/void_01_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_20",
+			"name": "遠い壁 1-20",
+			"region": "void_01_20/void_01_20_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_01_26",
+			"name": "遠い壁 1-26",
+			"region": "void_01_26/void_01_26_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_01_27",
+			"name": "遠い壁 1-27",
+			"region": "void_01_27/void_01_27_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_01_28",
+			"name": "遠い壁 1-28",
+			"region": "void_01_28/void_01_28_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_01_29",
+			"name": "遠い壁 1-29",
+			"region": "void_01_29/void_01_29_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_02_00",
+			"name": "遠い壁 2-0",
+			"region": "void_02_00/void_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_02_01",
+			"name": "遠い壁 2-1",
+			"region": "void_02_01/void_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_02_02",
+			"name": "遠い壁 2-2",
+			"region": "void_02_02/void_02_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_02_09",
+			"name": "遠い壁 2-9",
+			"region": "void_02_09/void_02_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_02_10",
+			"name": "遠い壁 2-10",
+			"region": "void_02_10/void_02_10_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_02_11",
+			"name": "遠い壁 2-11",
+			"region": "void_02_11/void_02_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_02_16",
+			"name": "遠い壁 2-16",
+			"region": "void_02_16/void_02_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_02_17",
+			"name": "遠い壁 2-17",
+			"region": "void_02_17/void_02_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_02_18",
+			"name": "遠い壁 2-18",
+			"region": "void_02_18/void_02_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_02_26",
+			"name": "遠い壁 2-26",
+			"region": "void_02_26/void_02_26_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_02_27",
+			"name": "遠い壁 2-27",
+			"region": "void_02_27/void_02_27_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_02_29",
+			"name": "遠い壁 2-29",
+			"region": "void_02_29/void_02_29_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_03_00",
+			"name": "遠い壁 3-0",
+			"region": "void_03_00/void_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_03_01",
+			"name": "遠い壁 3-1",
+			"region": "void_03_01/void_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_03_02",
+			"name": "遠い壁 3-2",
+			"region": "void_03_02/void_03_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_03_10",
+			"name": "遠い壁 3-10",
+			"region": "void_02_10/void_02_10_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_03_11",
+			"name": "遠い壁 3-11",
+			"region": "void_02_11/void_02_11_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_03_17",
+			"name": "遠い壁 3-17",
+			"region": "void_03_17/void_03_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_03_18",
+			"name": "遠い壁 3-18",
+			"region": "void_03_18/void_03_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_03_26",
+			"name": "遠い壁 3-26",
+			"region": "void_02_26/void_02_26_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_03_27",
+			"name": "遠い壁 3-27",
+			"region": "void_02_27/void_02_27_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_03_29",
+			"name": "遠い壁 3-29",
+			"region": "void_02_29/void_02_29_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_04_00",
+			"name": "遠い壁 4-0",
+			"region": "void_04_00/void_04_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_04_01",
+			"name": "遠い壁 4-1",
+			"region": "void_04_01/void_04_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_04_17",
+			"name": "遠い壁 4-17",
+			"region": "void_04_17/void_04_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_04_18",
+			"name": "遠い壁 4-18",
+			"region": "void_03_18/void_03_18_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_05_01",
+			"name": "遠い壁 5-1",
+			"region": "void_05_01/void_05_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_05_02",
+			"name": "遠い壁 5-2",
+			"region": "void_02_02/void_02_02_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_05_18",
+			"name": "遠い壁 5-18",
+			"region": "void_05_18/void_05_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_06_00",
+			"name": "遠い壁 6-0",
+			"region": "void_06_00/void_06_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_01",
+			"name": "遠い壁 6-1",
+			"region": "void_06_01/void_06_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_02",
+			"name": "遠い壁 6-2",
+			"region": "void_06_02/void_06_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_03",
+			"name": "遠い壁 6-3",
+			"region": "void_06_03/void_06_03_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_06_04",
+			"name": "遠い壁 6-4",
+			"region": "void_01_04/void_01_04_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_06_05",
+			"name": "遠い壁 6-5",
+			"region": "void_06_05/void_06_05_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_06_09",
+			"name": "遠い壁 6-9",
+			"region": "void_06_09/void_06_09_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_10",
+			"name": "遠い壁 6-10",
+			"region": "void_01_10/void_01_10_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_06_11",
+			"name": "遠い壁 6-11",
+			"region": "void_06_11/void_06_11_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_06_12",
+			"name": "遠い壁 6-12",
+			"region": "void_01_11/void_01_11_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_06_16",
+			"name": "遠い壁 6-16",
+			"region": "void_01_16/void_01_16_0",
+			"pose": { "rotation": 0, "flipX": true, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_17",
+			"name": "遠い壁 6-17",
+			"region": "void_06_17/void_06_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_18",
+			"name": "遠い壁 6-18",
+			"region": "void_06_18/void_06_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_19",
+			"name": "遠い壁 6-19",
+			"region": "void_06_19/void_06_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF0B1814",
+			"animation": null
+		},
+		{
+			"id": "void_06_20",
+			"name": "遠い壁 6-20",
+			"region": "void_06_20/void_06_20_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_06_21",
+			"name": "遠い壁 6-21",
+			"region": "void_06_21/void_06_21_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_06_26",
+			"name": "遠い壁 6-26",
+			"region": "void_06_26/void_06_26_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_06_27",
+			"name": "遠い壁 6-27",
+			"region": "void_06_27/void_06_27_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_06_28",
+			"name": "遠い壁 6-28",
+			"region": "void_06_28/void_06_28_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_06_29",
+			"name": "遠い壁 6-29",
+			"region": "void_06_29/void_06_29_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF050B0B",
+			"animation": null
+		},
+		{
+			"id": "void_07_00",
+			"name": "遠い壁 7-0",
+			"region": "void_07_00/void_07_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_07_01",
+			"name": "遠い壁 7-1",
+			"region": "void_07_01/void_07_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_07_02",
+			"name": "遠い壁 7-2",
+			"region": "void_07_02/void_07_02_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_07_16",
+			"name": "遠い壁 7-16",
+			"region": "void_07_16/void_07_16_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_07_17",
+			"name": "遠い壁 7-17",
+			"region": "void_07_17/void_07_17_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_07_18",
+			"name": "遠い壁 7-18",
+			"region": "void_07_18/void_07_18_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "void_07_19",
+			"name": "遠い壁 7-19",
+			"region": "void_07_19/void_07_19_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF08110F",
+			"animation": null
+		},
+		{
+			"id": "water_00_00",
+			"name": "水面 0-0",
+			"region": "water_00_00/water_00_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF071D20",
+			"animation": "loop"
+		},
+		{
+			"id": "water_00_01",
+			"name": "水面 0-1",
+			"region": "water_00_01/water_00_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF041215",
+			"animation": "loop"
+		},
+		{
+			"id": "water_01_00",
+			"name": "水面 1-0",
+			"region": "water_01_00/water_01_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF071D20",
+			"animation": "loop"
+		},
+		{
+			"id": "water_01_01",
+			"name": "水面 1-1",
+			"region": "water_01_01/water_01_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF041215",
+			"animation": "loop"
+		},
+		{
+			"id": "water_02_00",
+			"name": "水面 2-0",
+			"region": "water_02_00/water_02_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF071D20",
+			"animation": "loop"
+		},
+		{
+			"id": "water_02_01",
+			"name": "水面 2-1",
+			"region": "water_02_01/water_02_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF041215",
+			"animation": "loop"
+		},
+		{
+			"id": "water_03_00",
+			"name": "水面 3-0",
+			"region": "water_03_00/water_03_00_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF071D20",
+			"animation": "loop"
+		},
+		{
+			"id": "water_03_01",
+			"name": "水面 3-1",
+			"region": "water_03_01/water_03_01_0",
+			"pose": { "rotation": 0, "flipX": false, "flipY": false, "color": "#FFFFFFFF", "visible": true },
+			"representativeColor": "#FF041215",
+			"animation": "loop"
+		}
+	]
+}

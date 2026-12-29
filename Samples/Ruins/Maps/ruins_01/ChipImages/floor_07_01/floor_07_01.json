@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "石の床 7-1",
+	"memo": "歩ける床の表面。横に 8 マスで繰り返し、下に「石積み」を置く（左から 7、上から 1）",
+	"image": { "element": "floor_07_01_0" }
+}

@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "手前の葉 11-2",
+	"memo": "画面の上の端にかかる暗い葉（左から 11、上から 2）",
+	"image": { "element": "canopy_11_02_0" }
+}

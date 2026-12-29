@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "草 2-0",
+	"memo": "床の上に置く飾り（左から 2、上から 0）",
+	"image": { "element": "tuft_02_00_0" }
+}

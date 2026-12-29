@@ -1,0 +1,7 @@
+{
+	"type": "TileAttribute",
+	"formatVersion": 1,
+	"name": "滝 0-0",
+	"memo": "流れ落ちる水。縦に繰り返す（左から 0、上から 0）",
+	"chipImage": "fall_00_00"
+}

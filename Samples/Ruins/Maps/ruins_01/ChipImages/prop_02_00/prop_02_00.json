@@ -1,0 +1,7 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "置き物 2-0",
+	"memo": "つぼ、宝箱、骨、がれき。2 マス四方で 1 つ（左から 2、上から 0）",
+	"image": { "element": "prop_02_00_0" }
+}

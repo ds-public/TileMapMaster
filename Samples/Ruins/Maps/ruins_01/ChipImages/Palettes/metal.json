@@ -1,0 +1,15 @@
+{
+	"type": "TilePalette",
+	"formatVersion": 1,
+	"name": "金具",
+	"memo": "この見本で使う色。暗い順",
+	"maxColors": 16,
+	"colors": [
+		{ "name": "Color000", "color": "#FF140C08" },
+		{ "name": "Color001", "color": "#FF2E1E10" },
+		{ "name": "Color002", "color": "#FF5A4020" },
+		{ "name": "Color003", "color": "#FF8E6C38" },
+		{ "name": "Color004", "color": "#FFC8A262" },
+		{ "name": "Color005", "color": "#FFF4DCA0" }
+	]
+}

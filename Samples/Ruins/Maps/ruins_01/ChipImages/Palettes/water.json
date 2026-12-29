@@ -1,0 +1,17 @@
+{
+	"type": "TilePalette",
+	"formatVersion": 1,
+	"name": "水面",
+	"memo": "この見本で使う色。暗い順",
+	"maxColors": 16,
+	"colors": [
+		{ "name": "Color000", "color": "#FF02090B" },
+		{ "name": "Color001", "color": "#FF041215" },
+		{ "name": "Color002", "color": "#FF071D20" },
+		{ "name": "Color003", "color": "#FF0C2C2E" },
+		{ "name": "Color004", "color": "#FF144442" },
+		{ "name": "Color005", "color": "#FF236660" },
+		{ "name": "Color006", "color": "#FF4C9C90" },
+		{ "name": "Color007", "color": "#FF9ADCCB" }
+	]
+}

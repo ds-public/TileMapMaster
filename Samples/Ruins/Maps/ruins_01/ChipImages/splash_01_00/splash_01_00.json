@@ -1,0 +1,8 @@
+{
+	"type": "ChipImage",
+	"formatVersion": 1,
+	"name": "滝のしぶき 1-0",
+	"memo": "滝の下の端に置く（左から 1、上から 0）",
+	"image": { "element": "splash_01_00_0" },
+	"deployAnimation": "loop"
+}
