@@ -1,4 +1,4 @@
-"""チップ画像を縦横に並べて見るダイアログ。並びは属性の番号順で、番号は出力のマスの値になる。"""
+"""チップ画像を縦横に並べて見るダイアログ。左上を 0（空）とし、属性の番号の位置に置く。番号は出力のマスの値になる。"""
 
 import numpy as np
 from PySide6.QtCore import QRectF, Qt
@@ -6,6 +6,7 @@ from PySide6.QtGui import QColor, QPainter, QRegion
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPushButton, QScrollArea, QWidget, QVBoxLayout
 
 from ..adapters import settings
+from . import theme
 from .tips import Dialog, live
 from .widgets import checker, picture
 
@@ -25,11 +26,28 @@ def columns_for(size, count):
     return columns
 
 
+def placed(numbered, rest, size):
+    """(TIPS, RGBA) を並べる順の一覧と、横に並べる数。何も置かない場所の RGBA は None。
+
+    numbered は番号ごとの辞書。左上から数えた位置が番号と一致するよう、0 と欠番の場所も空ける。
+    番号のない rest は、番号と取り違えないよう、次の行の先頭から置く。
+    """
+    last = max(numbered, default=0)
+    columns = columns_for(size, last + 1 + len(rest))
+    cells = [("番号: 0\n空のマス", np.zeros((size, size, 4), np.uint8))]
+    cells += [numbered.get(index) or (f"番号: {index}\n使われていません", None) for index in range(1, last + 1)]
+    if rest:
+        cells += [("", None)] * (-len(cells) % columns) + rest
+    return cells, columns
+
+
 def arranged(tiles, size, columns):
-    """RGBA のチップを、左上から右へ、端まで来たら次の行へ並べた 1 枚の RGBA。余りは透明。"""
+    """RGBA のチップを、左上から右へ、端まで来たら次の行へ並べた 1 枚の RGBA。余りと None は透明。"""
     rows = max(-(-len(tiles) // columns), 1)
     image = np.zeros((rows * size, columns * size, 4), np.uint8)
     for number, tile in enumerate(tiles):
+        if tile is None:
+            continue
         y, x = divmod(number, columns)
         image[y * size:(y + 1) * size, x * size:(x + 1) * size] = tile
     return image
@@ -38,9 +56,11 @@ def arranged(tiles, size, columns):
 class Sheet(QWidget):
     """並べた絵。1 画素を、画面の物理画素の整数倍で表示する。"""
 
-    def __init__(self, tiles, tips, size, grid_color):
+    def __init__(self, cells, columns, size, grid_color):
         super().__init__()
-        self.tips, self.size_, self.columns = tips, size, columns_for(size, len(tiles))
+        self.tips, tiles = zip(*cells)
+        self.gaps = [number for number, tile in enumerate(tiles) if tile is None]
+        self.size_, self.columns = size, columns
         self.image = picture(arranged(tiles, size, self.columns))
         self.scale, self.grid = 1, False
         self.grid_color = QColor(grid_color or LINE)
@@ -61,11 +81,14 @@ class Sheet(QWidget):
         ratio = self.devicePixelRatioF()
         painter.scale(1 / ratio, 1 / ratio)
         width, height = self.image.width() * self.scale, self.image.height() * self.scale
-        # 余りの場所は、透明なチップと見分けられるよう、何も描かない。
+        # 余りと欠番の場所は、透明なチップと見分けられるよう、何も描かない。
         step, (full, rest) = self.size_ * self.scale, divmod(len(self.tips), self.columns)
         painter.setClipRegion(QRegion(0, 0, width + 1, full * step + 1).united(QRegion(0, full * step, rest * step + 1, step + 1))
                               if full and rest else QRegion(0, 0, (rest or self.columns) * step + 1, max(full, 1) * step + 1))
         painter.drawTiledPixmap(0, 0, width, height, self.ground)
+        for number in self.gaps:
+            y, x = divmod(number, self.columns)
+            painter.fillRect(x * step, y * step, step, step, theme.color("window"))
         painter.drawImage(QRectF(0, 0, width, height), self.image)
         if self.grid:
             for x in range(0, width + 1, step):
@@ -87,13 +110,13 @@ class Sheet(QWidget):
 
 
 class SheetDialog(Dialog):
-    """entries は (TIPS, RGBA) の一覧。その順に並べる。"""
+    """numbered は、属性の番号から (TIPS, RGBA) への辞書。rest は、番号のないチップ画像の一覧。"""
 
-    def __init__(self, parent, name, entries, size):
+    def __init__(self, parent, name, numbered, rest, size):
         super().__init__(parent)
         self.setWindowTitle(f"チップのプレビュー　{name}")
         layout = QVBoxLayout(self)
-        self.sheet = Sheet([pixels for _, pixels in entries], [tip for tip, _ in entries], size, settings.grid_color())
+        self.sheet = Sheet(*placed(numbered, rest, size), size, settings.grid_color())
         self.area = QScrollArea(alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop,
                                 verticalScrollBarPolicy=Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.area.setWidget(self.sheet)
@@ -110,7 +133,7 @@ class SheetDialog(Dialog):
         line.addWidget(close)
         layout.addLayout(line)
         layout.addWidget(self.area, 1)
-        self.count = len(entries)
+        self.count = len(numbered) + len(rest)
         self.grid.setChecked(settings.chips_grid())
         self.resize(self.wanted().boundedTo(parent.screen().availableGeometry().size() * 0.9))
 

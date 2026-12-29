@@ -596,6 +596,18 @@ def test_sheet_columns_and_order():
     assert image[0, 0, 0] == 1 and image[31, 511, 0] == 16 and image[32, 0, 0] == 17 and not image[32:, 32:].any()
 
 
+def test_sheet_places_match_numbers():
+    tile = np.full((8, 8, 4), 255, np.uint8)
+    cells, columns = sheet.placed({1: ("a", tile), 4: ("b", tile)}, [("c", tile)], 8)
+    # 左上は番号 0 の空。欠番も空け、番号のないものは次の行から置く。
+    assert columns == 16 and len(cells) == 17 and not cells[0][1].any()
+    assert [cells[n][0] for n in (0, 1, 2, 4, 16)] == ["番号: 0\n空のマス", "a", "番号: 2\n使われていません", "b", "c"]
+    assert [n for n, (_, pixels) in enumerate(cells) if pixels is None] == [2, 3, *range(5, 16)]
+    assert len(sheet.placed({}, [], 8)[0]) == 1
+    # 番号のないものがなければ、最後の番号で終わる。
+    assert len(sheet.placed({65535: ("a", tile)}, [], 8)[0]) == 65536
+
+
 def test_sheet_dialog(manage):
     window = manage.window
     seen = []
@@ -603,16 +615,24 @@ def test_sheet_dialog(manage):
     def look(dialog):
         dialog.show()
         view = dialog.sheet
-        # 属性の番号の順。使う属性のないチップ画像は最後。
-        size, names = manage.data.definition["chipSize"], ["soil", "grass", "alone"]
+        # 位置が属性の番号になる。使う属性のないチップ画像は、次の行から。
+        size, places = manage.data.definition["chipSize"], dict(soil=1, grass=2, alone=16)
         assert view.columns % 16 == 0 and view.scale >= 1 and not dialog.grid.isChecked()
         assert view.scale * view.image.width() <= dialog.area.viewport().width() * view.devicePixelRatioF()
-        for place, name in enumerate(names):
+        for name, place in places.items():
             tile = picture(window.chip_tile(name))
-            assert view.image.copy(place * size, 0, size, size) == tile
+            assert view.image.copy(place % 16 * size, place // 16 * size, size, size) == tile
+        assert view.image.pixelColor(0, 0).alpha() == 0 and dialog.count == 3
         step = size * view.scale / view.devicePixelRatioF()
-        assert view.at(QPointF(step * 1.5, step / 2)) == 1 and view.at(QPointF(step * len(names) + 1, 1)) is None
-        assert view.tips == ["ID: soil\n番号: 1", "草\nID: grass\n番号: 2", "ID: alone\n番号なし（使う属性がありません）"]
+        assert view.at(QPointF(step * 1.5, step / 2)) == 1 and view.at(QPointF(step * 1.5, step * 1.5)) is None
+        assert [view.tips[n] for n in (0, 1, 2, 3, 16)] == [
+            "番号: 0\n空のマス", "ID: soil\n番号: 1", "草\nID: grass\n番号: 2", "", "ID: alone\n番号なし（使う属性がありません）"]
+        # 空のマスには市松模様を敷き、何も置かない場所には敷かない。
+        shown, wide = view.grab().toImage(), size * view.scale
+
+        def colors(place):
+            return {shown.pixelColor(place * wide + x, y).name() for x in range(1, wide) for y in range(1, wide)}
+        assert len(colors(0)) == 2 and colors(3) == {sheet.theme.color("window").name()}
 
         def line():
             return view.grab().toImage().pixelColor(size * view.scale, 1)
