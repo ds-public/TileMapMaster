@@ -160,6 +160,7 @@ AI が `work end` を忘れるか中断した場合に備え、応答が終わ�
 | グリッドの色（マップ、プレビュー） | 表示ごとの既定の色 | `#AARRGGBB` |
 | プレビューの表示倍率（`previewZoom`） | 0（全体） | 0〜4 |
 | プレビューの移動の速さ（`previewSpeed`） | 120 px/秒 | 1〜4096 |
+| プレビューの全体マップ（`previewMap`） | `true` | `true`、`false` |
 | 画面の配色（`theme`） | Windows の設定に従う | `light`、`dark` |
 | TIPS の表示（`tips`） | `true` | `true`、`false` |
 

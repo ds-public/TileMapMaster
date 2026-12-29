@@ -96,6 +96,11 @@ def tips():
     return load().get("tips") is not False
 
 
+def preview_map():
+    """プレビューに全体マップを重ねるか。"""
+    return load().get("previewMap") is not False
+
+
 def preview_zoom():
     """プレビューの表示倍率。0 は、表示領域いっぱいに広げる。"""
     zoom = load().get("previewZoom")

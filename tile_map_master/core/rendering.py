@@ -113,6 +113,25 @@ def arrangement(scene):
     return {n: [(start - zero, repeat) for (start, repeat), zero in zip(place, corner)] for n, place in places.items()}
 
 
+def camera_range(scene, viewport):
+    """viewport が基準レイヤーからはみ出さないカメラの範囲。軸ごとに (最小, 最大) で返す。
+
+    レイヤーのほうが狭い軸では動かさない。レイヤー全体が入る位置のうち、原点に最も近いところに固定する。
+    """
+    base = scene.layers[scene.base]
+    result = []
+    for axis, (start, _), view, count in zip("xy", placement(base, True, scene.size, viewport, (0, 0), 0), viewport,
+                                             (base.definition["width"], base.definition["height"])):
+        ends = start, start + count * scene.size - view
+        if axis == "y":
+            # カメラの Y は上が正。
+            ends = -ends[1], -ends[0]
+        if ends[0] > ends[1]:
+            ends = (min(max(0, ends[1]), ends[0]),) * 2
+        result.append(ends)
+    return result
+
+
 def _cells(origin, step, count, start, length, repeat, size):
     """1 軸分の標本位置を、セル番号・有効なセル・チップ内の開始位置へ直す。見えなければ None。
 
@@ -283,18 +302,50 @@ class Renderer:
         target = slice(top, top + pixels.shape[0]), slice(left, left + pixels.shape[1])
         return pixels, target, self.partial[numbers].any()
 
+    def dots_size(self, layers=None):
+        """1 ドット表示の幅と高さ。"""
+        scene = self.scene
+        shown = [layer for n, layer in scene.layers.items() if layers is None or n in layers] or [scene.layers[scene.base]]
+        return tuple(max(layer.grid.shape[axis] for layer in shown) for axis in (1, 0))
+
     def dots(self, layers=None):
         """1 チップを 1 ドットで表す。時刻やスクロールによらない。"""
         scene = self.scene
         shown = [layer for n, layer in sorted(scene.layers.items()) if layers is None or n in layers]
-        shapes = [layer.grid.shape for layer in shown] or [scene.layers[scene.base].grid.shape]
-        image = np.full([max(sides) for sides in zip(*shapes)], _color(BACKGROUND), np.uint32)
-        colors = np.array([0, *(_color(look.representative) if look.initial["visible"] else 0
-                                for look in self.looks)], np.uint32)
+        image = np.full(self.dots_size(layers)[::-1], _color(BACKGROUND), np.uint32)
+        colors = self._colors()
         for layer in shown:
             height, width = layer.grid.shape
             _blend(image, colors[self.lookup[layer.grid]], (slice(height), slice(width)), False)
         return _unpacked(image)
+
+    def miniature(self, layers=None):
+        """基準レイヤーの範囲を、1 チップ 1 ドットの代表色で表す。
+
+        基準レイヤーと同じ動きをするレイヤーだけを、実際の位置で重ねる。ほかのレイヤーは、スクロールで位置がずれるため除く。
+        """
+        scene, colors = self.scene, self._colors()
+        shape = scene.layers[scene.base].grid.shape
+        image = np.full(shape, _color(BACKGROUND), np.uint32)
+        places = arrangement(scene)
+        for number, layer in sorted(scene.layers.items()):
+            scroll = layer.definition["scroll"]
+            together = number == scene.base or scroll["mode"] == "Follow" and all(scroll["factor"][axis] == 1 for axis in "xy")
+            if not together or layers is not None and number not in layers:
+                continue
+            lines, inside = [], []
+            for count, length, (start, repeat) in zip(shape, layer.grid.shape, places[number][::-1]):
+                # セルの中央に来るチップを使う。
+                line = (np.arange(count) * scene.size + scene.size // 2 - start) // scene.size
+                inside.append(np.full(count, True) if repeat else (line >= 0) & (line < length))
+                lines.append(line % length)
+            _blend(image, np.where(np.outer(*inside), colors[self.lookup[layer.grid[np.ix_(*lines)]]], 0).astype(np.uint32),
+                   np.s_[:, :], False)
+        return _unpacked(image)
+
+    def _colors(self):
+        """Look の番号ごとの代表色。空と、初期姿勢が非表示のものは 0。"""
+        return np.array([0, *(_color(look.representative) if look.initial["visible"] else 0 for look in self.looks)], np.uint32)
 
 
 def _enlarge(image, scale):

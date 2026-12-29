@@ -570,14 +570,15 @@ def test_preview_matches_the_renderer(gui):
     assert player.isVisible() and player.isWindow() and player.parentWidget() is window and window.mode == "map"
     assert not player.isModal() and preview.playing
     player.play.setChecked(False)
-    window.perform([dict(op="SetMap", screen=dict(width=96, height=54))])
+    player.map.setChecked(False)
+    window.perform([dict(op="SetMap", screen=dict(width=32, height=18))])
     gui.tab.camera, gui.tab.time = [7, -3], 1_600_000
-    expected = Renderer(scene_from_map(gui.data)).draw((96, 54), (7, -3), 1_600_000)
+    expected = Renderer(scene_from_map(gui.data)).draw((32, 18), (7, -3), 1_600_000)
     width, height = preview.extent()
     for zoom in (1, 2, 3):
         player.choose_zoom(zoom)
-        area = preview.area(96, 54)
-        assert (area.width(), area.height()) == (96 * zoom, 54 * zoom)
+        area = preview.area(32, 18)
+        assert (area.width(), area.height()) == (32 * zoom, 18 * zoom)
         assert (area.left(), area.top()) == ((width - area.width()) // 2, (height - area.height()) // 2)
         seen = shot(preview)[:height, :width].copy()
         inside = seen[area.top():area.bottom() + 1, area.left():area.right() + 1]
@@ -585,9 +586,9 @@ def test_preview_matches_the_renderer(gui):
         inside[..., :3] = 0
         assert not seen[..., :3].any()
     player.choose_zoom(0)
-    area = preview.area(96, 54)
+    area = preview.area(32, 18)
     assert area.width() == width or area.height() == height
-    assert abs(area.width() / area.height() - 96 / 54) < 0.02 and area.width() <= width and area.height() <= height
+    assert abs(area.width() / area.height() - 32 / 18) < 0.02 and area.width() <= width and area.height() <= height
     player.change_view(1)
     dots, place = Renderer(scene_from_map(gui.data)).dots(), preview.area(*Renderer(scene_from_map(gui.data)).dots().shape[1::-1])
     seen = shot(preview)
@@ -618,6 +619,7 @@ def test_preview_keys_scroll_layers(gui, monkeypatch):
     window, player, preview = gui.window, gui.window.player, gui.window.preview
     window.show_preview()
     player.play.setChecked(False)
+    player.set_screen(16, 10)
     player.speed.setValue(100)
     assert settings.preview_speed() == 100
     key = Qt.Key
@@ -660,6 +662,7 @@ def test_preview_camera_and_time(gui):
     window.show_preview()
     player.play.setChecked(False)
     gui.tab.time = 0
+    player.set_screen(16, 10)
     preview.scale = 4
     for _ in range(3):
         preview.pan(2, 2)
@@ -689,6 +692,64 @@ def test_preview_camera_and_time(gui):
     window.show_preview()
     window.tabs.setCurrentIndex(0)
     assert not player.isVisible() and not preview.playing
+
+
+def test_preview_stays_inside_the_base_layer(gui):
+    window, player, preview = gui.window, gui.window.player, gui.window.preview
+    window.show_preview()
+    player.play.setChecked(False)
+    player.set_screen(32, 18)
+    preview.limit()
+    scene = preview.renderer.scene
+    base = scene.layers[scene.base]
+    size = [count * scene.size for count in base.grid.shape[::-1]]
+
+    def place():
+        return [start for start, _ in placement(base, True, scene.size, preview.screen_size(), gui.tab.camera, 0)]
+    for move, expected in (((-9999, 9999), (0, 0)), ((9999, -9999), (32 - size[0], 18 - size[1]))):
+        preview.move_camera(*move)
+        assert place() == list(expected) and gui.tab.remainder == [0, 0]
+        cursor, area = preview.map_cursor(), preview.map_area()
+        ends = (cursor.left() - area.x(), cursor.top() - area.y()) if move[0] < 0 else \
+            (cursor.right() - area.x() - area.width(), cursor.bottom() - area.y() - area.height())
+        assert np.allclose(ends, 0, atol=1e-6)
+    # 端で止まった後は、すぐに戻れる。
+    preview.move_camera(-1, 1)
+    assert place() == [33 - size[0], 19 - size[1]]
+    # 画面のほうが広ければ動かない。解像度を変えたときも収め直す。
+    player.set_screen(size[0] + 40, 18)
+    preview.limit()
+    fixed = gui.tab.camera[0]
+    preview.move_camera(50, 0)
+    assert gui.tab.camera[0] == fixed and 0 <= place()[0] <= 40
+    player.change_view(1)
+    preview.move_camera(5000, 5000)
+    preview.limit()
+    assert gui.tab.dots_offset == [0, 0]
+    assert not player.map.isEnabled()
+
+
+def test_preview_map(gui):
+    window, player, preview = gui.window, gui.window.player, gui.window.preview
+    window.show_preview()
+    player.play.setChecked(False)
+    preview.limit()
+    area = preview.map_area()
+    assert area.right() < preview.extent()[0] and area.center().x() > preview.extent()[0] / 2 > area.width()
+    shown = shot(preview).copy()
+    player.map.setChecked(False)
+    assert not settings.preview_map()
+    hidden = shot(preview).copy()
+    changed = np.argwhere((shown != hidden).any(axis=2))
+    assert len(changed) and changed[:, 1].min() >= area.left() - 4 and changed[:, 0].max() <= area.bottom() + 4
+    player.map.setChecked(True)
+    shot(preview)
+    before = preview.map_image
+    shot(preview)
+    assert preview.map_image is before
+    gui.drag((0, 0), (5, 0))
+    shot(preview)
+    assert preview.map_image is not before
 
 
 def test_preview_closes_for_ai(gui):

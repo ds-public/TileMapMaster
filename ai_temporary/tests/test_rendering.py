@@ -15,7 +15,7 @@ from tile_map_master.cli import execute
 from tile_map_master.core.animation import POSE, evaluate, frame_at, posed
 from tile_map_master.core.colors import rgba
 from tile_map_master.core.model import Layer
-from tile_map_master.core.rendering import ZOOMS, Look, Renderer, Scene, placement
+from tile_map_master.core.rendering import ZOOMS, Look, Renderer, Scene, camera_range, placement
 
 SCROLL = dict(mode="Follow", offset=dict(x=0, y=0), velocity=dict(x=0, y=0), factor=dict(x=1, y=1))
 
@@ -256,6 +256,38 @@ def test_dots():
     assert renderer.dots()[..., 2].tolist() == [[1, 1, 1, 1], [1, 0, 0, 0]]
     assert renderer.dots([1])[..., 2].tolist() == [[0, 0], [4, 0]]
     assert renderer.dots([]).tolist() == [[[0, 0, 0, 255]] * 4]
+
+
+def test_miniature():
+    """基準レイヤーと同じ動きのレイヤーだけを、実際の位置で重ねる。"""
+    image = np.zeros((8, 8, 4), np.uint8)
+    looks = [make_look(image, representative=f"#FF00000{n}") for n in range(1, 5)] + [make_look(image, representative="#00000000")]
+    follow = dict(mode="Follow", repeat=dict(x=False, y=False))
+    layers = {0: make_layer([[1, 5, 1, 1]] * 2, (0, 0)),
+              1: make_layer([[2]], (0, 0), factor=dict(x=1, y=1), offset=dict(x=11, y=0), **follow),
+              2: make_layer([[3]], (0, 0), factor=dict(x=0.5, y=1), offset=dict(x=0, y=0), **follow),
+              3: make_layer([[4]], (0, 0), mode="Auto", velocity=dict(x=9, y=9))}
+    renderer = Renderer(Scene(8, 0, layers, looks))
+    # 11 px のずれは、セルの中央が入る 1 列目に当たる。上下は左下が起点なので、下の行になる。
+    assert renderer.miniature()[..., 2].tolist() == [[1, 0, 1, 1], [1, 2, 1, 1]]
+    assert renderer.miniature([0])[..., 2].tolist() == [[1, 0, 1, 1]] * 2
+    layers[1].definition["scroll"]["repeat"]["x"] = True
+    assert renderer.miniature([1])[..., 2].tolist() == [[0] * 4, [2] * 4]
+
+
+@pytest.mark.parametrize("pivot", [(0, 0), (0.5, 0.5), (1, 0.25)])
+def test_camera_range(pivot):
+    scene = Scene(8, 0, {0: make_layer([[1] * 5] * 3, pivot)}, [])
+    for view in ((16, 9), (15, 24), (100, 60)):
+        ranges = camera_range(scene, view)
+        starts = [[start for start, _ in placement(scene.layers[0], True, 8, view, ends, 0)] for ends in zip(*ranges)]
+        for axis, (side, length) in enumerate(zip(view, (40, 24))):
+            low, high = ranges[axis]
+            places = sorted(start[axis] for start in starts)
+            if side <= length:
+                assert places == [side - length, 0]
+            else:
+                assert low == high and 0 <= places[0] <= side - length
 
 
 # ---- render コマンド

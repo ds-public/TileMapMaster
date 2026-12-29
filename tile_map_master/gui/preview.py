@@ -8,13 +8,14 @@
 from math import floor, trunc
 import time
 
-from PySide6.QtCore import QRect, Qt, QTimer, Signal
-from PySide6.QtGui import QPainter
+import numpy as np
+from PySide6.QtCore import QRect, QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QImage, QPainter, QPen
 from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ..adapters import settings
 from ..application.queries import screen
-from ..core.rendering import GRID, Renderer, scene_from_map
+from ..core.rendering import GRID, Renderer, camera_range, placement, scene_from_map
 from .surface import Surface
 from .tips import attach
 from .widgets import Flow, Number, quiet
@@ -26,6 +27,11 @@ LONGEST = 0.1
 SIZES = ((256, 224), (320, 180), (384, 216), (480, 270), (640, 360))
 # 0 は、縦横比を保って表示領域いっぱいに広げる。
 ZOOMS = {0: "全体", 1: "1倍", 2: "2倍", 3: "3倍", 4: "4倍"}
+# 全体マップの、表示領域に対する幅と高さの上限、端からの間隔、最小の辺（物理画素）。
+MAP_SHARE = (0.3, 0.3)
+MAP_MARGIN = 12
+MAP_LEAST = 4
+MAP_FRAME = "#FFCE65"
 KEY = Qt.Key
 # カメラの向き。Y は上が正。
 MOVES = {KEY.Key_Left: (-1, 0), KEY.Key_A: (-1, 0), KEY.Key_Right: (1, 0), KEY.Key_D: (1, 0),
@@ -43,6 +49,9 @@ class Preview(Surface):
         super().__init__()
         self.grid = False
         self.grid_color = GRID
+        # 全体マップを重ねるか。絵は、配置か大きさが変わるまで使い回す。
+        self.show_map = settings.preview_map()
+        self.map_key = self.map_image = None
         self.playing = False
         # 0 なら全体。
         self.scale = 0
@@ -140,10 +149,13 @@ class Preview(Surface):
         painter = QPainter(self)
         painter.fillRect(self.rect(), Qt.GlobalColor.black)
         if self.tab is not None:
+            self.limit()
             image = self.picture(*self.screen_size())
             # 以後は物理画素の座標で描く。補間はしない。
             painter.scale(1 / self.devicePixelRatioF(), 1 / self.devicePixelRatioF())
             painter.drawImage(self.area(image.width(), image.height()), image)
+            if self.show_map and not self.tab.dots:
+                self.draw_map(painter)
         painter.end()
         if self.tab is not None:
             self.cost = (time.perf_counter() - started) * 1000
@@ -151,6 +163,48 @@ class Preview(Surface):
             if self.playing or self.held:
                 # 描画が重くても、入力を処理する時間を必ず残す。
                 self.timer.start(max(2, round(INTERVAL - self.cost)))
+
+    # ---- 全体マップ
+
+    def map_area(self):
+        """全体マップを置く範囲。表示領域の右上に、縦横比を保って収める。物理画素で返す。"""
+        rows, columns = self.renderer.scene.layers[self.renderer.scene.base].grid.shape
+        width, height = self.extent()
+        scale = min(width * MAP_SHARE[0] / columns, height * MAP_SHARE[1] / rows)
+        sides = [max(MAP_LEAST, round(count * scale)) for count in (columns, rows)]
+        return QRect(width - MAP_MARGIN - sides[0], MAP_MARGIN, *sides)
+
+    def map_cursor(self):
+        """全体マップの中で、ゲーム画面に映っている範囲。物理画素で返す。"""
+        area, scene, view = QRectF(self.map_area()), self.renderer.scene, self.screen_size()
+        base = scene.layers[scene.base]
+        start = [place for place, _ in placement(base, True, scene.size, view, self.tab.camera, 0)]
+        ratio = [side / (count * scene.size) for side, count in zip((area.width(), area.height()), base.grid.shape[::-1])]
+        seen = QRectF(area.x() - start[0] * ratio[0], area.y() - start[1] * ratio[1], view[0] * ratio[0], view[1] * ratio[1])
+        return seen & area
+
+    def draw_map(self, painter):
+        area, shown = self.map_area(), self.shown()
+        scene = self.renderer.scene
+        key = [self.renderer, scene.base, area.size(), shown, *(scene.layers[n] for n in {*shown, scene.base})]
+        if not self.map_key or len(key) != len(self.map_key) or \
+                any(a is not b and (not isinstance(a, (int, list, type(area.size()))) or a != b) for a, b in zip(key, self.map_key)):
+            pixels = np.ascontiguousarray(self.renderer.miniature(shown))
+            rows, columns = pixels.shape[:2]
+            image = QImage(pixels.data, columns, rows, columns * 4, QImage.Format.Format_RGBA8888)
+            # 縮めるときは、細い地形が消えないように平均する。
+            smooth = area.width() < columns or area.height() < rows
+            self.map_image = image.scaled(area.size(), Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation
+                                          if smooth else Qt.TransformationMode.FastTransformation).copy()
+            self.map_key = key
+        painter.fillRect(area.adjusted(-2, -2, 2, 2), QColor("#8FA0B8"))
+        painter.drawImage(area, self.map_image)
+        # 明るい地形の上でも見えるように、暗い線で縁取る。
+        for color, width in (("#000000", 4), (MAP_FRAME, 2)):
+            pen = QPen(QColor(color), width)
+            pen.setJoinStyle(Qt.PenJoinStyle.MiterJoin)
+            painter.setPen(pen)
+            painter.drawRect(self.map_cursor())
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -179,6 +233,23 @@ class Preview(Surface):
                 tab.dots_offset[axis] += whole if axis else -whole
             else:
                 tab.camera[axis] += whole
+        self.limit()
+
+    def limit(self):
+        """表示する範囲を、基準レイヤーの中に収める。1 ドット表示では、絵の端が表示領域の内側に入らないようにする。"""
+        tab = self.tab
+        self.prepare()
+        if tab.dots:
+            place, ends = tab.dots_offset, []
+            for outer, side in zip(self.extent(), self.renderer.dots_size(self.shown())):
+                spare = min(outer - side, 0)
+                ends.append((spare - spare // 2, -(spare // 2)))
+        else:
+            place, ends = tab.camera, camera_range(self.renderer.scene, self.screen_size())
+        for axis, (least, most) in enumerate(ends):
+            if not least <= place[axis] <= most:
+                place[axis] = min(max(place[axis], least), most)
+                tab.remainder[axis] = 0
 
     def pan(self, x, y):
         # 表示はドラッグした方向へ動くので、カメラは逆へ動く。
@@ -270,9 +341,11 @@ class PreviewWindow(QWidget):
         self.view.activated.connect(self.change_view)
         self.grid = QCheckBox("グリッド", checked=preview.grid)
         self.grid.toggled.connect(self.show_grid)
+        self.map = QCheckBox("全体マップ", checked=preview.show_map)
+        self.map.toggled.connect(self.show_map)
         bar.add(self.play, reset, home, QLabel("表示"), self.zoom, QLabel("移動 px/秒"), self.speed,
-                self.sizes, self.width_, QLabel("×"), self.height_, self.source, self.view, self.grid)
-        for widget in (self.play, reset, home, self.zoom, self.sizes, self.source, self.view, self.grid):
+                self.sizes, self.width_, QLabel("×"), self.height_, self.source, self.view, self.map, self.grid)
+        for widget in (self.play, reset, home, self.zoom, self.sizes, self.source, self.view, self.map, self.grid):
             # キーはいつでもカメラの操作に使う。
             widget.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         for box in (self.speed, self.width_, self.height_):
@@ -332,6 +405,11 @@ class PreviewWindow(QWidget):
         self.canvas.grid = on
         self.canvas.update()
 
+    def show_map(self, on):
+        self.canvas.show_map = on
+        settings.save(previewMap=on)
+        self.canvas.update()
+
     def change_speed(self):
         self.canvas.speed = self.speed.number()
         settings.save(previewSpeed=self.canvas.speed)
@@ -383,6 +461,8 @@ class PreviewWindow(QWidget):
         self.source.setCurrentIndex(self.source.findData(tab.source))
         self.view.setCurrentIndex(tab.dots)
         self.zoom.setEnabled(not tab.dots)
+        self.map.setEnabled(not tab.dots)
+        self.map.setToolTip("1 ドット表示では、全体がそのまま見えます" if tab.dots else "")
         self.zoom.setToolTip("1 ドット表示は等倍に固定されます" if tab.dots else "")
         for box, value in zip((self.width_, self.height_), self.canvas.screen_size()):
             with quiet(box):
