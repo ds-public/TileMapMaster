@@ -96,6 +96,18 @@ def tips():
     return load().get("tips") is not False
 
 
+def preview_zoom():
+    """プレビューの表示倍率。0 は、表示領域いっぱいに広げる。"""
+    zoom = load().get("previewZoom")
+    return zoom if type(zoom) is int and 0 <= zoom <= 4 else 0
+
+
+def preview_speed():
+    """プレビューで、キーでカメラを動かす速さ（px/秒）。"""
+    speed = load().get("previewSpeed")
+    return speed if type(speed) is int and 1 <= speed <= 4096 else 120
+
+
 def recent():
     found = load().get("recentProjects", [])
     return [item for item in found if isinstance(item, str)] if isinstance(found, list) else []

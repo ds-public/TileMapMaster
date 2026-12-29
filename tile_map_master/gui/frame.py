@@ -17,7 +17,7 @@ from .drawing import LABELS, PIXEL_TOOLS
 from .help import open_page
 from .home import Home
 from .layers import LayerList, LayerSettings
-from .preview import Preview, PreviewBar
+from .preview import PreviewWindow
 from .studio import Studio, scrolled
 from .tips import SWITCH, Tips, attach
 from .widgets import Flow, Memo, panel, quiet
@@ -82,6 +82,8 @@ class Frame(QMainWindow):
         for item in (self.cell_label, self.zoom_label, self.lock_label, self.output_label,
                      self.warning_button):
             self.statusBar().addPermanentWidget(item)
+        self.player = PreviewWindow(self)
+        self.preview = self.player.canvas
         self.tips_box = QCheckBox("TIPS", checked=Tips.enabled, focusPolicy=Qt.FocusPolicy.NoFocus, toolTip=SWITCH)
         self.tips_box.clicked.connect(self.set_tips)
         self.statusBar().addPermanentWidget(self.tips_box)
@@ -121,8 +123,12 @@ class Frame(QMainWindow):
         box = QWidget(objectName="panel")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(8, 8, 8, 8)
-        self.canvas, self.preview = Canvas(self), Preview()
+        self.canvas = Canvas(self)
         tools = Flow()
+        self.scope = QComboBox()
+        self.scope.addItems(["選択レイヤー", "全レイヤー"])
+        self.scope.activated.connect(lambda place: self.set_whole(bool(place)))
+        tools.add(self.scope)
         self.tool_buttons = {}
         for name, (text, key) in TOOLS.items():
             button = self.tool_buttons[name] = QPushButton(f"{text}  {key}", checkable=True, autoExclusive=True)
@@ -143,21 +149,11 @@ class Frame(QMainWindow):
             check.setToolTip(tip)
             check.toggled.connect(lambda on, name=name: self.set_option(name, on))
             tools.add(check)
-        self.preview_bar = PreviewBar(self, self.preview)
-        self.bars, self.views = [tools, self.preview_bar], QStackedWidget()
-        for bar, view in zip(self.bars, (self.canvas, self.preview)):
-            layout.addWidget(bar)
-            self.views.addWidget(view)
-        self.preview_bar.hide()
-        self.banner = QLabel(objectName="warning", wordWrap=True)
-        self.banner.hide()
-        layout.addWidget(self.banner)
-        layout.addWidget(self.views, 1)
+        layout.addWidget(tools)
+        layout.addWidget(self.canvas, 1)
         self.canvas.hovered.connect(self.show_cell)
         self.canvas.zoomed.connect(self.show_zoom)
         self.canvas.picked.connect(self.pick_attribute)
-        self.preview.moved.connect(self.show_zoom)
-        self.preview.drawn.connect(lambda: self.cell_label.setText(self.preview.state()))
         return box
 
     def build_right(self):
@@ -233,7 +229,8 @@ class Frame(QMainWindow):
             ("表示", (
                 ("mode_map", "マップ", "F1", lambda: self.set_mode("map")),
                 ("mode_image", "画像", "F2", lambda: self.set_mode("image")),
-                ("mode_preview", "プレビュー", "F3", lambda: self.set_mode("preview")))),
+                None,
+                ("preview", "プレビュー…", "F3", self.show_preview))),
             ("管理", (
                 ("deploy", "デプロイ…", "Ctrl+Shift+D", self.deploy),
                 None,
@@ -278,7 +275,7 @@ class Frame(QMainWindow):
         line = QHBoxLayout(corner)
         line.setContentsMargins(0, 2, 8, 2)
         for name, text in (("undo", "元に戻す"), ("redo", "やり直す"), ("save", "保存"), ("deploy", "デプロイ"), (None, ""), ("mode_map", "F1 マップ"),
-                           ("mode_image", "F2 画像"), ("mode_preview", "F3 プレビュー")):
+                           ("mode_image", "F2 画像"), (None, ""), ("preview", "F3 プレビュー")):
             if name is None:
                 line.addSpacing(16)
                 continue
@@ -356,10 +353,10 @@ class Frame(QMainWindow):
             self.attributes.show_items(data.attributes, self.canvas.key, tab.attribute)
             self.chips.show_items({name: chip.definition for name, chip in data.chips.items()}, data.chips, tab.chip)
             self.show_attribute()
-            self.preview_bar.refresh()
+            self.scope.setCurrentIndex(tab.whole)
             self.show_zoom()
             self.canvas.update()
-            self.preview.update()
+        self.player.refresh()
         if self.tab is None:
             # 閉じたマップの項目を、後から描こうとしないようにする。
             self.attributes.show_items({}, None, None)
@@ -385,8 +382,7 @@ class Frame(QMainWindow):
         if self.tab and self.mode != "image":
             with quiet(self.zoom_box):
                 self.zoom_box.setCurrentIndex(ZOOMS.index(self.tab.zoom))
-            zoom = self.tab.zoom if self.mode == "map" else 100 if self.tab.dots else self.tab.preview_zoom
-            self.zoom_label.setText(f"{zoom}%")
+            self.zoom_label.setText(f"{self.tab.zoom}%")
 
     def update_status(self):
         self.lock_label.setText("" if not self.space else "AI の作業中" if self.work_lock.suspended else "編集中" if self.space.holding else "閲覧中")
@@ -409,7 +405,9 @@ class Frame(QMainWindow):
         """使えない操作を無効にし、理由を示す。"""
         tab = self.tab
         session = tab.session if tab else None
-        mapping = tab is not None and self.mode == "map"
+        placing = tab is not None and self.mode == "map"
+        mapping = placing and not tab.whole
+        watching = "全レイヤーの表示中は編集できません"
         drawing = tab is not None and self.mode == "image"
         pixels = drawing and tab.element
         none = "マップを開いてください"
@@ -419,8 +417,8 @@ class Frame(QMainWindow):
             save_all=(any(t.session.dirty for t in self.opened), "未保存の変更がありません"), close_map=(tab, none),
             undo=(tab and session.undo_stack, "元に戻せる操作がありません"), redo=(tab and session.redo_stack, "やり直せる操作がありません"),
             paste=(mapping and self.clipboard, "コピーした配置がありません"), map_settings=(tab, none), mode_map=(tab, none),
-            mode_image=(tab, none), mode_preview=(tab, none),
-            select_all=(mapping or pixels, "マップモードと画像モードで使います"))
+            mode_image=(tab, none), preview=(tab, none),
+            select_all=(mapping or pixels, watching if placing else "マップモードと画像モードで使います"))
         for name in ("deploy", "validate", "find_uses"):
             rules[name] = tab, none
         for name in ("validate_all", "show_history", "show_recovery"):
@@ -430,14 +428,18 @@ class Frame(QMainWindow):
         for name in ("cut", "copy", "clear", "deselect"):
             chosen = mapping and tab.selection or pixels and (tab.marquee or self.studio.canvas.floating)
             rules[name] = chosen, "範囲を選択してください"
+        if placing and tab.whole:
+            for name in ("cut", "copy", "paste", "clear", "deselect"):
+                rules[name] = False, watching
         if pixels:
             # 画像では、範囲を選んでいなければ全体をコピーする。
             rules["copy"] = True, ""
             rules["clear"] = rules["clear"][0] or self.studio.timeline.table.chosen, "範囲かキーを選択してください"
         for name in PIXEL_TOOLS:
             usable = mapping and name in TOOLS or pixels
-            rules[f"tool_{name}"] = usable, "画像モードで使います" if mapping else "マップモードと画像モードで使います"
-            self.actions_[f"tool_{name}"].setText(TOOLS[name][0] if mapping and name in TOOLS else LABELS[name])
+            rules[f"tool_{name}"] = usable, "画像モードで使います" if placing and name not in TOOLS else \
+                watching if placing else "マップモードと画像モードで使います"
+            self.actions_[f"tool_{name}"].setText(TOOLS[name][0] if placing and name in TOOLS else LABELS[name])
         foreign = pixels and any("chipImage" in image for image in self.studio.images())
         for name in ("import_png", "reduce_colors", "replace_color", "detach", "manage_palettes", *(item[0] for item in TURNS)):
             rules[name] = pixels, "画像モードで使います"
@@ -455,7 +457,10 @@ class Frame(QMainWindow):
             if name in self.shortcuts:
                 self.shortcuts[name].setEnabled(bool(ready))
                 self.shortcuts[name].setToolTip(f"{action.text()}  {action.shortcut().toString()}" if ready else reason)
-        for name in ("map", "image", "preview"):
+        for widget in (*self.tool_buttons.values(), self.checks["show_others"], self.checks["skip_empty"]):
+            widget.setEnabled(mapping or not placing)
+        self.scope.setToolTip("ゲームと同じ位置に重ねます。カメラは原点、時刻は 0 です" if placing and tab.whole else "")
+        for name in ("map", "image"):
             for item in (self.actions_[f"mode_{name}"], self.shortcuts[f"mode_{name}"]):
                 item.setChecked(self.mode == name)
         chosen = tab is not None and tab.attribute is not None

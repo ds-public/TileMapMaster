@@ -102,7 +102,7 @@ class Management:
     def load_output(self):
         """必要なら出力データを読み込み、プレビューを更新する。"""
         tab = self.tab
-        if tab and self.mode == "preview" and tab.source == "deployed":
+        if tab and self.player.isVisible() and tab.source == "deployed":
             if self.busy or self.asking:
                 QTimer.singleShot(100, self.load_output)
                 return
@@ -128,9 +128,9 @@ class Management:
         return runtime.status(session.folder, session.name, session.saved.revision)
 
     def show_source(self):
-        """プレビューの入力元についての注意を、画面の上に示す。"""
+        """プレビューの入力元についての注意を、プレビューの窓の上に示す。"""
         tab, text = self.tab, ""
-        if tab and self.mode == "preview" and tab.source == "deployed" and tab.output:
+        if tab and tab.source == "deployed" and tab.output:
             _, scene, reason = tab.output
             if reason:
                 text = f"出力データを読み込めないため、制作データを表示しています。{reason}"
@@ -138,8 +138,8 @@ class Management:
                 text = "出力データがないため、制作データを表示しています。"
             elif not self.output_state()["upToDate"]:
                 text = "出力後に制作データが変更されています。"
-        self.banner.setText(text)
-        self.banner.setVisible(bool(text))
+        self.player.banner.setText(text)
+        self.player.banner.setVisible(bool(text))
 
     # ---- 保存履歴
 
@@ -400,6 +400,7 @@ class Management:
     def show_place(self, layer, cell=None):
         """レイヤーを選び、セルを画面の中央に表示する。"""
         self.set_mode("map")
+        self.set_whole(False)
         self.select_layer(layer)
         if cell:
             self.set_tool("select")

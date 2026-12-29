@@ -132,39 +132,39 @@ def test_deploy_over_foreign_files(manage, sandbox):
 
 def test_preview_source(manage, sandbox):
     window = manage.window
-    window.set_mode("preview")
-    bar = window.preview_bar.source
+    window.show_preview()
+    bar = window.player.source
     bar.setCurrentIndex(1)
     bar.activated.emit(1)
-    assert "出力データがない" in window.banner.text() and window.banner.isVisible()
+    assert "出力データがない" in window.player.banner.text() and window.player.banner.isVisible()
     plain = window.preview.render(200, 120).copy()
     manage.steps = [lambda d: d.accept()]
     window.deploy()
-    assert not window.banner.isVisible() and (window.preview.render(200, 120) == plain).all()
+    assert not window.player.banner.isVisible() and (window.preview.render(200, 120) == plain).all()
     assert window.preview.renderer.scene is manage.tab.output[1]
     # 未保存の変更は、出力データの表示には出ない。保存すると、古いことを知らせる。
     window.perform([dict(op="FillRect", layer=0, rect=[0, 0, 6, 4], attribute="grass")])
-    assert (window.preview.render(200, 120) == plain).all() and not window.banner.isVisible()
+    assert (window.preview.render(200, 120) == plain).all() and not window.player.banner.isVisible()
     window.save_tabs([manage.tab])
-    assert "出力後に制作データが変更されています" in window.banner.text()
+    assert "出力後に制作データが変更されています" in window.player.banner.text()
     assert (window.preview.render(200, 120) == plain).all()
     window.set_source("authoring")
-    assert not window.banner.isVisible() and not (window.preview.render(200, 120) == plain).all()
+    assert not window.player.banner.isVisible() and not (window.preview.render(200, 120) == plain).all()
     # 壊れた出力は、理由を示して制作データを表示する。
     (sandbox.map / "Output" / "Demo" / "Map.json").write_bytes(b"{")
     window.set_source("deployed")
-    assert "読み込めない" in window.banner.text() and manage.tab.output[1] is None
-    window.set_mode("map")
-    assert not window.banner.isVisible()
+    assert "読み込めない" in window.player.banner.text() and manage.tab.output[1] is None
+    window.set_source("authoring")
+    assert not window.player.banner.isVisible()
 
 
 def test_preview_follows_outside_deploy(manage):
     window = manage.window
-    window.set_mode("preview")
+    window.show_preview()
     window.set_source("deployed")
     assert manage.cli("deploy", "Demo")["success"]
     window.check_outside()
-    assert not window.banner.isVisible() and window.output_label.text() == "出力は最新"
+    assert not window.player.banner.isVisible() and window.output_label.text() == "出力は最新"
 
 
 # ---- 保存履歴
@@ -391,10 +391,10 @@ def test_targets(manage, file, check):
 
 def test_target_cell(manage):
     window = manage.window
-    window.set_mode("preview")
+    window.set_whole(True)
     window.target(Problem("INVALID_VALUE", "試験", file="GridMaps/Layer_1.json", cell=[2, 1]))()
     manage.qtbot.wait(20)
-    assert window.mode == "map" and manage.tab.layer == 1 and tuple(manage.tab.selection) == (2, 1, 1, 1)
+    assert window.mode == "map" and not manage.tab.whole and manage.tab.layer == 1 and tuple(manage.tab.selection) == (2, 1, 1, 1)
 
 
 def test_target_in_other_map(manage):

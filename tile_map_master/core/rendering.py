@@ -106,6 +106,13 @@ def placement(layer, is_base, size, viewport, camera, time):
     return result
 
 
+def arrangement(scene):
+    """カメラが原点、時刻が 0 のときの、基準レイヤーの左上から見た各レイヤーの左上と、繰り返しの有無。"""
+    places = {n: placement(layer, n == scene.base, scene.size, (0, 0), (0, 0), 0) for n, layer in scene.layers.items()}
+    corner = [start for start, _ in places[scene.base]]
+    return {n: [(start - zero, repeat) for (start, repeat), zero in zip(place, corner)] for n, place in places.items()}
+
+
 def _cells(origin, step, count, start, length, repeat, size):
     """1 軸分の標本位置を、セル番号・有効なセル・チップ内の開始位置へ直す。見えなければ None。
 
@@ -208,6 +215,24 @@ class Renderer:
         self._compose(image, [(0, layer)], [place], step)
         if above:
             above._compose(image, [(0, layer)], [place], step)
+        return _unpacked(_enlarge(image, scale))[:shape[0], :shape[1]]
+
+    def overview(self, shape, origin, zoom, layers=None, above=None):
+        """カメラが原点、時刻が 0 のときの位置で、レイヤーを重ねて描く。表示する場所を動かしても、重なり方は変わらない。
+
+        origin は、基準レイヤーの左上から測った、出力の左上の論理座標。layers は表示するレイヤー番号。
+        above は、基準レイヤーの配置を別の絵柄で重ねて描く Renderer。
+        """
+        self._advance(0)
+        scale, step = max(zoom // 100, 1), max(100 // zoom, 1)
+        image = np.full([-(-side // scale) for side in shape], _color(BACKGROUND), np.uint32)
+        places = {n: [(start - moved, repeat) for (start, repeat), moved in zip(place, origin)]
+                  for n, place in arrangement(self.scene).items()}
+        shown = [(n, layer) for n, layer in sorted(self.scene.layers.items()) if layers is None or n in layers]
+        self._compose(image, shown, places, step)
+        base = self.scene.base
+        if above and (layers is None or base in layers):
+            above._compose(image, [(base, self.scene.layers[base])], places, step)
         return _unpacked(_enlarge(image, scale))[:shape[0], :shape[1]]
 
     def _lines(self, count, start, scale, step):

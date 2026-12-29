@@ -159,6 +159,7 @@ class WorkLock:
     def suspend(self, current):
         self.suspended = True
         Tips.shared().hide()
+        self.window.player.close()
         self.curtain.start(current)
         self.window.update_status()
 

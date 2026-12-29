@@ -10,7 +10,7 @@ pytest.importorskip("pytestqt")
 
 from PySide6 import QtGui
 from PySide6.QtCore import QEvent, QPoint, QPointF, Qt
-from PySide6.QtGui import QMouseEvent, QWheelEvent
+from PySide6.QtGui import QFocusEvent, QMouseEvent, QWheelEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -19,7 +19,7 @@ from tile_map_master.application.saving import create_project
 from tile_map_master.application.session import whole
 from tile_map_master.cli import execute
 from tile_map_master.core.model import Layer
-from tile_map_master.core.rendering import Renderer, scene_from_map
+from tile_map_master.core.rendering import Renderer, placement, scene_from_map
 from tile_map_master.gui.canvas import stamp
 from tile_map_master.gui.widgets import identity
 from tile_map_master.gui.window import Window
@@ -514,37 +514,153 @@ def test_collision_stamp():
     assert 24 <= (stamp(dict(shape="Polygon", points=[[0, 8], [8, 0], [8, 8]]), 8)[..., 3] > 0).sum() <= 36
 
 
+def test_whole_view(gui):
+    """全レイヤーを、カメラが原点のときのゲームと同じ重なり方で表示する。その間は配置を変えられない。"""
+    window, canvas = gui.window, gui.window.canvas
+    for pivot in (dict(x=0, y=1), dict(x=0.5, y=0.5)):
+        window.perform([dict(op="SetLayer", layer=0, pivot=pivot, offset=dict(x=5, y=-3))])
+    window.checks["show_grid"].setChecked(False)
+    window.select_layer(0)
+    gui.tab.origin = [-3, 2]
+    before = gui.tab.origin
+    window.scope.setCurrentIndex(1)
+    window.scope.activated.emit(1)
+    assert gui.tab.whole and not canvas.reveal()
+    base = gui.data.layers[gui.data.definition["baseLayer"]["number"]]
+    rows, columns = base.grid.shape
+    size = gui.data.definition["chipSize"]
+    for zoom in (100, 200, 50):
+        gui.tab.zoom, gui.tab.origin = zoom, [0, 0]
+        seen = shot(canvas)
+        # 基準レイヤーがちょうど収まるビューポートなら、左上がそろう。
+        expected = Renderer(scene_from_map(gui.data)).draw((columns * size, rows * size), zoom=zoom)
+        height, width = expected.shape[:2]
+        assert np.array_equal(seen[1:height, 1:width], expected[1:, 1:]), zoom
+    # 選択レイヤーも、非表示にできる。
+    everything = canvas.render(200, 120).copy()
+    for number in gui.data.layers:
+        window.toggle_layer(number)
+    assert not np.array_equal(canvas.render(200, 120), everything) and not canvas.render(200, 120)[..., :3].any()
+    for number in gui.data.layers:
+        window.toggle_layer(number)
+    grid, stack = gui.grid(), len(gui.tab.session.undo_stack)
+    gui.drag((0, 0), (3, 0))
+    gui.key(Qt.Key.Key_A, CTRL)
+    assert gui.grid() == grid and len(gui.tab.session.undo_stack) == stack and gui.tab.selection is None
+    assert not window.tool_buttons["pen"].isEnabled() and "全レイヤー" in window.actions_["tool_pen"].toolTip()
+    gui.tab.zoom = 100
+    window.set_whole(False)
+    window.set_whole(True)
+    window.set_whole(False)
+    assert window.tool_buttons["pen"].isEnabled()
+    gui.tab.origin = list(before)
+    window.set_whole(True)
+    window.set_whole(False)
+    assert gui.tab.origin == before
+    gui.drag((0, 0))
+    assert len(gui.tab.session.undo_stack) == stack + 1
+
+
 def test_preview_matches_the_renderer(gui):
-    """未保存の変更も含めて、CLI と同じ描画結果になる。"""
-    window, preview = gui.window, gui.window.preview
+    """未保存の変更も含めて、CLI と同じ描画結果を、選んだ倍率で中央に表示する。"""
+    window, player, preview = gui.window, gui.window.player, gui.window.preview
     gui.drag((0, 0), (5, 0))
     gui.key(Qt.Key.Key_F3)
-    window.preview_bar.checks["frame"].setChecked(False)
+    # 主画面に属する窓にして、つねに手前に出す。モードは変わらない。
+    assert player.isVisible() and player.isWindow() and player.parentWidget() is window and window.mode == "map"
+    assert not player.isModal() and preview.playing
+    player.play.setChecked(False)
+    window.perform([dict(op="SetMap", screen=dict(width=96, height=54))])
     gui.tab.camera, gui.tab.time = [7, -3], 1_600_000
-    for zoom in (200, 50):
-        preview.set_zoom(zoom)
-        seen = shot(preview)
-        # 拡大率によっては、画像のほうが端数の分だけ大きい。
-        width, height = preview.extent()
-        seen = seen[:height, :width]
-        view = [-(-side * 100 // zoom) for side in (width, height)]
-        expected = Renderer(scene_from_map(gui.data)).draw(view, (7, -3), 1_600_000, zoom, None, True)
-        assert np.array_equal(seen, expected[:height, :width])
-    window.preview_bar.checks["frame"].setChecked(True)
-    box = preview.screen_box()
-    assert (box.width(), box.height()) == (192, 108)
-    window.preview_bar.change_view(1)
+    expected = Renderer(scene_from_map(gui.data)).draw((96, 54), (7, -3), 1_600_000)
+    width, height = preview.extent()
+    for zoom in (1, 2, 3):
+        player.choose_zoom(zoom)
+        area = preview.area(96, 54)
+        assert (area.width(), area.height()) == (96 * zoom, 54 * zoom)
+        assert (area.left(), area.top()) == ((width - area.width()) // 2, (height - area.height()) // 2)
+        seen = shot(preview)[:height, :width].copy()
+        inside = seen[area.top():area.bottom() + 1, area.left():area.right() + 1]
+        assert np.array_equal(inside, expected.repeat(zoom, 0).repeat(zoom, 1))
+        inside[..., :3] = 0
+        assert not seen[..., :3].any()
+    player.choose_zoom(0)
+    area = preview.area(96, 54)
+    assert area.width() == width or area.height() == height
+    assert abs(area.width() / area.height() - 96 / 54) < 0.02 and area.width() <= width and area.height() <= height
+    player.change_view(1)
+    dots, place = Renderer(scene_from_map(gui.data)).dots(), preview.area(*Renderer(scene_from_map(gui.data)).dots().shape[1::-1])
     seen = shot(preview)
-    dots = Renderer(scene_from_map(gui.data)).dots()
-    place = preview.dots_box
     assert np.array_equal(seen[place.top():place.bottom() + 1, place.left():place.right() + 1], dots)
-    assert not window.zoom_box.isHidden() and not window.preview_bar.zoom.isEnabled()
+    assert not player.zoom.isEnabled()
+
+
+def test_preview_zoom_that_does_not_fit(gui):
+    window, player, preview = gui.window, gui.window.player, gui.window.preview
+    player.resize(900, 600)
+    window.show_preview()
+    player.choose_zoom(4)
+    assert settings.preview_zoom() == 4 and preview.scale == preview.largest() < 4
+    assert not player.zoom.model().item(4).isEnabled() and player.zoom.currentData() == preview.scale
+    player.set_screen(64, 36)
+    assert preview.scale == player.zoom.currentData() == 4 and player.zoom.model().item(4).isEnabled()
+    player.turn(-1)
+    assert preview.scale == 3
+    settings.save(previewZoom=9, previewSpeed="x")
+    assert settings.preview_zoom() == 0 and settings.preview_speed() == 120
+
+
+def test_preview_keys_scroll_layers(gui, monkeypatch):
+    """矢印と WASD で動く。レイヤーは係数の分だけ、自動移動のレイヤーは時刻の分だけ動く。"""
+    from tile_map_master.gui import preview as module
+    clock = [100.0]
+    monkeypatch.setattr(module.time, "perf_counter", lambda: clock[0])
+    window, player, preview = gui.window, gui.window.player, gui.window.preview
+    window.show_preview()
+    player.play.setChecked(False)
+    player.speed.setValue(100)
+    assert settings.preview_speed() == 100
+    key = Qt.Key
+    for keys, moved in (((key.Key_Right,), (5, 0)), ((key.Key_D, key.Key_Right), (5, 0)), ((key.Key_A,), (-5, 0)),
+                        ((key.Key_W,), (0, 5)), ((key.Key_Down, key.Key_Left), (-5, -5)), ((key.Key_S, key.Key_Up), (0, 0))):
+        player.canvas.home()
+        for one in keys:
+            QTest.keyPress(preview, one)
+        clock[0] += 0.05
+        for one in keys:
+            QTest.keyRelease(preview, one)
+        assert np.allclose(np.add(gui.tab.camera, gui.tab.remainder), moved, atol=1e-6), keys
+    assert not preview.held and gui.window.canvas.tab.origin is not None
+    # 押したまま窓を離れたら止まる。長く止まっても飛ばない。
+    preview.home()
+    QTest.keyPress(preview, key.Key_D)
+    clock[0] += 60
+    preview.step(clock[0])
+    assert gui.tab.camera[0] == 10
+    QApplication.sendEvent(preview, QFocusEvent(QEvent.Type.FocusOut))
+    clock[0] += 0.05
+    preview.step(clock[0])
+    assert gui.tab.camera[0] == 10
+    data = gui.data
+    back = next(n for n in data.layers if n != data.definition["baseLayer"]["number"])
+    window.perform([dict(op="SetLayer", layer=back, mode="Follow", factor=dict(x=0.5, y=0.5))])
+    preview.prepare()
+    scene = preview.renderer.scene
+
+    def left(number, camera, time=0):
+        return placement(scene.layers[number], number == scene.base, scene.size, (384, 216), camera, time)[0][0]
+    assert left(scene.base, (0, 0)) - left(scene.base, (40, 0)) == 40 and left(back, (0, 0)) - left(back, (40, 0)) == 20
+    window.perform([dict(op="SetLayer", layer=back, mode="Auto", velocity=dict(x=-8, y=0))])
+    preview.prepare()
+    assert left(back, (40, 0), 2_000_000) - left(back, (0, 0)) == -16
 
 
 def test_preview_camera_and_time(gui):
-    window, preview = gui.window, gui.window.preview
-    window.set_mode("preview")
-    preview.set_zoom(400)
+    window, player, preview = gui.window, gui.window.player, gui.window.preview
+    window.show_preview()
+    player.play.setChecked(False)
+    gui.tab.time = 0
+    preview.scale = 4
     for _ in range(3):
         preview.pan(2, 2)
     # 4 倍では 6 px の移動が 1.5 px に当たる。端数は繰り越す。
@@ -553,18 +669,33 @@ def test_preview_camera_and_time(gui):
     assert gui.tab.camera == [-2, 2]
     preview.home()
     assert gui.tab.camera == [0, 0]
-    window.preview_bar.play.setChecked(True)
+    player.play.setChecked(True)
     gui.qtbot.wait(120)
-    window.preview_bar.play.setChecked(False)
+    player.play.setChecked(False)
     stopped = gui.tab.time
     assert 80_000 < stopped < 1_000_000
     gui.qtbot.wait(30)
     assert preview.now() == stopped
-    window.preview_bar.play.setChecked(True)
+    # 主画面で編集しても、開いたまま動き続ける。Esc で閉じると止まる。
+    player.play.setChecked(True)
+    window.set_mode("image")
     window.set_mode("map")
-    assert not preview.playing
-    window.preview_bar.set_screen(320, 180)
+    gui.drag((0, 0))
+    assert preview.playing and player.isVisible()
+    QTest.keyClick(preview, Qt.Key.Key_Escape)
+    assert not preview.playing and not player.isVisible()
+    player.set_screen(320, 180)
     assert gui.data.editor["screen"] == dict(width=320, height=180) and gui.tab.session.dirty
+    window.show_preview()
+    window.tabs.setCurrentIndex(0)
+    assert not player.isVisible() and not preview.playing
+
+
+def test_preview_closes_for_ai(gui):
+    from tile_map_master.adapters import work
+    gui.window.show_preview()
+    gui.window.work_lock.suspend(work.Work())
+    assert not gui.window.player.isVisible()
 
 
 def test_layer_is_shown_after_selecting(gui):
@@ -738,9 +869,9 @@ def test_work_blocks_editing(gui):
     import time
     from PySide6.QtCore import QTimer
     seen = []
-    QTimer.singleShot(50, lambda: (gui.key(Qt.Key.Key_F3), seen.append((gui.window.mode, gui.window.busy))))
+    QTimer.singleShot(50, lambda: (gui.key(Qt.Key.Key_F3), seen.append((gui.window.player.isVisible(), gui.window.busy))))
     assert gui.window.work("試験", lambda: time.sleep(0.3) or 5) == 5
-    assert seen == [("map", True)] and not gui.window.busy
+    assert seen == [(False, True)] and not gui.window.busy
     with pytest.raises(ZeroDivisionError):
         gui.window.work("試験", lambda: 1 // 0)
     assert gui.window.centralWidget().isEnabled()

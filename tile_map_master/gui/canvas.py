@@ -1,5 +1,6 @@
 """マップモードのキャンバス。選択レイヤーのセルを編集する。"""
 
+from copy import copy
 import json
 
 import numpy as np
@@ -10,7 +11,7 @@ from ..core.animation import POSE
 from ..core.layers import write_rows
 from ..core.model import Layer
 from ..core.painting import line
-from ..core.rendering import Look, Renderer, Scene, scene_from_map
+from ..core.rendering import Look, Renderer, Scene, arrangement, scene_from_map
 from . import theme
 from .surface import Surface
 
@@ -91,6 +92,9 @@ class Canvas(Surface):
         blank = ~tiles.any(axis=(1, 2))
         blank[0] = False
         tiles[blank] = marker(scene.size)
+        # 全レイヤーの表示では、目印を出さない。
+        self.plain = copy(self.renderer)
+        self.plain.lookup = np.where(blank[self.renderer.lookup], 0, self.renderer.lookup)
         looks = {}
         for name in data.names:
             shape = data.attributes[name].get("collision", {"shape": "None"}) if name else {"shape": "None"}
@@ -120,12 +124,42 @@ class Canvas(Surface):
     def layer(self):
         return self.tab.session.data.layers[self.tab.layer]
 
+    @property
+    def ground(self):
+        """座標の起点と、表示範囲の基準にするレイヤー。"""
+        data = self.tab.session.data
+        return data.layers[data.definition["baseLayer"]["number"]] if self.tab.whole else self.layer
+
+    def arrange(self):
+        """全レイヤーの表示に使う場面を、編集中のデータに合わせる。"""
+        self.prepare()
+        data, scene = self.tab.session.data, self.plain.scene
+        scene.layers, scene.base = data.layers, data.definition["baseLayer"]["number"]
+        return scene
+
+    def set_whole(self, on):
+        """表示を切り替える。選択レイヤーの同じ場所が、画面の同じ位置に残るようにする。"""
+        if on == self.tab.whole:
+            return
+        place = arrangement(self.arrange())[self.tab.layer]
+        self.tab.whole = on
+        self.tab.origin = [n + (start if on else -start) for n, (start, _) in zip(self.tab.origin, place)]
+        self.cell = None
+        self.hovered.emit(None)
+        self.reveal()
+        self.update()
+
     def corner(self):
         """左上の論理座標。縮小表示で絵柄がちらつかないよう、間引きの単位に揃える。"""
         step = max(100 // self.zoom, 1)
         return [int(n // step) * step for n in self.tab.origin]
 
     def render(self, width, height):
+        if self.tab.whole:
+            scene = self.arrange()
+            shown = [number for number in scene.layers if number not in self.tab.hidden]
+            return self.plain.overview((height, width), self.corner(), self.zoom, shown,
+                                       self.collisions if self.show_collision else None).copy()
         self.prepare()
         layer = self.layer
         if self.draft is not None:
@@ -147,14 +181,15 @@ class Canvas(Surface):
 
     def decorate(self, painter):
         width, height = self.extent()
-        rows, columns = self.layer.grid.shape
+        rows, columns = self.ground.grid.shape
         area = self.box(0, 0, columns, rows)
         view = QRect(0, 0, width, height)
         inside = area & view
-        for rect in (QRect(0, 0, width, inside.top()), QRect(0, inside.bottom() + 1, width, height),
-                     QRect(0, 0, inside.left(), height), QRect(inside.right() + 1, 0, width, height)) \
-                if not inside.isEmpty() else (view,):
-            painter.fillRect(rect & view, theme.color("outside"))
+        if not self.tab.whole:
+            for rect in (QRect(0, 0, width, inside.top()), QRect(0, inside.bottom() + 1, width, height),
+                         QRect(0, 0, inside.left(), height), QRect(inside.right() + 1, 0, width, height)) \
+                    if not inside.isEmpty() else (view,):
+                painter.fillRect(rect & view, theme.color("outside"))
         step = self.size_ * self.zoom // 100
         if self.show_grid and step >= 4 and not inside.isEmpty():
             painter.setPen(self.grid_color)
@@ -165,6 +200,8 @@ class Canvas(Surface):
             painter.drawLines([QLine(inside.left(), y, inside.right(), y) for y in range(first, inside.bottom() + 1, step)])
         painter.setPen(QColor("#5D7590"))
         painter.drawRect(area.adjusted(-1, -1, 0, 0))
+        if self.tab.whole:
+            return
         if self.drag and self.drag["tool"] == "rect":
             self.outline(painter, self.box(*self.drag["rect"]), "#FFCE65")
         if self.tab.selection:
@@ -190,7 +227,7 @@ class Canvas(Surface):
         return tuple(int((n * 100 / self.zoom + start) // self.size_) for n, start in zip((x, y), self.corner()))
 
     def contains(self, cell):
-        rows, columns = self.layer.grid.shape
+        rows, columns = self.ground.grid.shape
         return 0 <= cell[0] < columns and 0 <= cell[1] < rows
 
     def pan(self, x, y):
@@ -204,8 +241,8 @@ class Canvas(Surface):
         self.update()
 
     def fit(self):
-        """レイヤー全体が入る最大の倍率で、中央に表示する。"""
-        sides = [n * self.size_ for n in self.layer.grid.shape[::-1]]
+        """レイヤー全体（全レイヤーの表示では、基準レイヤー）が入る最大の倍率で、中央に表示する。"""
+        sides = [n * self.size_ for n in self.ground.grid.shape[::-1]]
         view = self.extent()
         zoom = max((z for z in (25, 50, 100, 200, 400) if all(n * z // 100 <= v for n, v in zip(sides, view))), default=25)
         self.tab.zoom = zoom
@@ -215,7 +252,7 @@ class Canvas(Surface):
 
     def reveal(self):
         """レイヤーがまったく見えない位置にあれば、倍率を変えずに中央へ移す。"""
-        rows, columns = self.layer.grid.shape
+        rows, columns = self.ground.grid.shape
         if not self.box(0, 0, columns, rows).intersects(QRect(0, 0, *self.extent())):
             self.tab.origin = [(n * self.size_ - v * 100 / self.zoom) / 2 for n, v in zip((columns, rows), self.extent())]
 
@@ -227,6 +264,8 @@ class Canvas(Surface):
         return name, self.tab.session.data.names.index(name) + 1 if name else 0
 
     def press(self, x, y, modifiers):
+        if self.tab.whole:
+            return
         cell = self.point(x, y)
         if self.floating:
             block, left, top = self.floating
@@ -311,7 +350,7 @@ class Canvas(Surface):
 
     def pick(self, x, y):
         cell = self.point(x, y)
-        if self.contains(cell):
+        if self.contains(cell) and not self.tab.whole:
             value = self.layer.grid[cell[1], cell[0]]
             self.picked.emit(self.tab.session.data.names[value - 1] if value else None)
 

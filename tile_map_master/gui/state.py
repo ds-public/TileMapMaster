@@ -17,12 +17,13 @@ class Tab:
     hidden: set = field(default_factory=set)
     attribute: str = None
     zoom: int = 200
+    # マップモードで、全レイヤーをまとめて表示しているか。その間は origin を基準レイヤーの左上から測る。
+    whole: bool = False
     # 初めて表示するときに、全体が入るように決める。
     origin: list = None
     selection: tuple = None
     camera: list = field(default_factory=lambda: [0, 0])
     remainder: list = field(default_factory=lambda: [0, 0])
-    preview_zoom: int = 200
     time: int = 0
     # プレビューの入力元。output は、読み込んだ時点の印、Scene、読み込めない理由。
     source: str = "authoring"

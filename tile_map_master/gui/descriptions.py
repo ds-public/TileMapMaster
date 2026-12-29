@@ -12,7 +12,7 @@ MEMO = "人間と AI が内容を理解するための説明です。ゲーム�
 
 def describe(window):
     """主画面の部品に、まとめて付ける。"""
-    layers, attributes, bar = window.layer_settings, window.attribute_settings, window.preview_bar
+    layers, attributes, bar = window.layer_settings, window.attribute_settings, window.player
     studio = window.studio
     chip, line = studio.settings, studio.timeline
     for widgets, texts in (
@@ -27,8 +27,6 @@ def describe(window):
             (window.attribute_buttons, dict(
                 create="属性を新しく作ります", duplicate="選んだ属性を複製します", rename="選んだ属性の ID を変えます",
                 delete="選んだ属性を削除します")),
-            (bar.checks, dict(
-                grid="セルの境目に線を表示します", frame="ゲーム画面の範囲を枠で示します", hide_outside="ゲーム画面の外を隠します")),
             (studio.tool_buttons, dict(
                 pen="選んだ色で描きます", erase="透明にします", pick="絵の色を拾います", fill="つながった同じ色を、選んだ色に変えます",
                 line="ドラッグで直線を引きます", rect="ドラッグで矩形を描きます", ellipse="ドラッグで楕円を描きます",
@@ -54,7 +52,9 @@ def describe(window):
             (attributes.numbers, "当たり判定の座標です。図の上でも変えられます"),
             (attributes.strings, "ゲームで使う文字列です。ダブルクリックで書き換えます"),
             (window.attributes.search, SEARCH), (window.chips.search, SEARCH), (studio.elements.search, SEARCH), (studio.chips.search, SEARCH),
-            (bar.view, "表示のしかたを選びます"), (bar.zoom, f"表示倍率を選びます。{WHEEL}"),
+            (window.scope, "選択レイヤーを編集するか、全レイヤーをまとめて見るかを選びます"),
+            (bar.view, "「1 ドット」は、1 チップを 1 ドットで表します"), (bar.zoom, f"ゲーム画面の大きさを選びます。「全体」は、できるだけ大きく示します。{WHEEL}"),
+            (bar.speed, "矢印キーと WASD でカメラを動かす速さです"), (bar.grid, "セルの境目に線を表示します"),
             (bar.play, "アニメーションと自動のスクロールを、再生または一時停止します"), (bar.sizes, "ゲーム画面の寸法を、よく使うものから選びます"),
             (studio.palette_box, "この画像に使うパレットを選びます"), (studio.mode_box, "パレットにない色の扱いを選びます"), (chip.memo, MEMO), (chip.rotation, "初期姿勢の回転を選びます"),
             (chip.color, f"絵に掛け合わせる色です。{COLOR}"), (chip.manual, "1 ドット表示に使う色の決め方を選びます"),

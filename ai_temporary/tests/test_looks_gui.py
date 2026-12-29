@@ -181,7 +181,7 @@ def test_shown_at_once_and_hidden(gui):
     assert Tips.shared().label.textFormat() == Qt.TextFormat.PlainText
     QApplication.sendEvent(button, QEvent(QEvent.Type.Leave))
     assert shown() is None
-    enter(window.preview_bar.width_)
+    enter(window.player.width_)
     assert shown() == "上下キーで増減できます\n入力できる範囲: 1～4096"
     window.work_lock.suspend(work.Work())
     assert shown() is None

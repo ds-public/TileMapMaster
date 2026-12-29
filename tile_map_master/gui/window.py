@@ -605,6 +605,7 @@ class Window(Management, Frame):
                 # 未保存の変更は、保存か破棄を選び終えている。
                 self.saving.task.cancel()
                 self.saving.wait()
+            self.player.close()
             settings.save(window=bytes(self.saveGeometry().toBase64()).decode())
             event.accept()
 
@@ -759,33 +760,40 @@ class Window(Management, Frame):
         QTimer.singleShot(0, self.load_output)
 
     def attach(self, tab):
-        """表示するマップを切り替える。再生は止める。"""
+        """表示するマップを切り替える。"""
         if self.tab:
-            self.preview_bar.play.setChecked(False)
             self.canvas.cancel()
         self.studio.attach(tab)
-        self.tab = self.canvas.tab = self.preview.tab = tab
+        self.tab = self.canvas.tab = tab
+        self.player.attach_tab(tab)
         self.canvas.cell = None
         if tab:
             tab.fit()
 
     def show_page(self):
+        if self.tab is None:
+            self.player.close()
         self.pages.setCurrentWidget(self.home if self.tab is None else self.studio if self.mode == "image" else self.columns)
 
     def set_mode(self, mode):
         self.commit_editing()
         self.mode = mode
-        if mode != "preview":
-            self.preview_bar.play.setChecked(False)
         self.studio.leave()
         self.show_page()
-        place = int(mode == "preview")
-        self.views.setCurrentIndex(place)
-        for number, bar in enumerate(self.bars):
-            bar.setVisible(number == place)
         self.show_cell(None)
         self.refresh()
+
+    def show_preview(self):
+        """主画面の手前にプレビューを出す。編集を続けると、その内容を映す。"""
+        self.commit_editing()
+        self.player.open()
         self.load_output()
+
+    def set_whole(self, on):
+        """マップモードの表示を、選択レイヤーだけか、全レイヤーかに切り替える。"""
+        self.commit_editing()
+        self.canvas.set_whole(on)
+        self.refresh()
 
     def edit_chip(self, name):
         """チップ画像を画像モードで開く。"""
