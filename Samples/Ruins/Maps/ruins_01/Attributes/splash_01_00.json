@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 113,
 	"name": "滝のしぶき 1-0",
 	"memo": "滝の下の端に置く（左から 1、上から 0）",
 	"chipImage": "splash_01_00"

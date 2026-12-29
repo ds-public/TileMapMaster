@@ -432,7 +432,7 @@ def test_collision_is_edited_by_dragging(gui):
 
 
 def test_names_and_tips(gui):
-    """一覧と選択欄には名前だけを示し、ID と説明は TIPS に出す。"""
+    """一覧と選択欄には名前だけを示し、ID、番号、説明は TIPS に出す。"""
     window, panel = gui.window, gui.window.attribute_settings
     tip = Qt.ItemDataRole.ToolTipRole
     window.pick_attribute("grass")
@@ -446,7 +446,7 @@ def test_names_and_tips(gui):
     model = window.attributes.model
     shown = {model.index(n).data(): model.index(n).data(tip) for n in range(model.rowCount())}
     # 名前がなければ ID を、説明がなければ ID だけを示す。
-    assert shown == {"空セル（消去）": "空セル（消去）", "草": "ID: grass\n歩ける地面\n<b>下は土</b>", "soil": "ID: soil"}
+    assert shown == {"空セル（消去）": "空セル（消去）", "草": "ID: grass\n番号: 2\n歩ける地面\n<b>下は土</b>", "soil": "ID: soil\n番号: 1"}
     assert not QtGui.Qt.mightBeRichText(shown["草"])
     assert panel.name.text() == "草" and panel.name.toolTip() == shown["草"] and panel.memo.text() == "歩ける地面\n<b>下は土</b>"
     window.attributes.search.setText("歩ける")

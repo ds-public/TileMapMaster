@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 447,
 	"name": "つたの先 1-1",
 	"memo": "「つた」の下の端（左から 1、上から 1）",
 	"chipImage": "ivy_end_01_01"

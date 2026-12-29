@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 13,
 	"name": "見えない壁",
 	"memo": "マップの左右の端に置き、外へ出られないようにする",
 	"chipImage": "clear",

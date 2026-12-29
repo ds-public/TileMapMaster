@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 10,
 	"name": "右下がりの坂",
 	"memo": "歩いて下りられる。左隣に「草地」か坂を続ける",
 	"chipImage": "slope",

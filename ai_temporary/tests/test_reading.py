@@ -356,6 +356,27 @@ def test_decimals_stay_exact(sandbox):
     assert velocity == dict(x=Decimal("0.1"), y=Decimal("-12.3456"))
 
 
+def test_attribute_numbers(sandbox):
+    """番号のない属性には、使っていない番号を ID の順で付ける。重複は問題とする。"""
+    def load():
+        return Project(sandbox.root).load("Demo")
+    sandbox.change("Attributes/soil.json", index=5)
+    sandbox.put("Attributes/b.json", sandbox.head("TileAttribute", chipImage="soil"))
+    sandbox.put("Attributes/a.json", sandbox.head("TileAttribute", chipImage="soil"))
+    data = load()
+    assert not data.problems and data.unnumbered == {"a", "b"}
+    assert {name: item["index"] for name, item in data.attributes.items()} == dict(a=6, b=7, grass=2, soil=5)
+    # 上限まで使っていれば、空いている小さい番号を付ける。
+    sandbox.change("Attributes/soil.json", index=65535)
+    assert {name: item["index"] for name, item in load().attributes.items()} == dict(a=1, b=3, grass=2, soil=65535)
+    sandbox.change("Attributes/soil.json", index=2)
+    problem, = load().problems
+    assert problem.code == "INVALID_VALUE" and problem.place["file"] == "Attributes/soil.json" and "grass" in problem.message
+    for index in (0, 65536, "1"):
+        sandbox.change("Attributes/soil.json", index=index)
+        assert load().problems
+
+
 def test_former_names(sandbox):
     """0.1.0 までの displayName を name として読み、保存すると新しい形になる。"""
     files = ("Attributes/grass.json", "ChipImages/grass/grass.json", "ChipImages/grass/Animations/wave.json",
@@ -370,7 +391,7 @@ def test_former_names(sandbox):
     # 保存し直していないレイヤーも、出力では新しい形になる。
     assert execute(["deploy", "Demo", "--project", str(sandbox.root)])["success"]
     shipped = json.loads((sandbox.map / "Output/Demo/GridMaps/Layer_0.json").read_bytes())
-    assert shipped["name"] == "旧" and "displayName" not in shipped and shipped["rows"] == sandbox.read(files[3])["rows"]
+    assert shipped["name"] == "旧" and "displayName" not in shipped
     source = sandbox.root / "operations.json"
     source.write_bytes(json.dumps(dict(type="Operations", formatVersion=1, operations=[
         dict(op="SetAttribute", id="grass", memo="説明"), dict(op="SetChipImage", id="grass", memo="説明"),

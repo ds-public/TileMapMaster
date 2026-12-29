@@ -171,6 +171,9 @@ class Frame(QMainWindow):
             catalog.view.setToolTip("ダブルクリックすると、チップ画像を画像モードで開きます")
         self.catalogs.addTab(self.attributes, "属性")
         self.catalogs.addTab(self.chips, "チップ画像")
+        self.sheet_button = QPushButton("チップのプレビュー")
+        self.sheet_button.clicked.connect(lambda: self.guard(self.show_sheet))
+        self.catalogs.setCornerWidget(self.sheet_button)
         layout.addWidget(self.catalogs, 1)
         line = QHBoxLayout()
         self.attribute_buttons = {}
@@ -467,6 +470,7 @@ class Frame(QMainWindow):
         for button, ready, reason in (
                 (self.add_button, layers < 8, "レイヤーは 8 枚までです"),
                 (self.delete_button, layers > 1, "最後のレイヤーは削除できません"),
+                (self.sheet_button, tab and session.data.chips, "チップ画像がありません"),
                 (self.attribute_buttons["create"], tab and session.data.chips, "チップ画像がありません"),
                 *((self.attribute_buttons[name], chosen, "属性を選んでください") for name in ("duplicate", "rename", "delete"))):
             button.setEnabled(bool(ready))

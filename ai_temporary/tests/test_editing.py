@@ -247,7 +247,7 @@ def test_duplicate_and_detach(sandbox):
     assert set(data.chips["copy"].elements) == {"grass_0", "grass_1"} and not data.chips["shared"].elements
     assert data.chips["copy"].definition == data.chips["grass"].definition
     assert data.chips["shared"].definition["image"] == dict(chipImage="grass", element="grass_0")
-    assert data.attributes["copy"] == data.attributes["grass"] and not data.chips["soil"].elements["blank"].any()
+    assert data.attributes["copy"] == data.attributes["grass"] | dict(index=3) and not data.chips["soil"].elements["blank"].any()
     assert np.array_equal(data.chips["soil"].elements["soil_1"], data.chips["grass"].elements["grass_0"])
     apply(sandbox, dict(op="DetachImage", id="shared"), dict(op="DetachImage", id="soil"))
     data = load(sandbox)

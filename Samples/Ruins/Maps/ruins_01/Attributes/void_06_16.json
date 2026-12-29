@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 43,
 	"name": "遠い壁 6-16",
 	"memo": "最も奥の闇に並ぶ柱とアーチ。横に 8 マスで繰り返す（左から 6、上から 16）",
 	"chipImage": "void_06_16"

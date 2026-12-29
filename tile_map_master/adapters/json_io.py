@@ -17,8 +17,8 @@ from ..core.problem import Problem, Problems
 
 SCHEMA_DIR = Path(__file__).resolve().parents[1] / "schema"
 KINDS = ("ChipAnimation", "ChipImage", "ChipImageEditor", "CommandResult", "MapEditor", "Operations",
-         "RuntimeAnimations", "RuntimeAttributes", "RuntimeChipImages", "RuntimeTileMap", "TileAttribute", "TileMap",
-         "TileMapLayer", "TileMapProject", "TilePalette")
+         "RuntimeAnimations", "RuntimeAttributes", "RuntimeChipImages", "RuntimeTileMap", "RuntimeTileMapLayer",
+         "TileAttribute", "TileMap", "TileMapLayer", "TileMapProject", "TilePalette")
 
 
 def _unique(pairs):

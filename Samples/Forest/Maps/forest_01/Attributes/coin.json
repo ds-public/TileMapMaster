@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 2,
 	"name": "コイン",
 	"memo": "取ると 1 枚増える。足場の上に並べる",
 	"chipImage": "coin",

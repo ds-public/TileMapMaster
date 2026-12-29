@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 457,
 	"name": "置き物 4-0",
 	"memo": "つぼ、宝箱、骨、がれき。2 マス四方で 1 つ（左から 4、上から 0）",
 	"chipImage": "prop_04_00"

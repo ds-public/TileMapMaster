@@ -7,15 +7,18 @@ import sys
 import threading
 import time
 
+import numpy as np
 import pytest
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QPointF, Qt, QTimer
 from PySide6.QtWidgets import QApplication
 
 from tile_map_master.adapters import autosaves, history, settings
 from tile_map_master.application.session import whole
 from tile_map_master.core import progress
 from tile_map_master.core.problem import Problem, Problems
+from tile_map_master.gui import sheet
 from tile_map_master.gui.dialogs import Busy, DeployDialog, Listing
+from tile_map_master.gui.widgets import picture
 
 from test_gui import CTRL, Driver, blank, gui  # noqa: F401
 from test_saving import tree
@@ -82,6 +85,26 @@ def test_deploy(manage, sandbox):
     manage.drag((0, 0))
     manage.key(Qt.Key.Key_S, CTRL)
     assert window.output_label.text() == "出力が古い"
+
+
+def test_deploy_adds_numbers(manage, sandbox):
+    """番号のない以前のデータをデプロイしても、開いているマップは読み直されず、続けて編集できる。"""
+    window = manage.window
+    for name in ("grass", "soil"):
+        sandbox.change(f"Attributes/{name}.json", index=None)
+    session = manage.tab.session
+    session.load()
+    window.refresh()
+    data = manage.data
+    assert session.data.unnumbered == {"grass", "soil"} and not session.dirty
+    manage.steps = [lambda d: d.accept()]
+    window.deploy()
+    assert window.output_state()["upToDate"] and window.output_label.text() == "出力は最新"
+    window.check_outside()
+    assert manage.tab.session.data.attributes is data.attributes and not session.saved.unnumbered
+    manage.drag((0, 0))
+    manage.key(Qt.Key.Key_S, CTRL)
+    assert not session.dirty and sandbox.read("Attributes/grass.json")["index"] == 1
 
 
 def test_deploy_size_mode(manage):
@@ -558,3 +581,59 @@ def test_window_placement(manage, qtbot):
     other.watch.stop()
     # 画面より大きい場合は、Qt が収まる大きさへ直す。
     assert other.width() == min(width, other.screen().availableGeometry().width())
+
+
+# ---- チップのプレビュー
+
+
+def test_sheet_columns_and_order():
+    assert [sheet.columns_for(size, 4096) for size in (8, 16, 24, 32)] == [64, 32, 16, 16]
+    # 枚数が少なければ減らす。
+    assert [sheet.columns_for(8, count) for count in (1, 256, 257, 1024, 1025)] == [16, 16, 32, 32, 64]
+    tiles = [np.full((32, 32, 4), n + 1, np.uint8) for n in range(17)]
+    image = sheet.arranged(tiles, 32, 16)
+    assert image.shape == (64, 512, 4)
+    assert image[0, 0, 0] == 1 and image[31, 511, 0] == 16 and image[32, 0, 0] == 17 and not image[32:, 32:].any()
+
+
+def test_sheet_dialog(manage):
+    window = manage.window
+    seen = []
+
+    def look(dialog):
+        dialog.show()
+        view = dialog.sheet
+        # 属性の番号の順。使う属性のないチップ画像は最後。
+        size, names = manage.data.definition["chipSize"], ["soil", "grass", "alone"]
+        assert view.columns % 16 == 0 and view.scale >= 1 and not dialog.grid.isChecked()
+        assert view.scale * view.image.width() <= dialog.area.viewport().width() * view.devicePixelRatioF()
+        for place, name in enumerate(names):
+            tile = picture(window.chip_tile(name))
+            assert view.image.copy(place * size, 0, size, size) == tile
+        step = size * view.scale / view.devicePixelRatioF()
+        assert view.at(QPointF(step * 1.5, step / 2)) == 1 and view.at(QPointF(step * len(names) + 1, 1)) is None
+        assert view.tips == ["ID: soil\n番号: 1", "草\nID: grass\n番号: 2", "ID: alone\n番号なし（使う属性がありません）"]
+
+        def line():
+            return view.grab().toImage().pixelColor(size * view.scale, 1)
+        dialog.grid.click()
+        assert line() == view.grid_color and settings.chips_grid()
+        dialog.grid.click()
+        assert line() != view.grid_color and not settings.chips_grid()
+        dialog.grid.click()
+        # 広げると倍率が上がり、狭めても等倍より小さくしない。
+        before = view.scale
+        dialog.resize(view.image.width() * (before + 1) + 80, 400)
+        assert view.scale > before
+        view.fit(10)
+        assert view.scale == 1
+        seen.append(dialog)
+    manage.steps = [look, lambda dialog: seen.append(dialog.grid.isChecked())]
+    window.perform([dict(op="CreateChipImage", id="alone")])
+    window.sheet_button.click()
+    window.sheet_button.click()
+    assert len(seen) == 2 and seen[1] is True
+
+
+def test_sheet_needs_a_map(blank):
+    assert not blank.sheet_button.isEnabled()

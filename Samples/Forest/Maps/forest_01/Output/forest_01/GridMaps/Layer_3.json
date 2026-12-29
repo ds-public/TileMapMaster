@@ -1,8 +1,7 @@
 {
-	"type": "TileMapLayer",
+	"type": "RuntimeTileMapLayer",
 	"formatVersion": 1,
 	"name": "手前の草",
-	"memo": "最も手前の草。飾りで、当たり判定には使わない",
 	"width": 60,
 	"height": 2,
 	"pivot": { "x": 0.5, "y": 0 },
@@ -11,9 +10,7 @@
 		"offset": { "x": 0, "y": -108 },
 		"velocity": { "x": 0, "y": 0 },
 		"factor": { "x": 1.25, "y": 1 },
-		"repeat": { "x": true }
+		"repeat": { "x": true, "y": false }
 	},
-	"rows": [
-		{ "y": 1, "runs": [[0, 6, "leaf"], [9, 1, "leaf"], [11, 4, "leaf"], [19, 2, "leaf"], [25, 1, "leaf"], [29, 1, "leaf"], [31, 1, "leaf"], [35, 1, "leaf"], [41, 1, "leaf"], [43, 3, "leaf"], [47, 2, "leaf"], [50, 1, "leaf"], [53, 1, "leaf"], [55, 3, "leaf"], [59, 1, "leaf"]] }
-	]
+	"cells": "Layer_3.bin"
 }

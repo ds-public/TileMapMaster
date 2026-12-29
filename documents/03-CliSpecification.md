@@ -178,6 +178,8 @@ tmm.bat render forest_01 --output Preview.png --source deployed --camera 120,0 -
 | `RenameAttribute` | `id`、`to` | なし |
 | `DeleteAttribute` | `id` | なし |
 
+属性の番号 `index` は自動で付けます。操作では、指定も変更もできません。
+
 ### 4.4 チップ画像と画素
 
 画素を扱う操作では、`element` に `CHIP/ELEMENT` の形式で対象を指定します。

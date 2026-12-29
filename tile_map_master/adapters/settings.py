@@ -101,6 +101,11 @@ def preview_map():
     return load().get("previewMap") is not False
 
 
+def chips_grid():
+    """チップのプレビューに、チップの境目の線を表示するか。"""
+    return load().get("chipsGrid") is True
+
+
 def preview_zoom():
     """プレビューの表示倍率。0 は、表示領域いっぱいに広げる。"""
     zoom = load().get("previewZoom")

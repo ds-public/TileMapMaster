@@ -80,19 +80,22 @@ def _color(text):
     return packed(rgba(text)[None])[0]
 
 
+def repeats(scroll):
+    """軸ごとの繰り返しの有無。指定がなければ、自動で動く軸だけを繰り返す。"""
+    return {axis: scroll.get("repeat", {}).get(axis, scroll["mode"] == "Auto" and scroll["velocity"][axis] != 0) for axis in "xy"}
+
+
 def placement(layer, is_base, size, viewport, camera, time):
     """レイヤー左上の論理座標と、軸ごとの繰り返しの有無。有理数で計算し、最後に 1 回だけ丸める。"""
     definition = layer.definition
     scroll = definition["scroll"]
     if is_base:
         scroll = dict(mode="Follow", factor=dict(x=1, y=1), offset=dict(x=0, y=0), repeat=dict(x=False, y=False))
-    result = []
+    result, repeat = [], repeats(scroll)
     for axis, view, length, position in zip("xy", viewport, (definition["width"], definition["height"]), camera):
         move = Fraction(0)
-        repeat = False
         if scroll["mode"] == "Auto":
             move = Fraction(scroll["velocity"][axis]) * time / 1_000_000
-            repeat = scroll["velocity"][axis] != 0
         elif scroll["mode"] == "Follow":
             move = -Fraction(scroll["factor"][axis]) * position
         pivot = Fraction(definition["pivot"][axis])
@@ -102,7 +105,7 @@ def placement(layer, is_base, size, viewport, camera, time):
             pivot = 1 - pivot
             move = -move
         start = floor(view // 2 + move - pivot * length * size + Fraction(1, 2))
-        result.append((start, scroll.get("repeat", {}).get(axis, repeat)))
+        result.append((start, repeat[axis]))
     return result
 
 

@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 334,
 	"name": "彫り込みのある柱 4-10",
 	"memo": "「柱」と同じ大きさで、中ほどだけが違う（左から 4、上から 10）",
 	"chipImage": "carved_04_10"

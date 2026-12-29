@@ -1,0 +1,164 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "TileMapMaster RuntimeTileMapLayer v1",
+	"type": "object",
+	"properties": {
+		"type": {
+			"const": "RuntimeTileMapLayer"
+		},
+		"formatVersion": {
+			"type": "integer",
+			"const": 1
+		},
+		"name": {
+			"type": "string"
+		},
+		"width": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 1024
+		},
+		"height": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 1024
+		},
+		"pivot": {
+			"type": "object",
+			"properties": {
+				"x": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"x-decimals": 6
+				},
+				"y": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"x-decimals": 6
+				}
+			},
+			"required": [
+				"x",
+				"y"
+			],
+			"additionalProperties": false
+		},
+		"scroll": {
+			"type": "object",
+			"properties": {
+				"mode": {
+					"enum": [
+						"Static",
+						"Auto",
+						"Follow"
+					]
+				},
+				"offset": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "integer",
+							"minimum": -65536,
+							"maximum": 65536
+						},
+						"y": {
+							"type": "integer",
+							"minimum": -65536,
+							"maximum": 65536
+						}
+					},
+					"required": [
+						"x",
+						"y"
+					],
+					"additionalProperties": false
+				},
+				"velocity": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "number",
+							"minimum": -65536,
+							"maximum": 65536,
+							"x-decimals": 4
+						},
+						"y": {
+							"type": "number",
+							"minimum": -65536,
+							"maximum": 65536,
+							"x-decimals": 4
+						}
+					},
+					"required": [
+						"x",
+						"y"
+					],
+					"additionalProperties": false
+				},
+				"factor": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 16,
+							"x-decimals": 4
+						},
+						"y": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 16,
+							"x-decimals": 4
+						}
+					},
+					"required": [
+						"x",
+						"y"
+					],
+					"additionalProperties": false
+				},
+				"repeat": {
+					"type": "object",
+					"properties": {
+						"x": {
+							"type": "boolean"
+						},
+						"y": {
+							"type": "boolean"
+						}
+					},
+					"required": [
+						"x",
+						"y"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"mode",
+				"offset",
+				"velocity",
+				"factor",
+				"repeat"
+			],
+			"additionalProperties": false
+		},
+		"cells": {
+			"type": "string",
+			"pattern": "^Layer_[0-7]\\.bin(?![\\s\\S])"
+		}
+	},
+	"required": [
+		"type",
+		"formatVersion",
+		"name",
+		"width",
+		"height",
+		"pivot",
+		"scroll",
+		"cells"
+	],
+	"additionalProperties": false
+}

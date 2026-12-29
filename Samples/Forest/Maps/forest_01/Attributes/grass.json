@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 4,
 	"name": "草地",
 	"memo": "歩ける地面の表面。下には「土」を置く",
 	"chipImage": "grass",

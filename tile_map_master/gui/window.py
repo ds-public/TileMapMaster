@@ -19,9 +19,10 @@ from . import start
 from .dialogs import Busy
 from .frame import COLORS, Frame
 from .management import Management
+from .sheet import SheetDialog
 from .state import Job, Tab
 from .tips import attach
-from .widgets import Form, Memo, Number, fill_box, row
+from .widgets import Form, Memo, Number, fill_box, hint, row
 from .work_lock import WorkLock
 
 OWNERS = dict(GUI="他の GUI", CLI="CLI")
@@ -346,6 +347,16 @@ class Window(Management, Frame):
         data = self.tab.session.data
         definition = data.chips[name].definition
         return posed(data.pixels(name, definition["image"]), POSE | definition.get("pose", {}))
+
+    def show_sheet(self):
+        """属性の番号の順に、チップ画像を縦横に並べて示す。どの属性も使わないチップ画像は、番号がないため最後に置く。"""
+        data = self.tab.session.data
+        attributes = sorted(data.attributes.items(), key=lambda item: item[1]["index"])
+        entries = [(hint(name, item), self.chip_tile(item["chipImage"])) for name, item in attributes]
+        rest = data.chips.keys() - {item["chipImage"] for _, item in attributes}
+        entries += [(f"{hint(name, data.chips[name].definition)}\n番号なし（使う属性がありません）", self.chip_tile(name))
+                    for name in sorted(rest)]
+        self.open_dialog(SheetDialog(self, self.tab.session.name, entries, data.definition["chipSize"]))
 
     def choose_attribute(self, name):
         self.tab.attribute = name

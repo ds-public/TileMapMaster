@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 137,
 	"name": "煉瓦のアーチ 6-3",
 	"memo": "開口の奥が見える壁。上下 2 段で、横に 15 マスで繰り返す（左から 6、上から 3）",
 	"chipImage": "arcade_06_03"

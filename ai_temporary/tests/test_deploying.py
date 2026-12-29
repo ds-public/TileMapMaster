@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import time
 
 import numpy as np
@@ -15,7 +16,6 @@ import pytest
 
 from tile_map_master.adapters import json_io, runtime
 from tile_map_master.application import deploying
-from tile_map_master.application.editing import encode_layer
 from tile_map_master.cli import execute
 from tile_map_master.core import atlas
 from tile_map_master.core.forms import encode
@@ -64,7 +64,7 @@ def random_map(seed):
                     visible=keys(lambda: bool(random.integers(4)))))
         if random.integers(2):
             chip.definition["deployAnimation"] = "a1"
-    attributes = {f"t{i}": head("TileAttribute", chipImage=str(random.choice(names))) for i in range(5)}
+    attributes = {f"t{i}": head("TileAttribute", index=[7, 65535, 3, 1, 9][i], chipImage=str(random.choice(names))) for i in range(5)}
     layers = {}
     for number in range(3):
         height, width = random.integers(1, 9, 2).tolist()
@@ -78,7 +78,7 @@ def random_map(seed):
 
 
 def build(data, mode="MultipleOf8"):
-    return deploying.build(data, {n: encode_layer(layer, data.names) for n, layer in data.layers.items()}, mode)
+    return deploying.build(data, mode)
 
 
 @pytest.mark.parametrize("seed", range(25))
@@ -91,8 +91,12 @@ def test_output_draws_the_same(seed):
     before = scene_from_map(data)
     assert deploying.compare(before, scene, (96, 54)) >= 18 + len(deploying.key_times(before))
     # 使っていない属性 t4 とアニメーション a0 は出力しない。
-    used = [a["id"] for a in json.loads(files["Attributes.json"])["attributes"]]
-    assert "t4" not in used and used == sorted(used)
+    used = {a["index"]: a["id"] for a in json.loads(files["Attributes.json"])["attributes"]}
+    assert "t4" not in used.values() and list(used) == sorted(used)
+    # マスは、属性の番号の 2 バイト値を、左上から行ごとに並べたもの。
+    for number, layer in data.layers.items():
+        cells = struct.unpack(f"<{layer.grid.size}H", files[f"GridMaps/Layer_{number}.bin"])
+        assert [used.get(n) for n in cells] == [data.names[n - 1] if n else None for n in layer.grid.flat]
     assert all(a["id"] == "a1" for a in json.loads(files["Animations.json"])["animations"])
     assert re.search(rb'"(x|y|width|height)": \d', files["Map.json"])
 
@@ -138,7 +142,7 @@ def test_largest_output(size, side):
     count = side * side
     chips = {f"c{n:05}": Chip(head("ChipImage", image=dict(element="e")), {}, {
         "e": np.full((size, size, 4), [n & 255, n >> 8, size, 255], np.uint8)}) for n in range(count + 1)}
-    attributes = {name: head("TileAttribute", chipImage=name) for name in chips}
+    attributes = {name: head("TileAttribute", index=n, chipImage=name) for n, name in enumerate(chips, 1)}
     width = 1024
     grid = np.zeros((count // width + 1, width), np.uint16)
     grid.flat[:count] = np.arange(1, count + 1)
@@ -195,7 +199,7 @@ def test_deploy_command(sandbox):
     after = tree(sandbox.map)
     assert after.keys() - before.keys() == set(done["data"]["outputFiles"]) | {runtime.RECORD}
     assert {k: after[k] for k in before} == before
-    assert after[OUTPUT + "GridMaps/Layer_0.json"] == before["GridMaps/Layer_0.json"]
+    assert after[OUTPUT + "GridMaps/Layer_0.bin"] == struct.pack("<24H", *[0] * 12, 1, 1, 0, 0, 2, 0, *[1] * 6)
     # 制作データが同じなら、もう一度実行しても何も書かない。
     again = deploy(sandbox)["data"]
     assert again["changed"] is again["committed"] is False and tree(sandbox.map) == after
@@ -218,7 +222,7 @@ def test_empty_map(sandbox):
     sandbox.change("Map.json", layers=[0])
     (sandbox.map / "GridMaps/Layer_1.json").unlink()
     done = deploy(sandbox, "--verify")["data"]
-    assert done["atlas"] is None and done["deletedFiles"] == [OUTPUT + "ChipImages.png", OUTPUT + "GridMaps/Layer_1.json"]
+    assert done["atlas"] is None and done["deletedFiles"] == [OUTPUT + "ChipImages.png", OUTPUT + "GridMaps/Layer_1.bin", OUTPUT + "GridMaps/Layer_1.json"]
     assert not (sandbox.map / OUTPUT / "ChipImages.png").exists()
     assert json.loads((sandbox.map / OUTPUT / "ChipImages.json").read_bytes()) == head(
         "RuntimeChipImages", atlas=None, regions=[], chipImages=[])
@@ -322,6 +326,31 @@ def test_sample(tmp_path, folder, name):
     assert result["data"]["changed"] is False
 
 
+def test_numbers_are_added_once(sandbox):
+    """番号のない以前のデータには、ID の順で番号を付け、最初のデプロイで保存する。"""
+    for name in ("grass", "soil"):
+        sandbox.change(f"Attributes/{name}.json", index=None)
+    before = tree(sandbox.map)
+    dry = deploy(sandbox, "--dry-run")["data"]
+    assert tree(sandbox.map) == before
+    done = deploy(sandbox, "--verify")
+    assert done["success"] and done["data"]["modifiedFiles"] == dry["modifiedFiles"] == ["Attributes/grass.json", "Attributes/soil.json"]
+    assert [sandbox.read(f"Attributes/{name}.json")["index"] for name in ("grass", "soil")] == [1, 2]
+    assert deploy(sandbox)["data"]["changed"] is False
+    assert execute(["info", "Demo", "--project", str(sandbox.root)])["data"]["output"]["upToDate"]
+    assert execute(["undo", "Demo", "--project", str(sandbox.root)])["success"]
+    assert "index" not in sandbox.read("Attributes/soil.json")
+
+
+def test_former_output_is_old(sandbox):
+    """以前の形式の出力は、制作データが同じでも古いとみなし、確認なしに作り直す。"""
+    assert deploy(sandbox)["success"]
+    record = {k: v for k, v in sandbox.read(runtime.RECORD).items() if k != "output"}
+    sandbox.put(runtime.RECORD, record)
+    assert execute(["info", "Demo", "--project", str(sandbox.root)])["data"]["output"] == dict(exists=True, upToDate=False)
+    assert deploy(sandbox)["data"]["changed"] and sandbox.read(runtime.RECORD)["output"] == 2
+
+
 # ---- 出力データの読み込みと描画
 
 
@@ -355,6 +384,11 @@ def test_render_deployed(sandbox, tmp_path):
     ("Attributes.json", lambda d: d["attributes"].pop(), "UNKNOWN_ID"),
     ("Attributes.json", lambda d: d["attributes"].reverse(), "INVALID_VALUE"),
     ("Attributes.json", lambda d: d["attributes"][0].pop("strings"), "INVALID_VALUE"),
+    ("Attributes.json", lambda d: d["attributes"][1].update(index=d["attributes"][0]["index"]), "INVALID_VALUE"),
+    ("Attributes.json", lambda d: d["attributes"][0].update(index=2), "UNKNOWN_ID"),
+    ("GridMaps/Layer_0.json", lambda d: d.update(width=d["width"] + 1), "INVALID_VALUE"),
+    ("GridMaps/Layer_0.json", lambda d: d.update(type="TileMapLayer"), "INVALID_VALUE"),
+    ("GridMaps/Layer_0.json", lambda d: d.update(cells="Layer_7.bin"), "MISSING_FILE"),
     ("ChipImages.json", lambda d: d["regions"].pop(), "UNKNOWN_ID"),
     ("ChipImages.json", lambda d: d["regions"][0].update(x=0), "OUT_OF_RANGE"),
     ("ChipImages.json", lambda d: d["regions"][0].update(x=d["atlas"]["width"] - 8), "OUT_OF_RANGE"),

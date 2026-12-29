@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 411,
 	"name": "水面 3-1",
 	"memo": "画面の下の端の水。横に 4 マスで繰り返す（左から 3、上から 1）",
 	"chipImage": "water_03_01",

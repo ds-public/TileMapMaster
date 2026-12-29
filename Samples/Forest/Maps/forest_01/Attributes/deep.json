@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 3,
 	"name": "水中",
 	"memo": "水面の下を埋める",
 	"chipImage": "deep",

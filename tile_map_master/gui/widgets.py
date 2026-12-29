@@ -169,9 +169,14 @@ def named(key, definition):
 
 
 def identity(key, definition):
-    """名前だけで示した項目の TIPS。ID と説明。"""
+    """名前だけで示した項目の TIPS。ID、属性の番号、説明。"""
     lines = [part for line in definition.get("memo", "").splitlines() for part in wrap(line, 48) or [""]]
-    return "\n".join([f"ID: {key}", *lines[:12], *["…"] * (len(lines) > 12)])
+    return "\n".join([f"ID: {key}", *([f"番号: {definition['index']}"] if "index" in definition else []), *lines[:12], *["…"] * (len(lines) > 12)])
+
+
+def hint(key, definition):
+    """名前を示していない項目の TIPS。identity に名前を添える。"""
+    return "\n".join(filter(None, (definition.get("name"), identity(key, definition))))
 
 
 def fill_box(box, items, texts=None):

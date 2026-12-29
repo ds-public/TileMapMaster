@@ -7,7 +7,7 @@ import numpy as np
 
 from ..adapters import json_io, png_io, runtime
 from ..adapters.locking import access
-from ..adapters.project import Project, read_bytes
+from ..adapters.project import Project
 from ..core import atlas, progress
 from ..core.animation import POSE
 from ..core.colors import canonical
@@ -15,27 +15,43 @@ from ..core.forms import encode
 from ..core.images import colors
 from ..core.model import MapData, image_uses
 from ..core.problem import Problem, Problems
-from ..core.rendering import ZOOMS, Renderer, scene_from_map
+from ..core.rendering import ZOOMS, Renderer, repeats, scene_from_map
 from . import queries
-from .editing import encode_layer, head
-from .saving import commit, reading, writing
+from .editing import Edit, head
+from .saving import commit, reading, store, writing
 
 SIZE_MODES = tuple(atlas.SIZE_MODES)
 DRAW_TIMES = 24
 
 
 def used(data: MapData):
-    """セルで使われている属性と、そこから参照されるチップ画像・要素画像。ID の文字コード順。"""
+    """セルで使われている属性（番号順）と、そこから参照されるチップ画像・要素画像（ID の文字コード順）。"""
     numbers = set().union(*(np.unique(layer.grid).tolist() for layer in data.layers.values())) - {0}
-    attributes = sorted(data.names[n - 1] for n in numbers)
+    attributes = sorted((data.names[n - 1] for n in numbers), key=lambda name: data.attributes[name]["index"])
     chips = sorted({data.attributes[a]["chipImage"] for a in attributes})
     elements = {f"{owner}/{element}" for name in chips for owner, element, animation in image_uses(name, data.chips[name])
                 if animation is None or animation == data.chips[name].definition.get("deployAnimation")}
     return attributes, chips, sorted(elements)
 
 
-def build(data: MapData, layers, size_mode="MultipleOf8"):
-    """出力ファイルの相対パスと内容を作る。layers は番号ごとの、保存済みレイヤー JSON のバイト列。"""
+def layer_files(data):
+    """レイヤーの設定と、マスごとの属性の番号。番号は、左上から右へ、行ごとに並べた符号なし 16 ビット整数。"""
+    table = np.zeros(len(data.names) + 1, runtime.CELL)
+    table[1:] = [data.attributes[name]["index"] if name else 0 for name in data.names]
+    files = {}
+    for number, layer in data.layers.items():
+        definition, scroll = layer.definition, layer.definition["scroll"]
+        cells = f"Layer_{number}.bin"
+        files[f"GridMaps/Layer_{number}.json"] = encode(head(
+            "RuntimeTileMapLayer", name=definition.get("name", ""), width=definition["width"], height=definition["height"],
+            pivot=definition["pivot"], scroll={key: scroll[key] for key in ("mode", "offset", "velocity", "factor")}
+            | dict(repeat=repeats(scroll)), cells=cells))
+        files[f"GridMaps/{cells}"] = table[layer.grid].tobytes()
+    return files
+
+
+def build(data: MapData, size_mode="MultipleOf8"):
+    """出力ファイルの相対パスと内容を作る。"""
     attributes, chips, elements = used(data)
     size, limit = data.definition["chipSize"], data.definition["maxColors"]
     images = {name: data.pixels(None, dict(zip(("chipImage", "element"), name.split("/")))) for name in elements}
@@ -50,9 +66,7 @@ def build(data: MapData, layers, size_mode="MultipleOf8"):
     if problems:
         raise Problems(problems)
 
-    # 以前の形式のままのレイヤーは、項目名を今の形式に揃えて出力する。
-    files = {f"GridMaps/Layer_{number}.json": encode_layer(data.layers[number], data.names) if b'"displayName"' in raw else raw
-             for number, raw in layers.items()}
+    files = layer_files(data)
     regions, sheet = [], None
     if images:
         layout = atlas.plan(len(images), size, size_mode)
@@ -86,7 +100,7 @@ def build(data: MapData, layers, size_mode="MultipleOf8"):
     files["Map.json"] = encode(head("RuntimeTileMap", id=data.id, displayName=definition.get("displayName", ""), chipSize=size,
                                     maxColors=limit, baseLayer=definition["baseLayer"], layers=definition["layers"]))
     files["Attributes.json"] = encode(head("RuntimeAttributes", attributes=[
-        dict(id=name, name=item.get("name", ""), chipImage=item["chipImage"],
+        dict(index=item["index"], id=name, name=item.get("name", ""), chipImage=item["chipImage"],
              collision=item.get("collision", {"shape": "None"}), strings=item.get("strings", []))
         for name, item in ((name, data.attributes[name]) for name in attributes)]))
     files["ChipImages.json"] = encode(head("RuntimeChipImages", atlas=sheet, regions=regions, chipImages=looks))
@@ -170,11 +184,11 @@ def deploy(project: Project, name, warnings, size_mode="MultipleOf8", verify=Fal
     prefix = f"Output/{name}/"
     with (reading(root) if dry_run else nullcontext() if held else writing(root, checkpoint=checkpoint)):
         with access(root):
-            data, layers, record, current = _read(project, name)
+            data, record, current = _read(project, name)
         if expected is not None and expected != data.revision:
             raise Problem("EXTERNAL_MODIFICATION", "照合値が一致しません。最新の内容を取得してからやり直してください。",
                           value=dict(expected=expected, actual=data.revision))
-        files = build(data, layers, size_mode)
+        files = build(data, size_mode)
         scene = check(data, files)
         warnings += data.warnings
         compared = None
@@ -195,10 +209,17 @@ def deploy(project: Project, name, warnings, size_mode="MultipleOf8", verify=Fal
             warnings.append(problem)
         if strict and warnings:
             raise Problem("STRICT_WARNING", "警告があるため中止しました。")
+        numbered = Edit(data).numbering()
+        if numbered and not dry_run:
+            # 出力した番号が後で変わらないよう、先に制作データへ書き込む。番号は同じなので、出力の内容は変わらない。
+            store(project, name, data.files, numbered, checkpoint, dict(command="deploy", message="属性に番号を付けた"),
+                  warnings, strict)
+            with access(root):
+                data = queries.opened(project, name)
         changes = {prefix + file: content for file, content in files.items() if hashes[file] != current.get(file)}
         removed = sorted(current.keys() - files.keys())
-        new_record = dict(source=data.revision, files=dict(sorted(hashes.items())))
-        changed = bool(changes or removed or new_record != record)
+        new_record = dict(source=data.revision, output=runtime.OUTPUT, files=dict(sorted(hashes.items())))
+        changed = bool(numbered or changes or removed or new_record != record)
         if changed and not dry_run:
             known = data.files | {prefix + file: value for file, value in current.items()}
             commit(root, name, known, changes | {prefix + file: None for file in removed}
@@ -208,10 +229,10 @@ def deploy(project: Project, name, warnings, size_mode="MultipleOf8", verify=Fal
         result = dict(
             committed=changed and not dry_run, changed=changed, revision=data.revision,
             createdFiles=sorted(prefix + f for f in files.keys() - current.keys()),
-            modifiedFiles=sorted(prefix + f for f in files.keys() & current.keys() if hashes[f] != current[f]),
+            modifiedFiles=sorted(numbered) + sorted(prefix + f for f in files.keys() & current.keys() if hashes[f] != current[f]),
             deletedFiles=[prefix + file for file in removed], changedCells=0,
             outputFiles=sorted(prefix + file for file in files),
-            counts=dict(layers=len(layers), attributes=len(json_io.parse(files["Attributes.json"])["attributes"]),
+            counts=dict(layers=len(data.layers), attributes=len(json_io.parse(files["Attributes.json"])["attributes"]),
                         chipImages=len(document["chipImages"]), elements=len(document["regions"]),
                         animations=len(json_io.parse(files["Animations.json"])["animations"])),
             atlas=sheet and dict(width=sheet["width"], height=sheet["height"], sizeMode=size_mode,
@@ -222,10 +243,4 @@ def deploy(project: Project, name, warnings, size_mode="MultipleOf8", verify=Fal
 def _read(project, name):
     data = queries.opened(project, name)
     folder = project.folder(name)
-    layers = {}
-    for number in data.layers:
-        file = f"GridMaps/Layer_{number}.json"
-        layers[number] = read_bytes(folder / file, file)
-    if runtime.hashes({f"GridMaps/Layer_{n}.json": raw for n, raw in layers.items()}).items() - data.files.items():
-        raise Problem("EXTERNAL_MODIFICATION", "読み込み中に制作データが変更されました。")
-    return data, layers, runtime.record(folder), runtime.hashes(runtime.files(folder, name) or {})
+    return data, runtime.record(folder), runtime.hashes(runtime.files(folder, name) or {})

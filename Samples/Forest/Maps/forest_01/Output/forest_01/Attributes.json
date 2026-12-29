@@ -3,6 +3,7 @@
 	"formatVersion": 1,
 	"attributes": [
 		{
+			"index": 1,
 			"id": "cloud",
 			"name": "雲",
 			"chipImage": "cloud",
@@ -10,6 +11,7 @@
 			"strings": []
 		},
 		{
+			"index": 2,
 			"id": "coin",
 			"name": "コイン",
 			"chipImage": "coin",
@@ -17,6 +19,7 @@
 			"strings": ["item=coin", "value=1"]
 		},
 		{
+			"index": 3,
 			"id": "deep",
 			"name": "水中",
 			"chipImage": "deep",
@@ -24,6 +27,7 @@
 			"strings": ["water"]
 		},
 		{
+			"index": 4,
 			"id": "grass",
 			"name": "草地",
 			"chipImage": "grass",
@@ -31,6 +35,7 @@
 			"strings": ["ground", "footstep=grass"]
 		},
 		{
+			"index": 5,
 			"id": "hill",
 			"name": "遠い山",
 			"chipImage": "hill",
@@ -38,6 +43,7 @@
 			"strings": []
 		},
 		{
+			"index": 6,
 			"id": "leaf",
 			"name": "手前の草",
 			"chipImage": "leaf",
@@ -45,6 +51,7 @@
 			"strings": []
 		},
 		{
+			"index": 7,
 			"id": "peak",
 			"name": "遠い山（右下がり）",
 			"chipImage": "peak",
@@ -52,6 +59,7 @@
 			"strings": []
 		},
 		{
+			"index": 8,
 			"id": "peak_l",
 			"name": "遠い山（右上がり）",
 			"chipImage": "peak_l",
@@ -59,6 +67,7 @@
 			"strings": []
 		},
 		{
+			"index": 9,
 			"id": "slope_l",
 			"name": "右上がりの坂",
 			"chipImage": "slope_l",
@@ -66,6 +75,7 @@
 			"strings": ["ground", "slope"]
 		},
 		{
+			"index": 10,
 			"id": "slope_r",
 			"name": "右下がりの坂",
 			"chipImage": "slope",
@@ -73,6 +83,7 @@
 			"strings": ["ground", "slope"]
 		},
 		{
+			"index": 11,
 			"id": "soil",
 			"name": "土",
 			"chipImage": "soil",
@@ -80,6 +91,7 @@
 			"strings": ["ground"]
 		},
 		{
+			"index": 12,
 			"id": "stone",
 			"name": "石",
 			"chipImage": "stone",
@@ -87,6 +99,7 @@
 			"strings": ["ground", "footstep=stone"]
 		},
 		{
+			"index": 13,
 			"id": "wall",
 			"name": "見えない壁",
 			"chipImage": "clear",
@@ -94,6 +107,7 @@
 			"strings": ["wall"]
 		},
 		{
+			"index": 14,
 			"id": "water",
 			"name": "水面",
 			"chipImage": "water",

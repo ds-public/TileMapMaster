@@ -89,6 +89,7 @@ class Management:
         mode, verify, expected = dialog.mode.currentData(), dialog.verify.isChecked(), dialog.result_["revision"]
         result = self.work(f"{name} をデプロイしています…", lambda: deploying.deploy(
             project, name, [], mode, verify=verify, confirm=bool(foreign), expected=expected, held=self.space.holding), True)
+        tab.session.numbered()
         text = f"{name} をデプロイしました" if result["changed"] else f"{name} の出力は最新です。変更はありません"
         self.notify(text + (f"（{result['comparedImages']} 枚を描き比べ、すべて一致）" if verify else ""))
         self.update_status()
@@ -489,7 +490,7 @@ class Management:
         if not self.form("個人設定", [
                 ("「元に戻す」の上限（回）", fields["undoLimit"]),
                 ("保存履歴の上限（世代）", fields["historyGenerations"]), ("保存履歴の容量（MiB）", fields["historyMegabytes"]),
-                ("グリッドの色", color)], "保存履歴の上限は、次の保存から CLI にも適用されます。グリッドの色は、マップとプレビューに使います。"):
+                ("グリッドの色", color)], "保存履歴の上限は、次の保存から CLI にも適用されます。グリッドの色は、マップ、プレビュー、チップのプレビューに使います。"):
             return
         text = color.text().strip()
         settings.save(**{name: box.number() for name, box in fields.items()}, gridColor=canonical(text) if text else None)

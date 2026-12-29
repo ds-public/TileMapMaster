@@ -6,6 +6,8 @@ from .model import image_uses
 from .problem import Problem
 
 SHAPES = {"None": set(), "Rectangle": {"x", "y", "width", "height"}, "Polygon": {"points"}}
+# 属性の番号の上限。0 は空セルを表す。
+INDEX_LIMIT = 65535
 LABELS = dict(attribute="属性", chipImage="チップ画像", element="要素画像", animation="アニメーション", palette="パレット")
 
 
@@ -44,6 +46,34 @@ def check_chip(definition, report):
     color = definition.get("representativeColor")
     if color and color != TRANSPARENT and not color.startswith("#FF"):
         report(Problem("INVALID_VALUE", "代表色は不透明な色か #00000000 で指定してください。", value=color))
+
+
+def spare_index(used, last):
+    """新しい属性の番号。last は使った最大の番号。なるべく、削除した番号を使い回さない。"""
+    return last + 1 if last < INDEX_LIMIT else next(n for n in range(1, INDEX_LIMIT + 1) if n not in used)
+
+
+def check_indexes(attributes, reporter):
+    """属性の番号の重複を調べ、番号のない属性の ID と、付ける番号の対応を返す。"""
+    owners, missing = {}, []
+    for name, definition in sorted(attributes.items()):
+        index = definition.get("index")
+        if index is None:
+            missing.append(name)
+        elif index in owners:
+            reporter(f"Attributes/{name}.json")(Problem(
+                "INVALID_VALUE", f"番号 {index} は、属性 {owners[index]} と重複しています。"
+                "片方のファイルから index の行を消すと、新しい番号を付けます。", value=index))
+        else:
+            owners[index] = name
+    found, last = {}, max(owners, default=0)
+    if len(attributes) > INDEX_LIMIT:
+        return found
+    for name in missing:
+        found[name] = index = spare_index(owners, last)
+        owners[index] = name
+        last = max(last, index)
+    return found
 
 
 def check_animation(definition, report):

@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 250,
 	"name": "柱 0-7",
 	"memo": "床から天井まで届く石の柱（左から 0、上から 7）",
 	"chipImage": "pillar_00_07"

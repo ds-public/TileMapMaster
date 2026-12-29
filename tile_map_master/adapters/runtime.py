@@ -2,8 +2,9 @@
 
 import json
 
+import numpy as np
+
 from ..core import validation
-from ..core.layers import read_rows
 from ..core.model import Layer
 from ..core.problem import Problem, Problems
 from ..core.rendering import Look, Scene
@@ -15,6 +16,10 @@ RECORD = ".TileMapMaster/Deploy.json"
 DOCUMENTS = {"Map.json": "RuntimeTileMap", "Attributes.json": "RuntimeAttributes",
              "ChipImages.json": "RuntimeChipImages", "Animations.json": "RuntimeAnimations"}
 ATLAS = "ChipImages.png"
+# マスの値。属性の番号で、0 は空。
+CELL = "<u2"
+# 出力の形式の版。変えると、以前の形式の出力を「古い」とみなす。2 から、マスを番号で持つ。
+OUTPUT = 2
 
 
 def files(folder, name):
@@ -35,16 +40,17 @@ def record(folder):
     try:
         data = json.loads(content(folder / RECORD) or b"{}")
         if data["type"] == "DeployRecord" and data["formatVersion"] == 1 and isinstance(data["files"], dict):
-            return dict(source=data["source"], files=data["files"])
+            return dict(source=data["source"], output=data.get("output", 1), files=data["files"])
     except (ValueError, KeyError, TypeError, OSError):
         pass
-    return dict(source=None, files={})
+    return dict(source=None, output=None, files={})
 
 
 def status(folder, name, revision):
-    """出力の有無と、制作データの現在の内容から作られたものかどうか。"""
+    """出力の有無と、制作データの現在の内容から、今の形式で作られたものかどうか。"""
+    known = record(folder)
     exists = (folder / "Output" / name / "Map.json").is_file()
-    return dict(exists=exists, upToDate=exists and record(folder)["source"] == revision)
+    return dict(exists=exists, upToDate=exists and known["source"] == revision and known["output"] == OUTPUT)
 
 
 def load(source, prefix=""):
@@ -78,7 +84,11 @@ def load(source, prefix=""):
             reporter(file)(Problem("INVALID_VALUE", "ID が重複しているか、文字コード順に並んでいません。"))
         return result
 
-    attributes = table("Attributes.json", attributes["attributes"])
+    items = attributes["attributes"]
+    attributes = {item["id"]: item for item in items}
+    numbers = [item["index"] for item in items]
+    if len(attributes) < len(items) or numbers != sorted(set(numbers)):
+        reporter("Attributes.json")(Problem("INVALID_VALUE", "ID か番号が重複しているか、番号の順に並んでいません。"))
     regions = table("ChipImages.json", chips["regions"])
     looks = table("ChipImages.json", chips["chipImages"])
     animations = table("Animations.json", animations["animations"], lambda a: (a["chipImage"], a["id"]))
@@ -111,15 +121,30 @@ def load(source, prefix=""):
                 or item["x"] + size >= atlas["width"] or item["y"] + size >= atlas["height"]:
             reporter("ChipImages.json")(Problem("OUT_OF_RANGE", f"矩形 {name} の位置か寸法が正しくありません。"))
 
-    index = {name: number for number, name in enumerate(attributes, 1)}
+    # 番号から、Scene での並び順への対応。
+    order = np.zeros(1 << 16, np.uint16)
+    order[numbers] = np.arange(1, len(numbers) + 1)
+
+    def read_cells(file, width, height):
+        if file not in source:
+            return reporter(file)(Problem("MISSING_FILE", "必要なファイルがありません。"))
+        size = width * height * 2
+        if len(source[file]) != size:
+            return reporter(file)(Problem("INVALID_VALUE", f"大きさが {size} バイトではありません。", value=len(source[file])))
+        cells = np.frombuffer(source[file], CELL).reshape(height, width)
+        grid = order[cells]
+        for y, x in np.argwhere((grid == 0) & (cells > 0))[:1].tolist():
+            index = int(cells[y, x])
+            reporter(file)(Problem("UNKNOWN_ID", f"番号 {index} の属性は、出力に含まれていません。", cell=[x, y],
+                                   value=dict(kind="attribute", id=index)))
+        return grid
+
     layers = {}
     for number in tile_map["layers"]:
         file = f"GridMaps/Layer_{number}.json"
-        definition = read(file, "TileMapLayer")
+        definition = read(file, "RuntimeTileMapLayer")
         if definition:
-            definition = json_io.canonical("TileMapLayer", definition)
-            rows = definition.pop("rows")
-            grid = read_rows(rows, definition["width"], definition["height"], index, reporter(file))
+            grid = read_cells(f"GridMaps/{definition.pop('cells')}", definition["width"], definition["height"])
             if grid is not None:
                 layers[number] = Layer(definition, grid)
     base = tile_map["baseLayer"]

@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 355,
 	"name": "折れた柱の上 3-8",
 	"memo": "天井から下がる側。下の端が折れている（左から 3、上から 8）",
 	"chipImage": "hanging_03_08"

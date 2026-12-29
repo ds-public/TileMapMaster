@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 6,
 	"name": "手前の草",
 	"memo": "最も手前のレイヤーに置く飾り。当たり判定はない",
 	"chipImage": "leaf"

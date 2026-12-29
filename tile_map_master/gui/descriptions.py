@@ -52,6 +52,7 @@ def describe(window):
             (attributes.numbers, "当たり判定の座標です。図の上でも変えられます"),
             (attributes.strings, "ゲームで使う文字列です。ダブルクリックで書き換えます"),
             (window.attributes.search, SEARCH), (window.chips.search, SEARCH), (studio.elements.search, SEARCH), (studio.chips.search, SEARCH),
+            (window.sheet_button, "すべてのチップ画像を、縦横に並べて表示します"),
             (window.scope, "選択レイヤーを編集するか、全レイヤーをまとめて見るかを選びます"),
             (bar.view, "「1 ドット」は、1 チップを 1 ドットで表します"), (bar.zoom, f"ゲーム画面の大きさを選びます。「全体」は、できるだけ大きく示します。{WHEEL}"),
             (bar.speed, "矢印キーと WASD でカメラを動かす速さです"), (bar.grid, "セルの境目に線を表示します"),

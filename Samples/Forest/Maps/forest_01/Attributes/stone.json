@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 12,
 	"name": "石",
 	"memo": "空中の足場に使う",
 	"chipImage": "stone",

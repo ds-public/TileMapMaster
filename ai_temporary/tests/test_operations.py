@@ -106,6 +106,27 @@ def test_new_attribute_keeps_existing_cells(sandbox, send):
     assert rows[0] == {"y": 0, "runs": [[0, 1, "aaa"]]} and rows[1] == {"y": 2, "runs": [[0, 2, "soil"], [4, 1, "grass"]]}
 
 
+def test_attribute_numbers_are_kept(sandbox, send):
+    """番号は、属性の追加、設定、ID の変更で変わらない。削除した番号は、すぐには使い回さない。"""
+    def numbers():
+        return {name: item["index"] for name, item in load(sandbox).attributes.items()}
+    send(dict(op="CreateAttribute", id="aaa", chipImage="soil"), dict(op="DuplicateAttribute", id="soil", to="copy"),
+         dict(op="SetAttribute", id="soil", name="土"), dict(op="RenameAttribute", id="grass", to="zzz"))
+    assert numbers() == dict(aaa=3, copy=4, soil=1, zzz=2)
+    send(dict(op="DeleteAttribute", id="aaa"), dict(op="CreateAttribute", id="new", chipImage="soil"))
+    assert numbers() == dict(copy=4, new=5, soil=1, zzz=2)
+
+
+def test_numbers_are_saved_together(sandbox, send):
+    """番号のない以前のデータは、どこかを変えて保存したときに、すべての属性へ番号を書き込む。"""
+    for name in ("grass", "soil"):
+        sandbox.change(f"Attributes/{name}.json", index=None)
+    assert send(dict(op="SetMap", displayName="見本"))["data"]["changed"] is False
+    done = send(dict(op="CreateAttribute", id="aaa", chipImage="soil"))["data"]
+    assert done["modifiedFiles"] == ["Attributes/grass.json", "Attributes/soil.json"]
+    assert [definition(sandbox, f"Attributes/{name}.json")["index"] for name in ("grass", "soil", "aaa")] == [1, 2, 3]
+
+
 def test_map_and_attribute_settings(sandbox, send):
     done = send(dict(op="SetMap", displayName="", maxColors=16, screen=dict(width=320, height=180)),
                 dict(op="SetAttribute", id="grass", name="", strings=[], chipImage="soil"),
@@ -115,7 +136,7 @@ def test_map_and_attribute_settings(sandbox, send):
     data = load(sandbox)
     assert "displayName" not in data.definition and data.definition["maxColors"] == 16
     assert data.editor["screen"] == dict(width=320, height=180)
-    assert data.attributes["grass"] == dict(type="TileAttribute", formatVersion=1, chipImage="soil")
+    assert data.attributes["grass"] == dict(type="TileAttribute", formatVersion=1, index=2, chipImage="soil")
     assert data.attributes["soil"]["collision"]["points"] == [[0, 0], [8, 8], [0, 8]]
 
 

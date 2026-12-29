@@ -41,6 +41,8 @@ class MapData:
     revision: str = ""
     problems: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
+    # ファイルに番号がなく、読み込むときに付けた属性。次の保存で、すべてまとめて書き込む。
+    unnumbered: frozenset = frozenset()
 
     def pixels(self, chip, image):
         """チップ画像 chip の定義またはキーにある image の参照先。"""

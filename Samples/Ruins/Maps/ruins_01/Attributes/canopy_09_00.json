@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 478,
 	"name": "手前の葉 9-0",
 	"memo": "画面の上の端にかかる暗い葉（左から 9、上から 0）",
 	"chipImage": "canopy_09_00"

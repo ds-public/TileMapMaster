@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 452,
 	"name": "草 2-0",
 	"memo": "床の上に置く飾り（左から 2、上から 0）",
 	"chipImage": "tuft_02_00"

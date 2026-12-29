@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 357,
 	"name": "折れた柱の下 0-0",
 	"memo": "床に残る側。上の端が折れている（左から 0、上から 0）",
 	"chipImage": "stump_00_00"

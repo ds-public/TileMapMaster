@@ -249,6 +249,10 @@ class _Loader:
         for name in self.scan("Attributes", real_file, ".json"):
             self.known["attribute"].add(name)
             self.attribute(name)
+        numbers = validation.check_indexes(data.attributes, self.reporter)
+        data.unnumbered = frozenset(numbers)
+        for name, index in numbers.items():
+            data.attributes[name] = json_io.canonical("TileAttribute", data.attributes[name] | dict(index=index))
         for name in self.scan("ChipImages/Palettes", real_file, ".json"):
             self.known["palette"].add(name)
             self.checked(f"ChipImages/Palettes/{name}.json", "TilePalette", validation.check_palette,

@@ -38,6 +38,8 @@ class Edit:
         # 利用者の承認が必要な影響。
         self.needs = []
         self.index = {name: i for i, name in enumerate(data.names, 1)}
+        # この編集で使った最大の属性の番号。必要になったときに調べる。
+        self.last = None
 
     # ---- 対象の取得
 
@@ -118,8 +120,20 @@ class Edit:
 
     # ---- 定義の変更
 
+    def new_index(self):
+        """新しい属性の番号。"""
+        used = {item["index"] for item in self.data.attributes.values()} if self.last in (None, validation.INDEX_LIMIT) else ()
+        self.last = max(used, default=0) if self.last is None else self.last
+        index = validation.spare_index(used, self.last)
+        self.last = max(self.last, index)
+        return index
+
     def put_attribute(self, name, definition):
-        definition = json_io.checked("TileAttribute", definition)
+        """番号は、すでにある属性では変えず、新しい属性では空いているものを付ける。"""
+        known = self.data.attributes.get(name)
+        if known is None and len(self.data.names) == validation.INDEX_LIMIT:
+            raise Problem("OUT_OF_RANGE", "属性は 65,535 件までです。")
+        definition = json_io.checked("TileAttribute", definition | dict(index=known["index"] if known else self.new_index()))
         problems = []
         if "collision" in definition:
             definition["collision"] = validation.normalize_collision(
@@ -128,8 +142,6 @@ class Edit:
             raise Problems(problems)
         self.find("chipImage", definition["chipImage"])
         if name not in self.index:
-            if len(self.data.names) == 65535:
-                raise Problem("OUT_OF_RANGE", "属性は 65,535 件までです。")
             self.data.names += (name,)
             self.index[name] = len(self.data.names)
         self.data.attributes[name] = definition
@@ -255,7 +267,14 @@ class Edit:
         for file, make in self.differences():
             progress.check()
             result[file] = None if make is None else make()
+        # 一部の属性だけに書くと、残りの番号が次の読み込みで変わり得るため、必ず全部を書く。
+        for name in self.before.unnumbered & self.data.attributes.keys() if result else ():
+            result.setdefault(f"Attributes/{name}.json", encode(self.data.attributes[name]))
         return result
+
+    def numbering(self):
+        """読み込むときに付けた属性の番号を書き込むための変更。"""
+        return {f"Attributes/{name}.json": encode(self.before.attributes[name]) for name in sorted(self.before.unnumbered)}
 
     def differences(self):
         """内容が変わったファイルと、変更後のバイト列を作る関数を順に返す。"""

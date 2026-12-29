@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 430,
 	"name": "たいまつ 3-3",
 	"memo": "柱に重ねて置く。まわりの光は半透明（左から 3、上から 3）",
 	"chipImage": "torch_03_03"

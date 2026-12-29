@@ -1,8 +1,7 @@
 {
-	"type": "TileMapLayer",
+	"type": "RuntimeTileMapLayer",
 	"formatVersion": 1,
 	"name": "雲",
-	"memo": "最も奥の雲。操作しなくても流れ続ける",
 	"width": 60,
 	"height": 8,
 	"pivot": { "x": 0.5, "y": 0.5 },
@@ -11,14 +10,7 @@
 		"offset": { "x": 0, "y": 60 },
 		"velocity": { "x": -6, "y": 0 },
 		"factor": { "x": 1, "y": 1 },
-		"repeat": { "x": true }
+		"repeat": { "x": true, "y": false }
 	},
-	"rows": [
-		{ "y": 0, "runs": [[20, 3, "cloud"]] },
-		{ "y": 1, "runs": [[18, 7, "cloud"], [48, 4, "cloud"]] },
-		{ "y": 2, "runs": [[5, 5, "cloud"], [18, 7, "cloud"], [46, 8, "cloud"]] },
-		{ "y": 3, "runs": [[3, 9, "cloud"], [32, 7, "cloud"], [46, 8, "cloud"]] },
-		{ "y": 4, "runs": [[3, 9, "cloud"], [30, 11, "cloud"]] },
-		{ "y": 5, "runs": [[30, 11, "cloud"]] }
-	]
+	"cells": "Layer_0.bin"
 }

@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 11,
 	"name": "土",
 	"memo": "地面の内側を埋める",
 	"chipImage": "soil",

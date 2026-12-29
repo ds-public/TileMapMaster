@@ -282,17 +282,28 @@ class Session:
         if changes:
             store(project, self.name, files, changes, record=dict(command="save", message=""), warnings=warnings,
                   owner=self.workspace.owner)
-        data = copy.copy(self.data)
-        data.files = after(files, changes)
-        # 書き込んだ内容を読み直さずに済むよう、照合値だけを引き継ぐ。
-        data.revision = revision(data.files)
-        self.data = self.saved = data
-        self.listing = listing(self.folder)
+        self.settled(after(files, changes))
         self.dirty = False
         self.forget()
         if known:
             self.workspace.stamp = self.workspace.state()
         self.workspace.settle()
+
+    def settled(self, files):
+        """今の内容を保存済みとする。files は、書き込んだ後の照合値。"""
+        data = copy.copy(self.data)
+        data.files = files
+        # 書き込んだ内容を読み直さずに済むよう、照合値だけを引き継ぐ。
+        data.revision = revision(data.files)
+        data.unnumbered = frozenset()
+        self.data = self.saved = data
+        self.listing = listing(self.folder)
+
+    def numbered(self):
+        """デプロイが属性の番号をファイルに書き込んだことを、読み直さずに反映する。番号は、開いたときに付けたものと同じ。"""
+        changes = Edit(self.saved).numbering()
+        if changes and not self.dirty:
+            self.settled(after(self.saved.files, changes))
 
     def disk_files(self):
         """現在の正式データの照合値。マップがなくなっていれば空。"""

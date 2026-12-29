@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 399,
 	"name": "つり足場 3-0",
 	"memo": "下から飛び乗れる足場。中の 2 マスは横に繰り返せる（左から 3、上から 0）",
 	"chipImage": "ledge_03_00",

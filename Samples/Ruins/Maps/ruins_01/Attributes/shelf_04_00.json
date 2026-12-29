@@ -1,6 +1,7 @@
 {
 	"type": "TileAttribute",
 	"formatVersion": 1,
+	"index": 99,
 	"name": "岩棚 4-0",
 	"memo": "滝を受ける棚。中の 4 マスは横に繰り返せる（左から 4、上から 0）",
 	"chipImage": "shelf_04_00"
